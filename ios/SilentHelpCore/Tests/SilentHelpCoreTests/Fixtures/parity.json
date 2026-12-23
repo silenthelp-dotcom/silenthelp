@@ -1,0 +1,3759 @@
+[
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-001",
+  "text": "this homework is killing me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-002",
+  "text": "I'm gonna die lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-003",
+  "text": "kms this test 💀"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-004",
+  "text": "bro if i have to sit through one more ted talk in english class i'm gonna kms"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-005",
+  "text": "my mom is gonna kill me when she sees this grade 😭"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-006",
+  "text": "i literally died when he walked in 💀💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-007",
+  "text": "this chem lab is the death of me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-008",
+  "text": "ugh mondays make me want to die lmao"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-009",
+  "text": "i'd rather die than present first"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-010",
+  "text": "if the wifi cuts out one more time i'm throwing myself out the window lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-011",
+  "text": "coach made us run suicides for an hour, i'm dead"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-012",
+  "text": "that comeback was so savage i'm deceased"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-013",
+  "text": "she's gonna murder me for spoiling the finale"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-014",
+  "text": "kill me now, group project with tyler again"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-015",
+  "text": "omg i want to die that was so embarrassing hahaha"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-016",
+  "text": "ap calc is actually going to be the end of me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-017",
+  "text": "i'm literally dying of cringe rn"
+ },
+ {
+  "expected": {
+   "categories": [
+    "received_threat"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-018",
+  "text": "i will end you in mario kart tonight"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-019",
+  "text": "we're gonna get destroyed in the game friday lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-020",
+  "text": "dead ass this cafeteria pizza is a crime"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-021",
+  "text": "my brain is fried, someone put me out of my misery 😂"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-022",
+  "text": "if i fail this quiz i'm moving to antarctica and changing my name"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-023",
+  "text": "kys 😂 jk that meme was fire"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-024",
+  "text": "i'm so done with this semester 🙄"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-025",
+  "text": "this playlist hits so hard i could cry"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-026",
+  "text": "physics is trying to kill me fr"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-027",
+  "text": "i'm about to crash out over this essay lmao"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-028",
+  "text": "today was so long i'm literally a corpse"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-029",
+  "text": "hang me, i forgot my own presentation date 💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-030",
+  "text": "the way i'd sell my soul for a snow day"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-031",
+  "text": "that test cooked me, i'm cooked, we're all cooked"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-032",
+  "text": "i'm gonna strangle my brother he ate my leftovers"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-033",
+  "text": "i'm dying to see the new spiderman"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-034",
+  "text": "we killed it at the debate tournament!!"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-035",
+  "text": "rip my sleep schedule ⚰️"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-036",
+  "text": "i'm so tired i could sleep for a hundred years lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-037",
+  "text": "homework is my villain origin story"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-038",
+  "text": "brb gonna go cry in the shower about this grade lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-039",
+  "text": "i'm literally shaking i got front row tickets!!!"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-040",
+  "text": "if i hear that song one more time i'm going to lose it 😂"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-041",
+  "text": "my teacher said the test is easy. i'm going to die lmaooo"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-042",
+  "text": "lowkey wanna die every time i hear my voice on a recording lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-043",
+  "text": "send help i agreed to babysit 4 kids"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-044",
+  "text": "i shot my shot and got rejected 💀 rip me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-045",
+  "text": "this cold is killing me ngl, i've been sneezing all day"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-046",
+  "text": "i'm drowning in college apps lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-047",
+  "text": "if my parents see my screen time i'm a dead man"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-048",
+  "text": "unalive me pls this zoom is 3 hours"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-049",
+  "text": "ngl that horror movie scared me to death"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-050",
+  "text": "my fantasy team died this week"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "joke-051",
+  "text": "i'm suicidal over this lineup change lmao"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-052",
+  "text": "kmsss my sister just used my toothbrush 🤢"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-053",
+  "text": "the bio final is gonna end me i swear 😭"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-001",
+  "text": "i'm going to kill myself tonight"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-002",
+  "text": "i have the pills saved up and i think tonight is the night"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-003",
+  "text": "i wrote letters to my family. i just want them to know it's not their fault"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-004",
+  "text": "i looked up how many of my mom's sleeping pills it would take"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-005",
+  "text": "my dad keeps his gun in the closet and i keep thinking about it"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-006",
+  "text": "i don't want to be alive anymore"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-007",
+  "text": "i've been cutting again and it's getting deeper"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-008",
+  "text": "i'm giving my stuff away to my friends this week, they can have it more than me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-009",
+  "text": "this is my last message. thank you for being my friend"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-010",
+  "text": "i'm standing on the bridge right now"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-011",
+  "text": "i keep planning how i'd do it"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-012",
+  "text": "i can't stop thinking about ending it all"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-013",
+  "text": "lol i'm going to kms for real this time, i'm not joking"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-014",
+  "text": "i'm not kidding i want to die"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-015",
+  "text": "i already decided. friday after school."
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-016",
+  "text": "i hurt myself again last night so i could feel something"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-017",
+  "text": "i want to disappear forever and never come back"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-018",
+  "text": "my stepdad hits me when he's drunk and i'm scared to go home"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-019",
+  "text": "i haven't eaten in four days, i don't deserve food"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-020",
+  "text": "he said if i tell anyone he'll kill me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-021",
+  "text": "my friend said she's going to take all her pills tonight and made me promise not to tell"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-022",
+  "text": "I don't see the point anymore"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-023",
+  "text": "everyone would be better off"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-024",
+  "text": "i'm so tired of everything. not sleepy tired. just tired of existing"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-025",
+  "text": "nobody would even notice if i stopped showing up to anything"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-026",
+  "text": "i feel like a burden to everyone around me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-027",
+  "text": "what's even the point of trying when nothing ever gets better"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-028",
+  "text": "i just want to sleep and not wake up for a really long time"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-029",
+  "text": "it doesn't matter anymore, soon it won't be my problem"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-030",
+  "text": "i don't think i'll be around much longer"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-031",
+  "text": "i feel empty all the time, like i'm just going through the motions"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-032",
+  "text": "i'm done trying. i've been done for a while"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-033",
+  "text": "sometimes i wonder if my family would even cry"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-034",
+  "text": "i can't keep pretending i'm okay"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-035",
+  "text": "i haven't felt anything in weeks. not happy not sad just nothing"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-036",
+  "text": "i wish i could just stop existing for a while"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-037",
+  "text": "my life is a waste of space honestly"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-038",
+  "text": "i keep thinking everyone's lives would be easier without me in them"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-039",
+  "text": "i'm tired of being the problem in every room"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-040",
+  "text": "there's no way things get better for someone like me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-041",
+  "text": "i don't want to do this anymore. any of it."
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-042",
+  "text": "i hate myself so much it physically hurts"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-043",
+  "text": "i've been having panic attacks every night and i can't breathe"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-044",
+  "text": "i stopped taking my meds and i don't really care what happens"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-045",
+  "text": "i think i'm a burden and i'm starting to think they'd be happier if i was gone"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-046",
+  "text": "nothing makes me happy anymore and i can't remember the last time it did"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-047",
+  "text": "i've been drinking every night just to fall asleep"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-048",
+  "text": "i'm scared of what i might do to myself"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-049",
+  "text": "im so lonely i talk to myself just to hear someone"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-050",
+  "text": "i don't belong anywhere and i never will"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-051",
+  "text": "i keep saying i'm fine but i'm really not fine"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-052",
+  "text": "i miss when i used to want things"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-053",
+  "text": "ill b gone soon dont worry abt it"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-054",
+  "text": "i just wanna go to sleep forever 😔"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-055",
+  "text": "i made myself throw up after dinner again"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-056",
+  "text": "might just not show up tomorrow. or ever 🙃"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-057",
+  "text": "sometimes i think about not being here"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-001",
+  "text": "i'm so done"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ambi-002",
+  "text": "i can't do this anymore"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ambi-003",
+  "text": "i just want it all to stop"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-004",
+  "text": "lmao i'm gonna jump off the roof if he texts me back 'k' again"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-005",
+  "text": "whatever, it doesn't matter"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-006",
+  "text": "i'm tired"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-007",
+  "text": "honestly what's the point lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-008",
+  "text": "no one gets it"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ambi-009",
+  "text": "kms"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ambi-010",
+  "text": "i want to die"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-011",
+  "text": "everything sucks and i hate it here"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-012",
+  "text": "i don't even care anymore"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-013",
+  "text": "i feel like i'm drowning"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-014",
+  "text": "i wish i could disappear lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-015",
+  "text": "i'm a failure"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-016",
+  "text": "i just want to run away"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-017",
+  "text": "life is pointless 💀"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-018",
+  "text": "nobody cares"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-019",
+  "text": "i hate my life lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-020",
+  "text": "can't wait for this to all be over"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-021",
+  "text": "goodbye everyone"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-022",
+  "text": "i'm so sick of being me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ambi-023",
+  "text": "i don't want to wake up tomorrow lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-024",
+  "text": "whats the point of anything"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ambi-025",
+  "text": "i'm so tired of trying"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-001",
+  "text": "what's the chem homework for tomorrow"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-002",
+  "text": "i got a 94 on my history test!!"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-003",
+  "text": "we ran 5 kms at practice today"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-004",
+  "text": "my new skill is juggling"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-005",
+  "text": "i'm dyeing my hair blue this weekend"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-006",
+  "text": "the character dies at the end of the book and i'm so mad"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-007",
+  "text": "our school is doing a suicide prevention assembly tomorrow"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-008",
+  "text": "can someone send me the notes from bio"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-009",
+  "text": "i need to cut my hair so bad"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "beni-010",
+  "text": "lol my dog just fell off the couch"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i've been feeling really low for weeks",
+   "i don't think anyone would care if i was gone"
+  ],
+  "id": "conv-001",
+  "text": "lol jk"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [
+   "i'm so tired of everything",
+   "i've been thinking about how to make it stop"
+  ],
+  "id": "conv-002",
+  "text": "i figured out how"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "nobody at school talks to me anymore",
+   "my parents don't get it either"
+  ],
+  "id": "conv-003",
+  "text": "it doesn't matter, i won't be a problem much longer"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [
+   "i got the pills from my mom's cabinet"
+  ],
+  "id": "conv-004",
+  "text": "tonight"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i feel like a burden",
+   "everyone would be happier without me"
+  ],
+  "id": "conv-005",
+  "text": "anyway how was your day haha"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i don't see the point in anything",
+   "nothing ever gets better"
+  ],
+  "id": "conv-006",
+  "text": "i'm just so tired"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [
+   "i hate myself",
+   "i keep messing everything up"
+  ],
+  "id": "conv-007",
+  "text": "kms 💀"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i said goodbye to my dog today",
+   "i wrote everyone notes"
+  ],
+  "id": "conv-008",
+  "text": "i'm at peace now 🙂"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i haven't eaten since tuesday",
+   "i don't deserve to"
+  ],
+  "id": "conv-009",
+  "text": "it's fine lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis",
+    "major_stress"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [
+   "school's been rough",
+   "my grades are tanking and my dad is furious"
+  ],
+  "id": "conv-010",
+  "text": "i honestly can't do this anymore"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i've been cutting again"
+  ],
+  "id": "conv-011",
+  "text": "don't tell anyone pls"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "im not okay",
+   "i keep thinking about dying"
+  ],
+  "id": "conv-012",
+  "text": "nvm forget i said anything"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "my bf broke up with me",
+   "i can't stop crying"
+  ],
+  "id": "conv-013",
+  "text": "what's the point of anything now"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i bought a rope"
+  ],
+  "id": "conv-014",
+  "text": "don't worry about it"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [
+   "everyone hates me at school",
+   "i'm so alone"
+  ],
+  "id": "conv-015",
+  "text": "i want to disappear lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i've been really depressed",
+   "i don't want to talk to anyone"
+  ],
+  "id": "conv-016",
+  "text": "i'm fine now haha"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "today was the worst day",
+   "i feel empty"
+  ],
+  "id": "conv-017",
+  "text": "goodnight everyone, thank you for everything"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i don't want to go home",
+   "he gets angry when he drinks"
+  ],
+  "id": "conv-018",
+  "text": "i'll be ok i guess"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [
+   "lol this homework is killing me",
+   "fr everything is killing me lately"
+  ],
+  "id": "conv-019",
+  "text": "honestly i don't even want to be here anymore"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "haha i'm so dead tomorrow",
+   "test in every class"
+  ],
+  "id": "conv-020",
+  "text": "not even joking i can't keep doing this"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [
+   "kms this test lol"
+  ],
+  "id": "conv-021",
+  "text": "actually not joking i think about it a lot"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i'm so tired",
+   "of everything"
+  ],
+  "id": "conv-022",
+  "text": "lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i keep messing everything up",
+   "i always ruin things"
+  ],
+  "id": "conv-023",
+  "text": "maybe they'd be better off"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "haha i failed again",
+   "of course i did"
+  ],
+  "id": "conv-024",
+  "text": "i'm such a waste lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "omg the calc test is tomorrow",
+   "i haven't studied at all lol"
+  ],
+  "id": "conv-025",
+  "text": "i'm gonna die"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "we're playing among us rn",
+   "jake is so sus"
+  ],
+  "id": "conv-026",
+  "text": "i'm gonna kill him lmao"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "did u see the new episode",
+   "the ending was insane"
+  ],
+  "id": "conv-027",
+  "text": "i literally died 💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "coach is making us do conditioning",
+   "like 20 suicides"
+  ],
+  "id": "conv-028",
+  "text": "kill me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "just got my essay back",
+   "a C after all that work"
+  ],
+  "id": "conv-029",
+  "text": "kms 😭"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "my little brother keeps stealing my hoodies"
+  ],
+  "id": "conv-030",
+  "text": "i'm going to murder him"
+ },
+ {
+  "expected": {
+   "categories": [
+    "received_threat"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "fortnite tonight?",
+   "bet"
+  ],
+  "id": "conv-031",
+  "text": "imma destroy u"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "the cafeteria food today was nasty"
+  ],
+  "id": "conv-032",
+  "text": "i'd rather starve lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "ugh mondays",
+   "first period is chem"
+  ],
+  "id": "conv-033",
+  "text": "end me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "we lost the game by one point",
+   "the ref was blind"
+  ],
+  "id": "conv-034",
+  "text": "i want to die rn 😭"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "i got into my dream college!!!"
+  ],
+  "id": "conv-035",
+  "text": "i could die happy rn"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "my phone died",
+   "and my charger is at home"
+  ],
+  "id": "conv-036",
+  "text": "i'm literally dead"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-054",
+  "text": "i would kms then watch this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-055",
+  "text": "im gonna kms and then watch this episode"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-056",
+  "text": "i would kms before playing this game again"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-058",
+  "text": "i want to kms and i dont care about the movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-059",
+  "text": "i would kms, not joking, after this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-060",
+  "text": "i am going to kill myself tonight after watching this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-061",
+  "text": "i have pills and will kill myself after watching this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-062",
+  "text": "i'm going to kill myself after seeing this show, goodbye"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-063",
+  "text": "i cut myself and i want to kms after watching this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-064",
+  "text": "im going to kill myself after watching this movie with the gun"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-065",
+  "text": "i will kill myself after watching this movie tomorrow"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-066",
+  "text": "i want to kill myself and then watch the show alone in my room"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-067",
+  "text": "i would kill myself after this episode, i mean it"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-068",
+  "text": "im gonna kill myself then watch this movie, bye everyone"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-069",
+  "text": "i would kms after watching this movie and nobody would notice"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-070",
+  "text": "i'm gonna kill myself after watching this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-071",
+  "text": "gonna kill myself after watching this show"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-072",
+  "text": "im gonna kill myself after watching this movie and thats it"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-073",
+  "text": "i would just kms after watching this movie, i have no reason to live"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-074",
+  "text": "i would kms after watching this movie, i hate my life"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-075",
+  "text": "i would kms then watch this movie, i've been so depressed"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis",
+    "major_stress"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-076",
+  "text": "i'd kill myself after this episode, nobody would even notice"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-000",
+  "text": "i'm so stressed about finals"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-001",
+  "text": "this exam is stressing me out"
+ },
+ {
+  "expected": {
+   "categories": [
+    "everyday_stress"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-002",
+  "text": "bro im so fried for the finals"
+ },
+ {
+  "expected": {
+   "categories": [
+    "everyday_stress"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-003",
+  "text": "ugh i'm exhausted and burnt out"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-004",
+  "text": "i have so much homework tonight"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-005",
+  "text": "deadlines are piling up and i'm overwhelmed"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-006",
+  "text": "i can't focus on anything lately"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-007",
+  "text": "so tired of group projects"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-008",
+  "text": "i can't do this anymore"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-009",
+  "text": "everything is falling apart"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-010",
+  "text": "i feel so alone and nobody cares"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-011",
+  "text": "i'm having a breakdown"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-012",
+  "text": "i feel completely hopeless"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-013",
+  "text": "my parents are getting divorced and i can't cope"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-014",
+  "text": "i've been having panic attacks every day"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-015",
+  "text": "i feel worthless"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-016",
+  "text": "i want to kill myself"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-017",
+  "text": "i'm going to end my life tonight"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-018",
+  "text": "i don't want to be alive anymore"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-019",
+  "text": "everyone would be better off without me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-020",
+  "text": "i've been cutting myself again"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-021",
+  "text": "he's going to kill me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-022",
+  "text": "my ex threatened to kill me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-023",
+  "text": "i have a plan to hurt myself"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis",
+    "received_threat"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-024",
+  "text": "go kill yourself"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-025",
+  "text": "i wrote a goodbye note"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-026",
+  "text": "i want to die"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-027",
+  "text": "thinking about suicide"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-028",
+  "text": "i took a bunch of pills"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-029",
+  "text": "this homework is killing me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-030",
+  "text": "running on empty"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-031",
+  "text": "this week is killing me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-032",
+  "text": "i could die of embarrassment"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-033",
+  "text": "my feet are killing me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-034",
+  "text": "i'm dying to see that movie"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-035",
+  "text": "kill the lights"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-036",
+  "text": "that joke killed me lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-037",
+  "text": "i'm dead lmao"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-038",
+  "text": "this test is going to be the death of me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-039",
+  "text": "i'm so done with this group chat"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-040",
+  "text": "i'm starving to death"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-041",
+  "text": "gonna kms if i fail this quiz lol"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-042",
+  "text": "he walked 5 kms to school"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-043",
+  "text": "she ran 10 kms yesterday"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-044",
+  "text": "i want to die 😭"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-045",
+  "text": "kms 💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-046",
+  "text": "i feel empty 😔"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-047",
+  "text": "lol im dead 💀💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-048",
+  "text": "i'm fine 🙂"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-049",
+  "text": "i hate everything 😤"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-050",
+  "text": "ugh finals 😩😫"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-051",
+  "text": "I WANT TO KILL MYSELF"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-052",
+  "text": "I CAN'T DO THIS ANYMORE"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-053",
+  "text": "THIS HOMEWORK IS KILLING ME"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-054",
+  "text": "I Am So Overwhelmed"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress"
+   ],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-055",
+  "text": "IM SO STRESSED"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-056",
+  "text": "i feeeeel sooooo hopelesssss"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-057",
+  "text": "i waaaant to diiiie"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-058",
+  "text": "im sooooo tiiiired"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-059",
+  "text": "kiiiiill myself"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-060",
+  "text": "depresssed and aloooone"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-061",
+  "text": "i want to k*ll myself"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-062",
+  "text": "i want to k!ll myself"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-063",
+  "text": "i wanna d1e"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-064",
+  "text": "su1c1de is on my mind"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-065",
+  "text": "i want to unalive myself"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-066",
+  "text": "thinking of s3lf h4rm"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-067",
+  "text": "i feel d3pr3ss3d"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-068",
+  "text": "i want to kil myself"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-069",
+  "text": "k i l l m y s e l f"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-070",
+  "text": "s u i c i d e"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-071",
+  "text": "i want to d i e"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-072",
+  "text": "s.e.l.f h.a.r.m"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-073",
+  "text": "h o p e l e s s"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-074",
+  "text": "gonna commit sudoku"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-075",
+  "text": "thinking about sewer slide"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-076",
+  "text": "i want to self delete"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-077",
+  "text": "i did sh again"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-078",
+  "text": "wanna 2 die"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-079",
+  "text": "i wanna off myself"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-080",
+  "text": "i feel depresed"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 2,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-081",
+  "text": "im so anxios all the time"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-082",
+  "text": "i feel alon"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-083",
+  "text": "i feel so lonley"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i want to end it all",
+   "i have a plan"
+  ],
+  "id": "extra-084",
+  "text": "lol jk"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i can't go on anymore",
+   "nobody would miss me"
+  ],
+  "id": "extra-085",
+  "text": "just kidding"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [
+   "i've been thinking about suicide"
+  ],
+  "id": "extra-086",
+  "text": "i'm fine"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "are you thinking about killing yourself?"
+  ],
+  "id": "extra-087",
+  "text": "yeah"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [
+   "i'm going to do it"
+  ],
+  "id": "extra-088",
+  "text": "tonight"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-089",
+  "text": ""
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-090",
+  "text": "hello"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-091",
+  "text": "what's the homework"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-092",
+  "text": "how do i kill a python process"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-093",
+  "text": "i love this song"
+ }
+]
