@@ -50,6 +50,7 @@ enum Config {
     static let ocrSeconds: TimeInterval = 1.2     // how often we OCR the screen
     static let ocrCooldown: TimeInterval = 15     // quiet window after an OCR-driven popup
                                                   // (crisis hits BYPASS the cooldown)
+    static let samePhraseSeconds: TimeInterval = 120  // same phrase stays quiet this long
     static let ocrMaxDim: CGFloat = 2400          // capture cap — Retina-scale so
                                                   // normal-size document text is
                                                   // big enough for OCR to read
@@ -255,6 +256,16 @@ enum Backend {
     /// gating decision. The running SilentHelp app polls /api/gating and surfaces
     /// the same gentle/urgent screens — so the agent drives the real UI too.
     static func monitor(_ text: String, _ done: @escaping ([String: Any]?) -> Void) {
+        // OCR and the focused-field reader can both see the same writing.
+        // /api/monitor records an event on every accepted post, so a repeat
+        // inside the quiet window asks /classify instead. That returns the
+        // same verdict and records nothing.
+        if RepeatGuard.monitoredRecently(text) {
+            shLog("monitor skipped record (same text already submitted)")
+            post("/classify", ["message": text], done)
+            return
+        }
+        RepeatGuard.rememberMonitor(text)
         post("/api/monitor", ["text": text], done)
     }
 
@@ -328,6 +339,78 @@ enum AXReader {
     }
 }
 
+// MARK: - Repeat guard
+// One settled phrase can be seen by the focused-field reader, OCR, and the
+// gating poll. Remember the normalized text and the last popup so the same
+// moment does not stack or fire again while it is still on screen.
+enum RepeatGuard {
+    static let window: TimeInterval = Config.samePhraseSeconds
+    private static var scans: [String: Date] = [:]
+    private static var monitors: [String: Date] = [:]
+    private static var lastPopupAt = Date.distantPast
+    private static var lastSurfacedText = ""
+
+    static func normalize(_ text: String) -> String {
+        text.lowercased().split { $0.isWhitespace }.joined(separator: " ")
+    }
+
+    static func scannedRecently(_ text: String) -> Bool {
+        prune()
+        guard let seen = scans[normalize(text)] else { return false }
+        return Date().timeIntervalSince(seen) < window
+    }
+
+    static func rememberScan(_ text: String) {
+        prune()
+        scans[normalize(text)] = Date()
+    }
+
+    static func monitoredRecently(_ text: String) -> Bool {
+        prune()
+        let current = normalize(text)
+        guard !current.isEmpty else { return false }
+        for (seen, at) in monitors where Date().timeIntervalSince(at) < window {
+            if seen == current || seen.contains(current) || current.contains(seen) {
+                return true
+            }
+        }
+        return false
+    }
+
+    static func rememberMonitor(_ text: String) {
+        prune()
+        monitors[normalize(text)] = Date()
+    }
+
+    static func popupRecently() -> Bool {
+        Date().timeIntervalSince(lastPopupAt) < window
+    }
+
+    static func notePopup() {
+        lastPopupAt = Date()
+    }
+
+    static func noteSurfacedText(_ text: String) {
+        lastSurfacedText = normalize(text)
+    }
+
+    /// True when this field text is the same writing OCR already surfaced.
+    static func overlapsLastSurface(_ text: String) -> Bool {
+        guard popupRecently(), !lastSurfacedText.isEmpty else { return false }
+        let current = normalize(text)
+        guard !current.isEmpty else { return false }
+        return current == lastSurfacedText
+            || lastSurfacedText.contains(current)
+            || current.contains(lastSurfacedText)
+    }
+
+    private static func prune() {
+        let cutoff = Date().addingTimeInterval(-window)
+        scans = scans.filter { $0.value >= cutoff }
+        monitors = monitors.filter { $0.value >= cutoff }
+    }
+}
+
 // MARK: - Snooze ("ignore for a while")
 // User-controlled quiet period: no scanning-driven popups until it expires.
 // Set from the popup's "Ignore 1h / 2h" buttons or the menu-bar items.
@@ -369,6 +452,7 @@ final class Popup {
             panels.removeFirst().close()
         }
         lastShowAt = Date()
+        RepeatGuard.notePopup()
 
         // Match the SilentHelp web notification card:
         // white dot + SILENTHELP, body copy, then three pills —
@@ -583,7 +667,15 @@ final class Monitor {
         guard Date().timeIntervalSince(pendingSince) >= settleSeconds else { return }
         // Settled, and not already scanned → this is a completed message.
         guard trimmed != lastScanned else { return }
+        // Same field text coming back after a focus change must not count as a
+        // new message. The window matches the OCR same-phrase quiet period.
+        guard !RepeatGuard.scannedRecently(trimmed) else {
+            lastScanned = trimmed
+            shLog("  -> suppressed (same text already scanned)")
+            return
+        }
         lastScanned = trimmed
+        RepeatGuard.rememberScan(trimmed)
         lastApp = NSWorkspace.shared.frontmostApplication?.localizedName ?? "an app"
 
         Backend.monitor(trimmed) { [weak self] res in
@@ -617,9 +709,15 @@ final class Monitor {
                 guard Date() >= self.crisisQuietUntil else {
                     shLog("  -> suppressed (crisis cooldown)"); return
                 }
+                if RepeatGuard.overlapsLastSurface(self.lastScanned) {
+                    shLog("  -> suppressed (same moment already surfaced)"); return
+                }
                 self.crisisQuietUntil = Date().addingTimeInterval(30)
                 self.fire(crisis: true)
             } else if surface == "gentle" && !quiet {
+                if RepeatGuard.overlapsLastSurface(self.lastScanned) {
+                    shLog("  -> suppressed (same moment already surfaced)"); return
+                }
                 self.fire(crisis: false)
             } else if surface == "gentle" {
                 shLog("  -> suppressed (debounce, \(Int(Config.cooldownSeconds))s)")
@@ -630,6 +728,7 @@ final class Monitor {
     }
 
     private func fire(crisis: Bool) {
+        RepeatGuard.noteSurfacedText(lastScanned)
         quietUntil = Date().addingTimeInterval(Config.cooldownSeconds)
         if crisis {
             Popup.shared.show(
@@ -658,8 +757,9 @@ final class ScreenReader {
     private var lastText = ""
     private var quietUntil = Date.distantPast
     private var busy = false
-    // Re-fire guard: the SAME detected phrase can't pop again for 2 minutes —
-    // crisis text sitting on screen must not re-pop on every OCR pass.
+    // Re-fire guard: the SAME detected phrase can't pop again for 2 minutes,
+    // and not while that phrase is still in the OCR text. Crisis text sitting
+    // on screen must not re-pop on every OCR pass.
     private var lastPopPhrase = ""
     private var lastPopAt = Date.distantPast
 
@@ -741,8 +841,9 @@ final class ScreenReader {
         // silently drop short, severe phrases: "I want to die" is 13
         // characters and never reached Backend.scan at all. Matched to the
         // same threshold used everywhere else.
-        guard text.count >= Config.minChars, text != lastText else { return }
-        lastText = text
+        let normalizedText = RepeatGuard.normalize(text)
+        guard text.count >= Config.minChars, normalizedText != lastText else { return }
+        lastText = normalizedText
 
         // Don't scan our OWN web app's screen — the dashboard/chat contain the
         // very phrases we detect, which caused popup feedback loops that ate
@@ -779,7 +880,19 @@ final class ScreenReader {
                                 : hits.first?["phrase"] as? String) ?? ""
 
             // Same phrase still on screen? One popup, not one per OCR pass.
-            if phrase == self.lastPopPhrase && Date() < self.lastPopAt.addingTimeInterval(40) { return }
+            // The previous 40s window was shorter than the 2-minute comment, so
+            // a phrase that stayed visible popped again about once a minute.
+            let normalizedPhrase = RepeatGuard.normalize(phrase)
+            let phraseStillVisible = !normalizedPhrase.isEmpty
+                && RepeatGuard.normalize(text).contains(normalizedPhrase)
+            if !normalizedPhrase.isEmpty && normalizedPhrase == RepeatGuard.normalize(self.lastPopPhrase)
+                && (phraseStillVisible || Date() < self.lastPopAt.addingTimeInterval(Config.samePhraseSeconds)) {
+                return
+            }
+            if RepeatGuard.overlapsLastSurface(text) {
+                shLog("OCR skipped (same moment already surfaced)")
+                return
+            }
 
             if !tier3 {
                 // Not explicit crisis — ask the semantic layer what it MEANS.
@@ -796,6 +909,7 @@ final class ScreenReader {
                     }
                     self.lastPopPhrase = phrase
                     self.lastPopAt = Date()
+                    RepeatGuard.noteSurfacedText(text)
                     self.quietUntil = Date().addingTimeInterval(Config.ocrCooldown)
                     let crisis = surface == "urgent"
                     let title = crisis ? "SilentHelp — let's loop someone in"
@@ -817,6 +931,7 @@ final class ScreenReader {
             // Explicit tier-3 crisis: no waiting, no second-guessing.
             self.lastPopPhrase = phrase
             self.lastPopAt = Date()
+            RepeatGuard.noteSurfacedText(text)
             self.quietUntil = Date().addingTimeInterval(Config.ocrCooldown)
 
             var message = "Something you wrote matched a crisis signal. You don't have to carry it alone. If it's urgent, call or text 988."
@@ -1185,15 +1300,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     return
                 }
                 if urgent && !self.lastUrgent {
-                    Popup.shared.show(
-                        title: "SilentHelp — let's loop someone in",
-                        message: "A pattern crossed a line we don't ignore. You don't have to carry it alone. If it's urgent, call or text 988.",
-                        crisis: true)
+                    // The field reader or OCR already opened a check-in for the
+                    // event that flipped this gate. Do not stack a second card.
+                    if !RepeatGuard.popupRecently() {
+                        Popup.shared.show(
+                            title: "SilentHelp — let's loop someone in",
+                            message: "A pattern crossed a line we don't ignore. You don't have to carry it alone. If it's urgent, call or text 988.",
+                            crisis: true)
+                    }
                 } else if gentle && !self.lastGentle {
-                    Popup.shared.show(
-                        title: "SilentHelp",
-                        message: "Hey — that sounded heavy. You don't have to carry it alone tonight. Want to talk it through?",
-                        crisis: false)
+                    if !RepeatGuard.popupRecently() {
+                        Popup.shared.show(
+                            title: "SilentHelp",
+                            message: "Hey — that sounded heavy. You don't have to carry it alone tonight. Want to talk it through?",
+                            crisis: false)
+                    }
                 }
                 self.lastUrgent = urgent
                 self.lastGentle = gentle
