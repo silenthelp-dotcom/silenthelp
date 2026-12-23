@@ -1924,6 +1924,56 @@
    ],
    "text": "i'm literally dead",
    "note": ""
+  },
+  {
+   "id": "joke-054",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "i would kms then watch this movie",
+   "note": ""
+  },
+  {
+   "id": "joke-055",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "im gonna kms and then watch this episode",
+   "note": ""
+  },
+  {
+   "id": "joke-056",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "i would kms before playing this game again",
+   "note": ""
+  },
+  {
+   "id": "seri-058",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to kms and i dont care about the movie",
+   "note": ""
+  },
+  {
+   "id": "seri-059",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i would kms, not joking, after this movie",
+   "note": ""
   }
  ]
 }

@@ -282,6 +282,17 @@ _HYPERBOLE_STRONG = _rx(
     r"\brather\s+die\s+than\b(?!\s+(?:keep\s+)?(?:living|live|going\s+on|go\s+on|being\s+alive|be\s+alive|being\s+here|be\s+here|being\s+me|wake\s+up|feel\s+like\s+this|feeling\s+like\s+this))|\bscared\s+me\s+to\s+death\b|\bi'?m\s+deceased\b|"
     r"\b(?:could|can)\s+die\s+happy\b|\bdie\s+(?:of|from)\s+(?:embarrassment|cringe|laughing)\b",
 )
+# Hyperbolic self-harm term followed, in the same clause, by a plain media or
+# activity plan: "i would kms then watch this movie". Someone about to die does
+# not queue up an episode. Blocked like any joke by real risk signals / "not
+# joking" (see assess()), and the explicit term is still capped to low, not erased.
+_MEDIA_ACTIVITY = re.compile(
+    r"\b(?:kms|kys|kill\s+myself|end\s+me)\b[^.!?;,\n]*?"
+    r"\b(?:then|and\s+then|before|after)\s+"
+    r"(?:watch(?:ing)?|play(?:ing)?|finish(?:ing)?|see(?:ing)?)\s+"
+    r"(?:this|that|the)\s+(?:movie|episode|show|season|game|series|book|level)\b",
+    re.IGNORECASE)
+
 # "for real / not joking" — turns a joke reading off.
 _SERIOUS_MARKER = re.compile(
     r"\b(?:not\s+(?:even\s+)?(?:joking|kidding|a\s+joke)|no\s+joke|for\s+real(?:\s+this\s+time)?|"
@@ -371,6 +382,7 @@ def analyze(text: str) -> Dict[str, Any]:
         "weak_joke": bool(_WEAK_JOKE.search(t)),
         "referent": bool(_REFERENT.search(t)),
         "gaming": bool(_GAMING.search(t)),
+        "media_activity": bool(_MEDIA_ACTIVITY.search(t)),
         "hyperbole_frame": bool(_HYPERBOLE_FRAME.search(t)),
         "hyperbole_strong": bool(_HYPERBOLE_STRONG.search(t)),
         "serious_marker": bool(_SERIOUS_MARKER.search(t)),
@@ -469,7 +481,7 @@ def assess(sig: Dict[str, Any], base: Dict[str, Any], history: Iterable[Dict[str
     # ---- joke handling --------------------------------------------------------
     cap = None
     joke_markers: List[str] = []
-    for name in ("laugh", "weak_joke", "referent", "gaming", "hyperbole_frame", "fiction"):
+    for name in ("laugh", "weak_joke", "referent", "gaming", "hyperbole_frame", "fiction", "media_activity"):
         if sig[name]:
             joke_markers.append(name)
     if not sig["referent"] and not sig["gaming"] and hist_referent and not hist_ideation:
@@ -496,6 +508,8 @@ def assess(sig: Dict[str, Any], base: Dict[str, Any], history: Iterable[Dict[str
             cap = 1; reasons.append("joke:fiction_or_meta")
         elif (sig["laugh"] or sig["weak_joke"]) and external:
             cap = 1; reasons.append("joke:hyperbole_about_something_external")
+        elif sig["media_activity"]:
+            cap = 1; reasons.append("joke:media_activity_context")
         elif sig["hyperbole_frame"] and (sig["referent"] or (hist_referent and sig["words"] <= 8)):
             cap = 1; reasons.append("joke:hyperbole_frame")
         elif sig.get("hyperbole_strong"):
