@@ -14,9 +14,11 @@ dev server (single lock around read-modify-write).
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import threading
+import time
 from datetime import date, datetime, timedelta
 from typing import Any, Dict, List
 
@@ -483,6 +485,9 @@ def monthly_wrap(year: int | None = None, month: int | None = None) -> Dict[str,
 # ---------------------------------------------------------------------------
 
 def _append_event(data: Dict[str, Any], layer: int, level: str, category: str) -> None:
+    # Monotonic counter that survives the 500-event cap, so the web app can tell
+    # a genuinely new event from one the user already dismissed.
+    data["event_seq"] = int(data.get("event_seq") or len(data["events"])) + 1
     data["events"].append({
         "ts": datetime.now().isoformat(timespec="seconds"),
         "layer": layer, "level": level, "category": category,
@@ -496,6 +501,57 @@ def record_event(layer: int, level: str, category: str) -> None:
         _append_event(data, layer, level, category)
         _recompute_streak(data)
         _save(data)
+
+
+# Passive monitors (Mac agent field reads, OCR, repeated /api/monitor posts)
+# can submit the same text many times. The store never keeps raw text, so the
+# repeat check uses a SHA-256 of the normalized string, held in memory only.
+# A later, separate check-in with the same words still records after the window.
+_DETECTION_DEDUP_SECONDS = 15 * 60
+_recent_detections: Dict[str, Dict[str, float]] = {}
+
+
+def _detection_fingerprint(text: str) -> str:
+    """Normalize case, whitespace (including non-breaking spaces), and
+    punctuation so OCR/field re-reads of the same writing match."""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", text or "").lower()
+    t = "".join(" " if (ch.isspace() or unicodedata.category(ch).startswith("P")) else ch for ch in t)
+    normalized = " ".join(t.split())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
+def claim_detection(text: str, window_s: int = _DETECTION_DEDUP_SECONDS) -> bool:
+    """Atomically check-and-remember. Returns True if this normalized text was
+    already claimed inside the window (caller must NOT record it again);
+    otherwise records the claim and returns False. One lock covers both steps,
+    so simultaneous posts of the same text cannot both record."""
+    fp = _detection_fingerprint(text)
+    now = time.time()
+    with _LOCK:
+        bucket = _recent_detections.setdefault(_data_path(), {})
+        cutoff = now - _DETECTION_DEDUP_SECONDS
+        for key in [k for k, seen_at in bucket.items() if seen_at < cutoff]:
+            del bucket[key]
+        seen_at = bucket.get(fp)
+        if seen_at is not None and (now - seen_at) < window_s:
+            return True
+        bucket[fp] = now
+        return False
+
+
+def seen_recent_detection(text: str, window_s: int = _DETECTION_DEDUP_SECONDS) -> bool:
+    """True if this same normalized text was already recorded inside the window."""
+    fp = _detection_fingerprint(text)
+    now = time.time()
+    with _LOCK:
+        seen_at = _recent_detections.get(_data_path(), {}).get(fp)
+        return seen_at is not None and (now - seen_at) < window_s
+
+
+def remember_detection(text: str) -> None:
+    """Remember a fingerprint after a detection was actually recorded."""
+    claim_detection(text)
 
 
 def crisis_count_24h() -> int:
@@ -582,8 +638,12 @@ def gating() -> Dict[str, Any]:
 
         urgent = crisis or (layers_seen >= {1, 2, 3} and streak >= 4 and gate_ok)
         gentle = (content or streak >= 2) and not urgent
+        events = data.get("events") or []
+        last_event = events[-1]["ts"] if events else None
         return {"gentle": bool(gentle), "urgent": bool(urgent),
-                "streak": streak, "layers": sorted(layers_seen)}
+                "streak": streak, "layers": sorted(layers_seen),
+                "last_event": last_event, "event_count": len(events),
+                "event_seq": int(data.get("event_seq") or len(events))}
 
 
 # ---------------------------------------------------------------------------
@@ -749,6 +809,7 @@ def status() -> Dict[str, Any]:
             "days_tracked": len(days),
             "last_day": (max(days) if days else None),
             "last_event": (data["events"][-1]["ts"] if data["events"] else None),
+            "event_seq": int(data.get("event_seq") or len(data["events"])),
             "streak": data["trend_streak"],
         }
 

@@ -1655,6 +1655,10 @@ const App = {
   },
   openGentle(force){
     if (!force && this.snoozed()) return;   // user asked for quiet
+    // An urgent check-in already covers this moment. Do not stack a gentle
+    // card on top of it — that hid the urgent close button in testing.
+    const urgent = document.getElementById('popup-urgent');
+    if (urgent && urgent.style.display !== 'none' && urgent.style.display !== '') return;
     this.gentleShown = true;
     const d = document.getElementById('gentleDesc');
     // Product notification copy (matches Mac agent + landing demo mock).
@@ -1665,6 +1669,8 @@ const App = {
   openUrgent(force){
     // Crisis-level moments intentionally IGNORE the snooze — safety first.
     this.urgentShown = true;
+    const gentle = document.getElementById('popup-gentle');
+    if (gentle) gentle.style.display = 'none';
     document.getElementById('popup-urgent').style.display = 'flex';
     // Same lazy-src pattern as wrapBg: only load the hero footage the first
     // time this popup actually opens, not on every page load.
@@ -1675,17 +1681,21 @@ const App = {
     }
     const d = document.getElementById('urgentDesc'), t = this.triggerLine();
     if (d && t) d.innerHTML = t + '<br/><br/>You don’t have to carry this alone. Here’s a private note you can send to someone you trust — edit it however you like.';
+    else if (d) d.textContent = 'You don’t have to carry this alone. Here’s a private note you can send to someone you trust — edit it however you like.';
     document.getElementById('escSent').style.display = 'none';
     document.getElementById('urgentDraft').style.display = 'block';
-    // Build the draft, INCLUDING what triggered it.
+    // Build the draft. A gating poll has no snippet — do not quote an empty string.
     const tr = this.lastTrigger || {};
     const snip = (tr.snippet || '').slice(0, 140);
     const cat = (tr.cat || 'distress').replace(/_/g,' ');
     document.getElementById('escTo').value = this.contact || '';
     document.getElementById('escSubj').value = 'SilentHelp — I could use a check-in';
+    const flagged = snip
+      ? (`Something I wrote recently was flagged as ${tr.level || 'a'} concern` +
+         (cat ? ` (${cat})` : '') + `:\n\n  "${snip}"\n\n`)
+      : 'Some of what I have been writing lately suggests I am going through a hard time.\n\n';
     document.getElementById('escBody').value =
-      `Hi,\n\nI'm reaching out through SilentHelp. Something I wrote recently was flagged as ${tr.level || 'a'} concern` +
-      (cat ? ` (${cat})` : '') + `:\n\n  "${snip}"\n\n` +
+      `Hi,\n\nI'm reaching out through SilentHelp. ${flagged}` +
       `I think I could use some support — would you have time to check in with me soon?\n\nThank you,\n${this.name || ''}\n\n` +
       `— If urgent, I can also reach 988 (call or text) or text HOME to 741741.`;
   },
@@ -1725,7 +1735,81 @@ const App = {
     this._suppressUntil = Date.now() + 25000;
     this.gentleShown = true; this.urgentShown = true;
     document.getElementById('popup-gentle').style.display = 'none';
-    document.getElementById('popup-urgent').style.display = 'none'; },
+    document.getElementById('popup-urgent').style.display = 'none';
+    this._ackCurrentEvent();
+  },
+  // ---- dismissed check-ins stay dismissed across reloads ----
+  // The acknowledgement is stored per signed-in account, keyed by the server's
+  // monotonic event sequence, so one account's dismissal never hides another
+  // account's check-in in the same browser.
+  _ackKey(suffix){
+    const uid = (this.me && this.me.user && this.me.user.uid) || 'local';
+    return 'sh_ack_' + (suffix || 'event') + '_' + uid;
+  },
+  _lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+  _lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
+  _ackedSeq(){
+    const v = this._lsGet(this._ackKey());
+    if (v === null) {
+      // Upgrade path: older builds stored one unscoped "ts|count" marker.
+      const old = this._lsGet('sh_ack_event');
+      if (old) { const n = Number(old.split('|')[1] || 0); if (n > 0) return n; }
+      return null;
+    }
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  },
+  _noteSeq(obj, field){
+    if (!obj) return;
+    const seq = (obj.event_seq !== undefined && obj.event_seq !== null) ? obj.event_seq : obj[field];
+    if (seq !== undefined && seq !== null) this._lastEventSeq = Number(seq) || 0;
+  },
+  _ackCurrentEvent(){
+    // Remember the latest recorded event so a reload does not replay the same
+    // check-in. A newer event still surfaces.
+    const seq = this._lastEventSeq;
+    if (seq !== undefined && seq !== null) {
+      const prev = this._ackedSeq();
+      if (prev === null || seq > prev) this._lsSet(this._ackKey(), String(seq));
+    }
+    // The check-in being dismissed may belong to an event the server has not
+    // recorded yet (the instant keyword popup shows before /api/chat returns).
+    // Mark a short settle window: the next gating poll acknowledges whatever
+    // has been recorded by then instead of replaying it after a reload.
+    this._lsSet(this._ackKey('pending'), JSON.stringify({ at: Date.now(), seq: this._ackedSeq(),
+      inflight: !!this._chatRecordPending }));
+  },
+  _settlePendingAck(seq){
+    // Returns true if gating should stay quiet on this poll.
+    const raw = this._lsGet(this._ackKey('pending'));
+    if (!raw) return false;
+    let pend = null;
+    try { pend = JSON.parse(raw); } catch (e) {}
+    const clear = () => { try { localStorage.removeItem(this._ackKey('pending')); } catch (e) {} };
+    if (!pend || typeof pend !== 'object') { clear(); return false; }
+    const acked = (pend.seq === null || pend.seq === undefined) ? 0 : Number(pend.seq);
+    // If the dismissed check-in came from a chat message whose /api/chat call
+    // had not returned, its event may be recorded after the dismissal: allow
+    // exactly that one late event. Otherwise only the dismissed state itself.
+    const limit = acked + (pend.inflight ? 1 : 0);
+    if (Date.now() - (Number(pend.at) || 0) > 20000) {
+      // Settle window over. If nothing newer than the dismissed state was
+      // recorded, the dismissal stands. Anything recorded later is new.
+      clear();
+      if (seq <= limit) { this._lsSet(this._ackKey(), String(seq)); return true; }
+      this._lsSet(this._ackKey(), String(limit));
+      return false;
+    }
+    if (seq <= limit) {
+      // Still the dismissed moment (or its late-recorded event). Acknowledge it.
+      this._lsSet(this._ackKey(), String(Math.max(seq, acked)));
+      return true;
+    }
+    // More than one new event since the dismissal: a genuinely new moment.
+    clear();
+    this._lsSet(this._ackKey(), String(limit));
+    return false;
+  },
 
   // ---- Wrap (monthly recap) ----
   async openWrap(){
@@ -2152,6 +2236,7 @@ const App = {
     // Skips only if the keyword layer saw a joke context (r.joking_context);
     // the semantic verdict below can still upgrade/refine. Respects dismissal.
     this._instantShown = false;
+    this._chatRecordPending = true;   // /api/chat records its event when it returns
     this.api('/api/scan', { text }).then(r => {
       if (!r || r.level < 1 || r.joking_context) return;
       const phrase = (r.hits && r.hits[0] && r.hits[0].phrase) || null;
@@ -2174,6 +2259,10 @@ const App = {
       const cat = ((l1.categories && l1.categories[0]) || (j.categories && j.categories[0]) || 'distress');
       const phrase = (l1.hits && l1.hits[0] && l1.hits[0].phrase) || null;
       this.lastTrigger = { level: lvl, cat: cat, snippet: text, phrase: phrase };
+      try {
+        const st = await this.api('/api/status');
+        this._noteSeq(st, 'events');
+      } catch (e) {}
       if (act.route_to_human && act.resources && act.resources.length) {
         const lines = act.resources.map(r => `• ${r.name} — ${r.contact} (${r.available})`).join('\n');
         this.history.push({ role: 'assistant', content: 'You deserve real support right now:\n' + lines });
@@ -2190,7 +2279,7 @@ const App = {
       } else if (!this._isDismissed(text, phrase) && lvl !== 'none') {
         this._dismissedSig = null; this._suppressUntil = 0;
         if (lvl === 'crisis' || lvl === 'high' || act.route_to_human) { this.urgentShown = false; this.openUrgent(); }
-        else if (lvl === 'moderate' || lvl === 'low') { this.gentleShown = false; this.openGentle(); }
+        else if ((lvl === 'moderate' || lvl === 'low') && !this._instantShown) { this.gentleShown = false; this.openGentle(); }
       }
     } catch (e) {
       this.history.push({ role: 'assistant', content: "I'm here with you. (Connection hiccup — try again in a moment.)" });
@@ -2204,7 +2293,7 @@ const App = {
           this._dismissedSig = null; this.urgentShown = false; this._suppressUntil = 0; this.openUrgent();
         }
       } catch (_) {}
-    } finally { this._sending = false; }
+    } finally { this._sending = false; this._chatRecordPending = false; }
   },
 
   // ---- Help a Friend (coach mode) ----
@@ -2300,6 +2389,15 @@ const App = {
     if (document.getElementById('popup-urgent').style.display !== 'none' || document.getElementById('popup-gentle').style.display !== 'none') return;
     try {
       const g = await this.api('/api/gating');
+      this._noteSeq(g, 'event_count');
+      // gating.urgent stays true for days after one crisis event. Re-opening
+      // on every poll/reload replayed the same check-in. Surface only when
+      // the latest event is newer than the one the user already dismissed.
+      const seq = Number(this._lastEventSeq || 0);
+      if (!seq) return;
+      if (this._settlePendingAck(seq)) return;
+      const ack = this._ackedSeq();
+      if (ack !== null && seq <= ack) return;
       if (g.urgent && !this.urgentShown) this.openUrgent();
       else if (g.gentle && !this.gentleShown && this.toggles.notify !== false) this.openGentle();
     } catch(e){}

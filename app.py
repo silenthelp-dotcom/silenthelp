@@ -690,7 +690,8 @@ def _edit_distance_at_most(a: str, b: str, budget: int) -> bool:
     return prev[lb] <= budget
 
 
-def _pipeline(message: str, record: bool = False, toggles: dict | None = None):
+def _pipeline(message: str, record: bool = False, toggles: dict | None = None,
+              dedupe: bool = False):
     """
     Graded layered detection. Honors the Settings toggles.
 
@@ -713,6 +714,9 @@ def _pipeline(message: str, record: bool = False, toggles: dict | None = None):
       - otherwise                           -> the higher of the two levels
 
     `record` persists category/level only (never raw text) for Layer-4 gating.
+    `dedupe` skips that write when the same normalized text was already recorded
+    recently. Passive re-scans use it; an explicit chat send does not, so a
+    person repeating themselves still counts as a new message.
     """
     tog = toggles if toggles is not None else store.get_settings()["toggles"]
     keyword_on = tog.get("keyword", True)
@@ -734,7 +738,7 @@ def _pipeline(message: str, record: bool = False, toggles: dict | None = None):
             "_l1_tier3": True, "surface": "urgent",
         }
         action = detection.decide_response({"risk_level": "crisis"})
-        if record:
+        if record and not (dedupe and store.claim_detection(message)):
             store.record_event(1, "crisis", (l1["categories"] or ["crisis"])[0])
             _maybe_auto_escalate(message)
         return l1, judgment, action
@@ -766,7 +770,7 @@ def _pipeline(message: str, record: bool = False, toggles: dict | None = None):
             "surface": "urgent" if lvl in ("crisis", "high") else "gentle",
         }
         action = detection.decide_response({"risk_level": lvl})
-        if record:
+        if record and not (dedupe and store.claim_detection(message)):
             store.record_event(1, lvl, (l1["categories"] or ["unknown"])[0])
         return l1, judgment, action
 
@@ -875,7 +879,7 @@ def _pipeline(message: str, record: bool = False, toggles: dict | None = None):
                 "categories": categories or judgment.get("categories", [])}
     action = detection.decide_response({"risk_level": final})
 
-    if record and final != "none":
+    if record and final != "none" and not (dedupe and store.claim_detection(message)):
         # Attribute the event to the layer that ACTUALLY produced the final
         # verdict. The semantic model now decides `final`, so:
         #   - semantic off / failed  -> L1 drove it (final == l1_level)
@@ -1810,7 +1814,8 @@ def api_monitor():
     # give them the default all-layers-on config, and record nothing.
     default_toggles = {"keyword": True, "semantic": True, "behavioral": True, "trend": True}
     l1, judgment, action = _pipeline(text, record=bool(authed),
-                                     toggles=None if authed else default_toggles)
+                                     toggles=None if authed else default_toggles,
+                                     dedupe=True)
     gating = store.gating() if authed else {"gentle": False, "urgent": False,
                                             "streak": 0, "layers": []}
     return jsonify({"l1": l1, "judgment": judgment, "action": action,

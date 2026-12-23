@@ -260,12 +260,11 @@ enum Backend {
         // /api/monitor records an event on every accepted post, so a repeat
         // inside the quiet window asks /classify instead. That returns the
         // same verdict and records nothing.
-        if RepeatGuard.monitoredRecently(text) {
+        if RepeatGuard.claimMonitor(text) {
             shLog("monitor skipped record (same text already submitted)")
             post("/classify", ["message": text], done)
             return
         }
-        RepeatGuard.rememberMonitor(text)
         post("/api/monitor", ["text": text], done)
     }
 
@@ -345,66 +344,134 @@ enum AXReader {
 // moment does not stack or fire again while it is still on screen.
 enum RepeatGuard {
     static let window: TimeInterval = Config.samePhraseSeconds
+    private static let lock = NSLock()
     private static var scans: [String: Date] = [:]
     private static var monitors: [String: Date] = [:]
     private static var lastPopupAt = Date.distantPast
     private static var lastSurfacedText = ""
 
+    /// Lowercase, drop punctuation, collapse all whitespace (including
+    /// non-breaking spaces). OCR re-reads of the same writing often differ
+    /// only by punctuation or spacing.
     static func normalize(_ text: String) -> String {
-        text.lowercased().split { $0.isWhitespace }.joined(separator: " ")
+        let lowered = text.precomposedStringWithCompatibilityMapping.lowercased()
+        let stripped = String(lowered.map { ch -> Character in
+            if ch.isWhitespace { return " " }
+            if ch.isPunctuation || ch.isSymbol { return " " }
+            return ch
+        })
+        return stripped.split(separator: " ").joined(separator: " ")
+    }
+
+    /// Same writing seen through two readers (focused field vs OCR of the
+    /// window around it), where `previous` was seen/surfaced first and
+    /// `current` is the new reading.
+    ///  - equal after normalization -> same moment;
+    ///  - `current` is contained in `previous` -> same moment (the field text
+    ///    sits inside the OCR of the window that already surfaced);
+    ///  - `previous` is contained in `current` -> same moment only if the
+    ///    extra text is small window chrome (<= 24 chars and <= 4 words).
+    /// Plain containment either way was too loose: a new, longer message that
+    /// includes an earlier phrase ("... and i want to kill myself") is a
+    /// different moment and must still be checked and recorded.
+    static func sameMoment(previous: String, current: String) -> Bool {
+        if previous.isEmpty || current.isEmpty { return false }
+        if previous == current { return true }
+        guard current.count >= 8, previous.count >= 8 else { return false }
+        if previous.contains(current) { return true }
+        if current.contains(previous) {
+            guard let r = current.range(of: previous) else { return false }
+            let extra = (current[..<r.lowerBound] + " " + current[r.upperBound...])
+            let extraChars = extra.filter { !$0.isWhitespace }.count
+            let extraWords = extra.split(separator: " ").count
+            return extraChars <= 24 && extraWords <= 4
+        }
+        return false
+    }
+
+    /// OCR jitter: same length ballpark and at most a couple of character edits.
+    static func nearDuplicate(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        let la = Array(a), lb = Array(b)
+        let budget = max(1, min(3, max(la.count, lb.count) / 25))
+        if abs(la.count - lb.count) > budget { return false }
+        if la.isEmpty || lb.isEmpty { return false }
+        var prev = Array(0...lb.count)
+        for i in 1...la.count {
+            var cur = [i] + Array(repeating: 0, count: lb.count)
+            for j in 1...lb.count {
+                let cost = la[i-1] == lb[j-1] ? 0 : 1
+                cur[j] = min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + cost)
+            }
+            prev = cur
+        }
+        return prev[lb.count] <= budget
     }
 
     static func scannedRecently(_ text: String) -> Bool {
-        prune()
+        lock.lock(); defer { lock.unlock() }
+        pruneLocked()
         guard let seen = scans[normalize(text)] else { return false }
         return Date().timeIntervalSince(seen) < window
     }
 
     static func rememberScan(_ text: String) {
-        prune()
+        lock.lock(); defer { lock.unlock() }
+        pruneLocked()
         scans[normalize(text)] = Date()
     }
 
-    static func monitoredRecently(_ text: String) -> Bool {
-        prune()
+    /// Atomically decide whether this monitor submission repeats a recent one.
+    /// If it does not, it is remembered here, so two readers submitting the
+    /// same writing at the same moment cannot both record it.
+    static func claimMonitor(_ text: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        pruneLocked()
         let current = normalize(text)
         guard !current.isEmpty else { return false }
         for (seen, at) in monitors where Date().timeIntervalSince(at) < window {
-            if seen == current || seen.contains(current) || current.contains(seen) {
-                return true
-            }
+            if sameMoment(previous: seen, current: current) { return true }
+        }
+        monitors[current] = Date()
+        return false
+    }
+
+    static func monitoredRecently(_ text: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        pruneLocked()
+        let current = normalize(text)
+        guard !current.isEmpty else { return false }
+        for (seen, at) in monitors where Date().timeIntervalSince(at) < window {
+            if sameMoment(previous: seen, current: current) { return true }
         }
         return false
     }
 
-    static func rememberMonitor(_ text: String) {
-        prune()
-        monitors[normalize(text)] = Date()
-    }
-
     static func popupRecently() -> Bool {
-        Date().timeIntervalSince(lastPopupAt) < window
+        lock.lock(); defer { lock.unlock() }
+        return Date().timeIntervalSince(lastPopupAt) < window
     }
 
     static func notePopup() {
+        lock.lock(); defer { lock.unlock() }
         lastPopupAt = Date()
     }
 
     static func noteSurfacedText(_ text: String) {
+        lock.lock(); defer { lock.unlock() }
         lastSurfacedText = normalize(text)
     }
 
-    /// True when this field text is the same writing OCR already surfaced.
+    /// True when this text is the same writing that already caused a popup.
     static func overlapsLastSurface(_ text: String) -> Bool {
-        guard popupRecently(), !lastSurfacedText.isEmpty else { return false }
+        lock.lock(); defer { lock.unlock() }
+        guard Date().timeIntervalSince(lastPopupAt) < window, !lastSurfacedText.isEmpty else { return false }
         let current = normalize(text)
         guard !current.isEmpty else { return false }
-        return current == lastSurfacedText
-            || lastSurfacedText.contains(current)
-            || current.contains(lastSurfacedText)
+        return sameMoment(previous: lastSurfacedText, current: current)
     }
 
-    private static func prune() {
+    private static func pruneLocked() {
         let cutoff = Date().addingTimeInterval(-window)
         scans = scans.filter { $0.value >= cutoff }
         monitors = monitors.filter { $0.value >= cutoff }
@@ -842,7 +909,10 @@ final class ScreenReader {
         // characters and never reached Backend.scan at all. Matched to the
         // same threshold used everywhere else.
         let normalizedText = RepeatGuard.normalize(text)
-        guard text.count >= Config.minChars, normalizedText != lastText else { return }
+        // Skip unchanged screens, including OCR jitter (a character or two of
+        // recognition noise) that used to look like new text every pass.
+        guard text.count >= Config.minChars,
+              !(normalizedText == lastText || RepeatGuard.nearDuplicate(normalizedText, lastText)) else { return }
         lastText = normalizedText
 
         // Don't scan our OWN web app's screen — the dashboard/chat contain the
@@ -885,7 +955,7 @@ final class ScreenReader {
             let normalizedPhrase = RepeatGuard.normalize(phrase)
             let phraseStillVisible = !normalizedPhrase.isEmpty
                 && RepeatGuard.normalize(text).contains(normalizedPhrase)
-            if !normalizedPhrase.isEmpty && normalizedPhrase == RepeatGuard.normalize(self.lastPopPhrase)
+            if !normalizedPhrase.isEmpty && RepeatGuard.nearDuplicate(normalizedPhrase, RepeatGuard.normalize(self.lastPopPhrase))
                 && (phraseStillVisible || Date() < self.lastPopAt.addingTimeInterval(Config.samePhraseSeconds)) {
                 return
             }
