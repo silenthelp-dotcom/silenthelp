@@ -287,10 +287,19 @@ _HYPERBOLE_STRONG = _rx(
 # not queue up an episode. Blocked like any joke by real risk signals / "not
 # joking" (see assess()), and the explicit term is still capped to low, not erased.
 _MEDIA_ACTIVITY = re.compile(
-    r"\b(?:kms|kys|kill\s+myself|end\s+me)\b[^.!?;,\n]*?"
+    r"\b(?:would|wld|i'?d|gonna|finna)\s+(?:just\s+)?(?:kms|kys|kill\s+myself)\b[^.!?;,\n]*?"
     r"\b(?:then|and\s+then|before|after)\s+"
     r"(?:watch(?:ing)?|play(?:ing)?|finish(?:ing)?|see(?:ing)?)\s+"
     r"(?:this|that|the)\s+(?:movie|episode|show|season|game|series|book|level)\b",
+    re.IGNORECASE)
+# Any real-intent cue anywhere in the message vetoes the media marker: means,
+# goodbyes, self-harm behaviour, alone/secrecy, intent verbs, timelines.
+_MEDIA_VETO = re.compile(
+    r"\b(?:pills?|gun|rope|knife|blade|razor|bridge|roof|overdose|od|cut(?:ting)?|cuts|bleed\w*|"
+    r"good\s*bye|goodbye|bye|farewell|last|alone|tonight|tomorrow|today|rn|now|soon|plan(?:ned|ning)?|"
+    r"going\s+to|will|want\s+to|wanna|need\s+to|decided|ready|really|seriously|actually|"
+    r"nobody|no\s+one|everyone|everybody|notice|without\s+me|better\s+off|burden|"
+    r"sorry|forgive|note|letter|room|home|house|jump\w*|hang\w*|shoot\w*|drown\w*)\b",
     re.IGNORECASE)
 
 # "for real / not joking" — turns a joke reading off.
@@ -382,7 +391,8 @@ def analyze(text: str) -> Dict[str, Any]:
         "weak_joke": bool(_WEAK_JOKE.search(t)),
         "referent": bool(_REFERENT.search(t)),
         "gaming": bool(_GAMING.search(t)),
-        "media_activity": bool(_MEDIA_ACTIVITY.search(t)),
+        "media_activity": bool(_MEDIA_ACTIVITY.search(t)) and not _MEDIA_VETO.search(t)
+                          and not risk and not timeline,
         "hyperbole_frame": bool(_HYPERBOLE_FRAME.search(t)),
         "hyperbole_strong": bool(_HYPERBOLE_STRONG.search(t)),
         "serious_marker": bool(_SERIOUS_MARKER.search(t)),
