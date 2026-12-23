@@ -1263,8 +1263,20 @@ def _analyze(variants: List[str]) -> Dict[str, Any]:
         risk[k] = max(risk.get(k, 0), v)
     out["risk"] = risk
     for k in ("laugh", "weak_joke", "referent", "gaming", "hyperbole_frame",
-              "serious_marker", "minimise", "continuation_time", "tired", "timeline", "fiction"):
+              "serious_marker", "minimise", "continuation_time", "tired", "timeline", "fiction",
+              "media_activity"):
         out[k] = sigs[0][k] or sigs[1][k]
+    if out["media_activity"]:
+        # Remainder rule: the media joke only counts if, with that phrase cut
+        # out, nothing else in the message carries any risk.
+        for v in (variants[0], variants[-1]):
+            rem = context_signals.media_remainder(v)
+            if rem is None:
+                continue
+            rb, rv = _scan_variants(rem) if rem.strip() else ({"level": 0}, [rem])
+            rs = _analyze(rv) if rem.strip() else {"risk": {}, "timeline": False, "tired": False}
+            if rb["level"] >= 1 or rs["risk"] or rs["timeline"] or rs["tired"]:
+                out["media_activity"] = False
     return out
 
 

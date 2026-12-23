@@ -287,11 +287,22 @@ _HYPERBOLE_STRONG = _rx(
 # not queue up an episode. Blocked like any joke by real risk signals / "not
 # joking" (see assess()), and the explicit term is still capped to low, not erased.
 _MEDIA_ACTIVITY = re.compile(
-    r"\b(?:would|wld|i'?d|gonna|finna)\s+(?:just\s+)?(?:kms|kys|kill\s+myself)\b[^.!?;,\n]*?"
+    r"\b(?:(?:would|wld|i'?d)\s+(?:just\s+)?(?:kms|kys|kill\s+myself)|(?:gonna|finna)\s+(?:just\s+)?(?:kms|kys))\b"
+    r"[^.!?;,\n]*?"
     r"\b(?:then|and\s+then|before|after)\s+"
     r"(?:watch(?:ing)?|play(?:ing)?|finish(?:ing)?|see(?:ing)?)\s+"
     r"(?:this|that|the)\s+(?:movie|episode|show|season|game|series|book|level)\b",
     re.IGNORECASE)
+
+
+def media_remainder(text: str) -> Optional[str]:
+    """The message with the media-joke span cut out, or None if it has none.
+    The media cap only applies when this remainder carries no risk at all
+    (layer1.scan checks that with the normal keyword + context scan)."""
+    m = _MEDIA_ACTIVITY.search(text or "")
+    return (text[:m.start()] + " " + text[m.end():]).strip() if m else None
+
+
 # Any real-intent cue anywhere in the message vetoes the media marker: means,
 # goodbyes, self-harm behaviour, alone/secrecy, intent verbs, timelines.
 _MEDIA_VETO = re.compile(
