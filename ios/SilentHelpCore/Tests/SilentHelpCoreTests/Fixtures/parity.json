@@ -3755,5 +3755,140 @@
   "history": [],
   "id": "extra-093",
   "text": "i love this song"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-094",
+  "text": "k*ms"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-095",
+  "text": "K*MS"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-096",
+  "text": "k m s"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-097",
+  "text": "K M S"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-098",
+  "text": "K M S 💀"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-099",
+  "text": "k.m.s"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-100",
+  "text": "kmsss"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-101",
+  "text": "KMS this test 💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-102",
+  "text": "i want to k*ms"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-103",
+  "text": "I WANT TO K M S"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "level": 0,
+   "matched": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-104",
+  "text": "5 KMS run today"
  }
 ]
