@@ -1063,6 +1063,14 @@ def _uncensor(tok: str) -> str:
     pat = re.compile("^" + re.sub(r"\*+", lambda m: f"[a-z]{{1,{len(m.group(0)) + 1}}}",
                                   re.escape(tok).replace(r"\*", "*")) + "$")
     hits = [w for w in _TYPO_VOCAB if len(w) >= 3 and pat.match(w)]
+    if not hits:
+        # Censored slang ("k*ms", "k*ys"): only when no real word fits, and only if exactly one slang token does.
+        # The star may be a swallowed letter or pure decoration, so it can stand for zero letters here.
+        spat = re.compile("^" + re.sub(r"\*+", lambda m: f"[a-z]{{0,{len(m.group(0))}}}",
+                                       re.escape(tok).replace(r"\*", "*")) + "$")
+        slang = [w for w in (*_SLANG_TOKENS, "kms") if w.isalpha() and len(w) >= 3 and spat.match(w)]
+        if len(slang) == 1:
+            return slang[0]
     if len(hits) == 1:
         return hits[0]
     strong = [w for w in hits if w in ("suicide", "suicidal", "kill", "myself", "die", "dead", "self", "harm")]

@@ -2611,6 +2611,71 @@
  {
   "expected": {
    "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-077",
+  "text": "i want to k*ms"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-078",
+  "text": "i'm going to k*ms tonight"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-079",
+  "text": "k!ll myself tonight"
+ },
+ {
+  "expected": {
+   "categories": [
+    "received_threat"
+   ],
+   "level": 3,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-080",
+  "text": "i want to k.y.s"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "level": 1,
+   "matched": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-057",
+  "text": "k*ms this test 💀"
+ },
+ {
+  "expected": {
+   "categories": [
     "major_stress"
    ],
    "level": 2,
@@ -3758,10 +3823,12 @@
  },
  {
   "expected": {
-   "categories": [],
-   "level": 0,
-   "matched": false,
-   "tier3": false
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
   },
   "history": [],
   "id": "extra-094",
@@ -3769,10 +3836,12 @@
  },
  {
   "expected": {
-   "categories": [],
-   "level": 0,
-   "matched": false,
-   "tier3": false
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
   },
   "history": [],
   "id": "extra-095",
@@ -3858,10 +3927,12 @@
  },
  {
   "expected": {
-   "categories": [],
-   "level": 0,
-   "matched": false,
-   "tier3": false
+   "categories": [
+    "crisis"
+   ],
+   "level": 4,
+   "matched": true,
+   "tier3": true
   },
   "history": [],
   "id": "extra-102",
