@@ -35,6 +35,7 @@ targets:
       - package: SilentHelpCore
       - target: SilentHelpKeyboard
         embed: true
+      - sdk: AppIntents.framework
     info:
       path: SilentHelp/App/Info.plist
       properties:
