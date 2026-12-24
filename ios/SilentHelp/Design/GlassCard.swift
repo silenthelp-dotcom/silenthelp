@@ -24,8 +24,8 @@ struct GlassSurface<S: InsettableShape>: ViewModifier {
         if #available(iOS 26, *) {
             content
                 .glassEffect(.regular.tint(tint?.opacity(0.25)).interactive(false), in: shape)
-                .overlay(shape.fill(Color.white.opacity(selected ? 0.12 : 0)))
-                .overlay { if selected { shape.strokeBorder(Self.border(selected: true), lineWidth: 1.4) } }
+                .overlay(shape.fill(Color.white.opacity(selected ? 0.12 : 0)).allowsHitTesting(false))
+                .overlay { if selected { shape.strokeBorder(Self.border(selected: true), lineWidth: 1.4).allowsHitTesting(false) } }
         } else {
             content
                 .background {
@@ -41,8 +41,9 @@ struct GlassSurface<S: InsettableShape>: ViewModifier {
                         LinearGradient(colors: [Color.white.opacity(selected ? 0.20 : 0.10), .clear],
                                        startPoint: .top, endPoint: .center),
                         lineWidth: 1)
+                    .allowsHitTesting(false)
                 }
-                .overlay { shape.strokeBorder(Self.border(selected: selected), lineWidth: 1.4) }
+                .overlay { shape.strokeBorder(Self.border(selected: selected), lineWidth: 1.4).allowsHitTesting(false) }
                 .clipShape(shape)
         }
     }
