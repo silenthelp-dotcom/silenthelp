@@ -127,7 +127,7 @@ final class KeyboardModel: ObservableObject {
 
     var totalHeight: CGFloat {
         switch (strip, expanded) {
-        case (.hidden, _): return Self.keysHeight + 8
+        case (.hidden, _): return Self.keysHeight + 48  // room for the top row's key preview
         case (_, false): return Self.keysHeight + Self.stripHeight
         case (_, true): return Self.keysHeight + Self.expandedHeight
         }

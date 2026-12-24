@@ -13,7 +13,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .black
+        view.backgroundColor = KeyPalette.uiBackground
         model.target = self
 
         let h = view.heightAnchor.constraint(equalToConstant: model.totalHeight)
@@ -36,7 +36,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
     private func installHost() {
         guard host == nil else { return }
         let host = UIHostingController(rootView: KeyboardView(model: model))
-        host.view.backgroundColor = .black
+        host.view.backgroundColor = KeyPalette.uiBackground
         host.view.translatesAutoresizingMaskIntoConstraints = false
         addChild(host)
         view.addSubview(host.view)
@@ -48,6 +48,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
         ])
         host.didMove(toParent: self)
         self.host = host
+        applyAppearance()
     }
 
     private func removeHost() {
@@ -101,7 +102,25 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
         height.constant = model.totalHeight
     }
 
+    /// Follow the host field's keyboard appearance; otherwise the system setting.
+    private func applyAppearance() {
+        let style: UIUserInterfaceStyle
+        switch textDocumentProxy.keyboardAppearance ?? .default {
+        case .dark: style = .dark
+        case .light: style = .light
+        default: style = .unspecified
+        }
+        view.overrideUserInterfaceStyle = style
+        host?.overrideUserInterfaceStyle = style
+    }
+
+    override func traitCollectionDidChange(_ previous: UITraitCollection?) {
+        super.traitCollectionDidChange(previous)
+        applyAppearance()
+    }
+
     private func refreshTraits() {
+        applyAppearance()
         model.returnLabel = Self.label(for: textDocumentProxy.returnKeyType ?? .default)
     }
 
