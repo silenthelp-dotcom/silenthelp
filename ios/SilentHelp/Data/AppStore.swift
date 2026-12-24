@@ -14,7 +14,8 @@ struct MomentEvent: Codable, Identifiable {
     let isJoke: Bool
 }
 
-enum NotifyStyle: String, Codable { case gentle, direct, silent }
+/// Style changes wording of gentle alerts only; urgent alerts are never affected.
+enum NotifyStyle: String, Codable { case gentle, direct }
 
 struct Settings: Codable {
     var smarterChecks = false
@@ -22,6 +23,16 @@ struct Settings: Codable {
     var trustedContact: String?
     var lastIntentRun: Date?
     var userName: String?
+
+    init() {}
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        smarterChecks = try c.decodeIfPresent(Bool.self, forKey: .smarterChecks) ?? false
+        notifyStyle = try c.decodeIfPresent(NotifyStyle.self, forKey: .notifyStyle) ?? .gentle
+        trustedContact = try c.decodeIfPresent(String.self, forKey: .trustedContact)
+        lastIntentRun = try c.decodeIfPresent(Date.self, forKey: .lastIntentRun)
+        userName = try c.decodeIfPresent(String.self, forKey: .userName)
+    }
 }
 
 /// `text` is the only raw message text in the store. It is blanked by `closeIncoming`
@@ -30,10 +41,31 @@ struct IncomingItem: Codable {
     let id: UUID
     let sender: String?
     var text: String
-    let result: ScanResult
+    var result: ScanResult
     let level: Int
     let created: Date
     var dismissed: Bool = false
+
+    init(id: UUID, sender: String?, text: String, result: ScanResult, level: Int, created: Date, dismissed: Bool = false) {
+        self.id = id; self.sender = sender; self.text = text; self.result = result
+        self.level = level; self.created = created; self.dismissed = dismissed
+    }
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        sender = try c.decodeIfPresent(String.self, forKey: .sender)
+        text = try c.decode(String.self, forKey: .text)
+        result = try c.decode(ScanResult.self, forKey: .result)
+        level = try c.decode(Int.self, forKey: .level)
+        created = try c.decode(Date.self, forKey: .created)
+        dismissed = try c.decodeIfPresent(Bool.self, forKey: .dismissed) ?? false
+    }
+
+    /// Result with `hits` removed: Hit.phrase is matched raw text.
+    static func stripped(_ r: ScanResult) -> ScanResult {
+        ScanResult(level: r.level, tier3: r.tier3, matched: r.matched, categories: r.categories,
+                   hits: [], isJoke: r.isJoke, realRiskSignal: r.realRiskSignal)
+    }
 }
 
 /// Concurrency: `@MainActor`. The App Intent (Task 9) runs off-main and must hop with
@@ -43,9 +75,10 @@ struct IncomingItem: Codable {
 @Observable
 final class AppStore {
     static let shared: AppStore = {
-        let base = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                                 appropriateFor: nil, create: true))
-            ?? FileManager.default.temporaryDirectory
+        guard let base = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                      appropriateFor: nil, create: true) else {
+            fatalError("Application Support directory unavailable")
+        }
         return AppStore(baseDirectory: base.appendingPathComponent("SilentHelp", isDirectory: true))
     }()
 
@@ -58,9 +91,12 @@ final class AppStore {
     @ObservationIgnored let jokeTrend: JokeTrend
     @ObservationIgnored private let storeURL: URL
     @ObservationIgnored private let now: () -> Date
-    /// Set when the store file existed but could not be read; saving is then disabled
-    /// so a locked/unreadable file is never overwritten with an empty state.
+    /// Set when the store file existed but could not be read (transient I/O error);
+    /// saving is then disabled until a reload succeeds, so it is never overwritten with empty state.
     @ObservationIgnored private var readFailed = false
+    /// Short reason, no content. Non-nil while the store is unreadable, was reset after
+    /// corruption, or a write failed.
+    private(set) var loadError: String?
 
     private struct Snapshot: Codable {
         var settings: Settings
@@ -81,18 +117,60 @@ final class AppStore {
     }
 
     private func load() {
-        guard FileManager.default.fileExists(atPath: storeURL.path) else { return }
-        guard let data = try? Data(contentsOf: storeURL) else { readFailed = true; return }
-        guard let s = try? JSONDecoder().decode(Snapshot.self, from: data) else { readFailed = true; return }
-        settings = s.settings; events = s.events; weekly = s.weekly
-        pendingIncoming = Dictionary(uniqueKeysWithValues: s.pendingIncoming.map { ($0.id, $0) })
+        guard FileManager.default.fileExists(atPath: storeURL.path) else { readFailed = false; return }
+        let data: Data
+        do { data = try Data(contentsOf: storeURL) } catch {
+            readFailed = true; loadError = "Could not read saved data (it may be locked)."; return
+        }
+        readFailed = false
+        do {
+            let s = try JSONDecoder().decode(Snapshot.self, from: data)
+            settings = s.settings; events = s.events; weekly = s.weekly
+            pendingIncoming = Dictionary(uniqueKeysWithValues: s.pendingIncoming.map { ($0.id, $0) })
+            loadError = nil
+        } catch {
+            quarantineCorrupt()
+        }
+    }
+
+    /// Renames an undecodable store aside (still protected, excluded from backup) and starts fresh.
+    private func quarantineCorrupt() {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyyMMdd-HHmmss"
+        let dest = storeURL.deletingLastPathComponent()
+            .appendingPathComponent("store.corrupt-\(f.string(from: now())).json")
+        try? FileManager.default.removeItem(at: dest)
+        if (try? FileManager.default.moveItem(at: storeURL, to: dest)) != nil {
+            applyFileAttributes(dest)
+            loadError = "Saved data was damaged and was set aside; starting fresh."
+        } else {
+            readFailed = true  // cannot safely replace it
+            loadError = "Saved data is damaged and could not be set aside."
+        }
+    }
+
+    private func applyFileAttributes(_ url: URL) {
+        var u = url
+        var v = URLResourceValues(); v.isExcludedFromBackup = true
+        try? u.setResourceValues(v)
+        #if os(iOS)
+        try? FileManager.default.setAttributes(
+            [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: url.path)
+        #endif
+    }
+
+    /// Retries a failed read. Call on foreground.
+    func reloadIfNeeded() {
+        guard readFailed else { return }
+        load()
     }
 
     func save() {
+        if readFailed { load() }
         guard !readFailed else { return }
         let snap = Snapshot(settings: settings, events: events, weekly: weekly,
                             pendingIncoming: Array(pendingIncoming.values))
-        guard let data = try? JSONEncoder().encode(snap) else { return }
+        guard let data = try? JSONEncoder().encode(snap) else { loadError = "Could not save."; return }
         try? FileManager.default.createDirectory(at: storeURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         #if os(iOS)
         // UntilFirstUserAuthentication: the Message automation runs while the phone is locked.
@@ -100,10 +178,8 @@ final class AppStore {
         #else
         let opts: Data.WritingOptions = [.atomic]
         #endif
-        guard (try? data.write(to: storeURL, options: opts)) != nil else { return }
-        var u = storeURL
-        var v = URLResourceValues(); v.isExcludedFromBackup = true
-        try? u.setResourceValues(v)
+        do { try data.write(to: storeURL, options: opts) } catch { loadError = "Could not save."; return }
+        applyFileAttributes(storeURL)
     }
 
     func record(_ e: MomentEvent) {
@@ -116,7 +192,8 @@ final class AppStore {
         let cutoff = now().addingTimeInterval(-24 * 3600)
         let before = pendingIncoming.count
         pendingIncoming = pendingIncoming.filter { $0.value.created >= cutoff }
-        if pendingIncoming.count != before { save() }
+        let changed = pendingIncoming.count != before  // whole item (text and hits) is dropped
+        if changed { save() }
     }
 
     /// Opened-and-closed: blanks the raw text but keeps the item with `dismissed = true`
@@ -125,6 +202,7 @@ final class AppStore {
         guard var i = pendingIncoming[id] else { return }
         i.text = ""
         i.dismissed = true
+        i.result = IncomingItem.stripped(i.result)
         pendingIncoming[id] = i
         save()
     }
@@ -133,7 +211,12 @@ final class AppStore {
     func wipeEverything() {
         settings = Settings(); events = []; weekly = .empty(now: now()); pendingIncoming = [:]
         try? FileManager.default.removeItem(at: storeURL)
-        readFailed = false
+        let dir = storeURL.deletingLastPathComponent()
+        for u in (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
+        where u.lastPathComponent.hasPrefix("store.corrupt-") {
+            try? FileManager.default.removeItem(at: u)
+        }
+        readFailed = false; loadError = nil
         senderHistory.purgeAll()
         jokeTrend.purgeAll()
     }

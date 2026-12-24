@@ -61,13 +61,54 @@ final class AppStoreTests: XCTestCase {
         XCTAssertEqual(s2.settings.userName, "A")
     }
 
-    func testFailedReadNeverOverwrites() throws {
-        try FileManager.default.createDirectory(at: base.appendingPathComponent("store.json"), withIntermediateDirectories: true)
+    func testTransientReadFailureNeverOverwritesThenRecovers() throws {
+        let url = base.appendingPathComponent("store.json")
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         let s = makeStore()
+        XCTAssertNotNil(s.loadError)
         s.record(MomentEvent(id: UUID(), date: clock, source: .voice, subject: nil, level: 1, category: nil, isJoke: false))
         var isDir: ObjCBool = false
-        XCTAssertTrue(FileManager.default.fileExists(atPath: base.appendingPathComponent("store.json").path, isDirectory: &isDir))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir))
         XCTAssertTrue(isDir.boolValue)
+        // Recovery: file becomes readable (valid store), reloadIfNeeded picks it up.
+        try FileManager.default.removeItem(at: url)
+        let other = makeStore(); other.settings.userName = "Z"; other.save()
+        s.reloadIfNeeded()
+        XCTAssertNil(s.loadError)
+        XCTAssertEqual(s.settings.userName, "Z")
+    }
+
+    func testCorruptStoreIsQuarantinedAndWiped() throws {
+        try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        try Data("not json".utf8).write(to: base.appendingPathComponent("store.json"))
+        let s = makeStore()
+        XCTAssertNotNil(s.loadError)
+        let names = try FileManager.default.contentsOfDirectory(atPath: base.path)
+        XCTAssertTrue(names.contains { $0.hasPrefix("store.corrupt-") })
+        s.record(MomentEvent(id: UUID(), date: clock, source: .voice, subject: nil, level: 1, category: nil, isJoke: false))
+        XCTAssertEqual(makeStore().events.count, 1)
+        s.wipeEverything()
+        XCTAssertFalse(try FileManager.default.contentsOfDirectory(atPath: base.path).contains { $0.hasPrefix("store.corrupt-") })
+    }
+
+    func testCloseIncomingStripsHits() {
+        let s = makeStore()
+        let r = ScanResult(level: 3, tier3: false, matched: true, categories: ["c"],
+                           hits: [Hit(phrase: "rawsnippet", category: "c", tier: 3)], isJoke: false, realRiskSignal: true)
+        let i = IncomingItem(id: UUID(), sender: "Sam", text: "t", result: r, level: 3, created: clock)
+        s.pendingIncoming[i.id] = i
+        s.closeIncoming(i.id)
+        XCTAssertTrue(s.pendingIncoming[i.id]!.result.hits.isEmpty)
+        let raw = try! String(contentsOf: base.appendingPathComponent("store.json"), encoding: .utf8)
+        XCTAssertFalse(raw.contains("rawsnippet"))
+    }
+
+    func testOldIncomingWithoutDismissedDecodes() throws {
+        let i = item("x", at: clock)
+        var obj = try JSONSerialization.jsonObject(with: JSONEncoder().encode(i)) as! [String: Any]
+        obj.removeValue(forKey: "dismissed")
+        let back = try JSONDecoder().decode(IncomingItem.self, from: JSONSerialization.data(withJSONObject: obj))
+        XCTAssertFalse(back.dismissed)
     }
 
     func testWipeEverythingRemovesAllFiles() throws {
