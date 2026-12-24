@@ -127,6 +127,12 @@ enum VoiceReplies {
                   foundation: FoundationReply.isAvailable ? FoundationReply() : nil, urgent: urgent)
     }
 
+    /// Rules result first, deep result second: an urgent rules result is never downgraded;
+    /// otherwise the deep (combined) result is authoritative so pill and alert agree.
+    static func merge(quick: TurnTag, deep: TurnTag) -> TurnTag {
+        TurnTag(isJoke: deep.isJoke, alert: quick.alert == .urgent ? .urgent : deep.alert)
+    }
+
     /// Instant, rules-only tag (no deep check, nothing recorded). `tag` may later upgrade it.
     static func quickTag(_ text: String) -> TurnTag {
         let r = Detector.scan(text, history: [])

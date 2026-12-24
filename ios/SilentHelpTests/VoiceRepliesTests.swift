@@ -58,6 +58,25 @@ final class VoiceRepliesTests: XCTestCase {
         XCTAssertNotEqual(t.alert, .urgent)
     }
 
+    func testMergeNeverDowngradesUrgentAndUpgrades() {
+        let urgent = TurnTag(isJoke: false, alert: .urgent)
+        let none = TurnTag(isJoke: false, alert: .none)
+        XCTAssertEqual(VoiceReplies.merge(quick: urgent, deep: none).alert, .urgent)
+        XCTAssertEqual(VoiceReplies.merge(quick: none, deep: urgent).alert, .urgent)   // deep-only upgrade
+        XCTAssertEqual(VoiceReplies.merge(quick: TurnTag(isJoke: false, alert: .gentle), deep: none).alert, .none)
+    }
+
+    func testCheckTextMergeKeepsLevelAndAlertConsistent() {
+        let q = Detector.scan("i want to kms", history: [])
+        let d = Detector.scan("hello", history: [])
+        let m = CheckTextView.merge(quick: (q, q.level, .urgent), deep: (d, 0, .none))
+        XCTAssertEqual(m.alert, .urgent)
+        XCTAssertGreaterThanOrEqual(m.level, 4)
+        let m2 = CheckTextView.merge(quick: (d, 2, .gentle), deep: (d, 1, .none))
+        XCTAssertEqual(m2.level, 1)
+        XCTAssertEqual(m2.alert, .none)
+    }
+
     func testGuidesMatchSource() {
         XCTAssertEqual(Guide.allCases.map(\.title), ["Reflect on your day", "Prepare for your appointment", "Review an agreed goal"])
         XCTAssertTrue(Guide.allCases.allSatisfy { $0.prompts.count == 3 })

@@ -75,6 +75,14 @@ struct CheckTextView: View {
         }
     }
 
+    /// Urgent rules results are never downgraded; otherwise the deep result is shown as-is, so the
+    /// displayed level and alert always come from the same value.
+    static func merge(quick: (ScanResult, Int, SilentHelpCore.Alert),
+                      deep: (ScanResult, Int, SilentHelpCore.Alert)) -> (result: ScanResult, level: Int, alert: SilentHelpCore.Alert) {
+        if quick.2 == .urgent && deep.2 != .urgent { return (deep.0, max(deep.1, quick.1), .urgent) }
+        return (deep.0, deep.1, deep.2)
+    }
+
     private func run() {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty, !working else { return }
@@ -86,8 +94,8 @@ struct CheckTextView: View {
             let qa = Decision.alert(level: quick.level, tier3: quick.tier3)
             withAnimation(.easeOut(duration: 0.25)) { outcome = (quick, quick.level, qa) }
             let r = await Analyzer.shared.analyzeSelf(text: t, source: .checkText)
-            let alert: SilentHelpCore.Alert = qa == .urgent ? .urgent : r.2
-            withAnimation(.easeOut(duration: 0.25)) { outcome = (r.0, max(r.1, quick.level), alert) }
+            let merged = Self.merge(quick: (quick, quick.level, qa), deep: r)
+            withAnimation(.easeOut(duration: 0.25)) { outcome = merged }
             working = false
         }
     }

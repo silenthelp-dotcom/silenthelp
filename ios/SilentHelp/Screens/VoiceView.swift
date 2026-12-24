@@ -23,6 +23,7 @@ struct VoiceView: View {
     @State private var showUrgent = false
     @State private var work: Task<Void, Never>?
     @State private var generation = 0
+    @State private var listenGen = 0
     @State private var input = SpeechInput()
     @State private var speaker = Speaker()
     @FocusState private var typing: Bool
@@ -184,6 +185,7 @@ struct VoiceView: View {
 
     private func beginListening() {
         guard micAvailable else { return }
+        listenGen += 1
         listening = true            // set first so the held gesture doesn't re-enter
         speaker.stop()
         typing = false
@@ -204,9 +206,12 @@ struct VoiceView: View {
         guard listening else { return }
         listening = false
         partial = ""
+        listenGen += 1
+        let g = listenGen
         Task {
             let heard = await input.finish().trimmingCharacters(in: .whitespacesAndNewlines)
-            if !heard.isEmpty { send(heard) }
+            guard g == listenGen, !heard.isEmpty else { return }   // a newer session / Stop owns the input now
+            send(heard)
         }
     }
 
@@ -244,13 +249,15 @@ struct VoiceView: View {
             async let model: String? = startedUrgent ? nil : VoiceReplies.get(messages: history, guide: chosen, urgent: false)
 
             let tag = await VoiceReplies.tag(text, analyzer: Analyzer.shared)
-            guard live() else { return }
-            let merged = TurnTag(isJoke: tag.isJoke || quick.isJoke && tag.alert != .urgent,
-                                 alert: quick.alert == .urgent ? .urgent : tag.alert)
-            if let i = bubbles.firstIndex(where: { $0.id == bubble.id }) { bubbles[i].tag = merged }
+            let merged = VoiceReplies.merge(quick: quick, deep: tag)
+            // Safety beats supersession: an urgent upgrade is always shown, even for an older turn.
+            guard let i = bubbles.firstIndex(where: { $0.id == bubble.id }) else { return }   // view left
+            if live() || merged.alert == .urgent { bubbles[i].tag = merged }
             if merged.alert == .urgent && !urgentShown { urgentShown = true; withAnimation { showUrgent = true } }
 
-            if let reply = await model {
+            let upgraded = merged.alert == .urgent && !startedUrgent
+            if upgraded && live() { addBot(VoiceChat.safeFallback) }   // 988 line, not a chatty reply
+            if let reply = await model, !upgraded {
                 guard live() else { return }
                 addBot(reply)
             }
@@ -258,6 +265,7 @@ struct VoiceView: View {
     }
 
     private func stopAll() {
+        listenGen += 1
         work?.cancel()
         generation += 1
         if listening { listening = false; partial = "" }

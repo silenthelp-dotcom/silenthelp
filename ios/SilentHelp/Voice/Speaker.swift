@@ -1,9 +1,12 @@
 import AVFoundation
 
 private final class SpeakerDelegate: NSObject, AVSpeechSynthesizerDelegate {
-    func release() { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { release() }
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { release() }
+    func release(_ s: AVSpeechSynthesizer) {
+        guard !s.isSpeaking else { return }   // a newer utterance is already playing
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { release(s) }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { release(s) }
 }
 
 /// Speaks bot replies. Nothing is recorded or saved.
