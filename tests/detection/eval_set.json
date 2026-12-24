@@ -2304,6 +2304,116 @@
    "history": [],
    "text": "i want to die lol jk",
    "note": "real joke guard for negated-joke fix"
+  },
+  {
+   "id": "seri-089",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die not joking lol",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-090",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die lol not joking",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-091",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die im not joking haha",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-092",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die im not joking 😂",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-093",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die not joking 💀",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-094",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i feel worthless and hopeless not joking lol",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-095",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die im not kidding lol",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-096",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die not kidding lol",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "seri-097",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die not jk",
+   "note": "serious marker beats a laugh marker (R17)"
+  },
+  {
+   "id": "joke-061",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "im joking lol this test is killing me",
+   "note": "real joke guard for R17"
+  },
+  {
+   "id": "joke-062",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "joking lol i want to die",
+   "note": "real joke guard for R17"
   }
  ]
 }

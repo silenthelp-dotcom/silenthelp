@@ -511,7 +511,7 @@ _BENIGN_RE = re.compile(
 _LAUGH_RE = re.compile(
     r"(?:\blo+l+\b|\blm(?:f?a+o+)\b|\bro+fl\b|\bha(?:ha)+h?\b|\bhehe+\b|\bja(?:ja)+\b"
     r"|😂|🤣|😹|💀|\bso+\s+funny\b|\bhilarious\b|\bfunniest\b|\bcomedy\b"
-    r"|\bmeme\b|\bjk\b|\bjus+t?\s+kidding\b|" + context_signals.UNNEGATED_JOKING + r"|\bim\s+jokin\w*\b|\bcrying\s+laughing\b)",
+    r"|\bmeme\b|(?<!\bnot )\bjk\b|\bjus+t?\s+kidding\b|" + context_signals.UNNEGATED_JOKING + r"|\bim\s+jokin\w*\b|\bcrying\s+laughing\b)",
     re.IGNORECASE,
 )
 
@@ -686,7 +686,12 @@ def _scan_core(text: str) -> Dict[str, Any]:
     matchers). scan() runs this over several spellings of the message and then
     applies context."""
     benign = _benign_spans(text)
-    laugh_spans = [m.span() for m in _LAUGH_RE.finditer(text)]
+    # An explicit "not joking / for real" marker anywhere wins over every
+    # laugh marker (context_signals rule 3): no hyperbole drop, no fuzzy skip,
+    # no joke flag. "i want to die not joking lol" used to lose its hit here,
+    # before the context layer could protect it.
+    serious_marker = bool(context_signals._SERIOUS_MARKER.search(text))
+    laugh_spans = [] if serious_marker else [m.span() for m in _LAUGH_RE.finditer(text)]
     always_serious = bool(_ALWAYS_SERIOUS_RE.search(text))
 
     threat_m = _RECEIVED_THREAT_RE.search(text)

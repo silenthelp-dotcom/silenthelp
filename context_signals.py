@@ -247,11 +247,12 @@ _TIMELINE = re.compile(rf"\b{_TIME}\b", re.IGNORECASE)
 # hit as hyperbole. Text is whitespace-normalised, so fixed-width lookbehinds
 # suffice (and port to ICU unchanged). Shared with layer1._LAUGH_RE.
 UNNEGATED_JOKING = (
-    r"(?<!\bnot )(?<!\bnot even )(?<!n't )(?<!n't even )(?<!nt )(?<!nt even )\bjoking\b"
+    r"(?<!\bnot )(?<!\bnot even )(?<!\bnot rly )(?<!\bnot really )"
+    r"(?<!n't )(?<!n't even )(?<!nt )(?<!nt even )\bjoking\b"
 )
 _LAUGH = re.compile(
     r"(?:\blo+l+\b|\blm(?:f?a+o+)\b|\bro+fl\b|\bha(?:ha)+h?\b|\bhehe+\b|\bjaja\w*\b"
-    r"|😂|🤣|😹|💀|☠|\bjk\b|\bjus+t?\s+kidding\b|" + UNNEGATED_JOKING + r"|\bim\s+weak\b|\bcrying\s+laughing\b|\bkmsl\b)",
+    r"|😂|🤣|😹|💀|☠|(?<!\bnot )\bjk\b|\bjus+t?\s+kidding\b|" + UNNEGATED_JOKING + r"|\bim\s+weak\b|\bcrying\s+laughing\b|\bkmsl\b)",
     re.IGNORECASE)
 _WEAK_JOKE = re.compile(r"(?:😭|🙄|🤢|🤮|😩|😫|🥲|😤)")
 
@@ -323,7 +324,7 @@ _MEDIA_VETO = re.compile(
 
 # "for real / not joking" — turns a joke reading off.
 _SERIOUS_MARKER = re.compile(
-    r"\b(?:not\s+(?:even\s+)?(?:joking|kidding|a\s+joke)|no\s+joke|for\s+real(?:\s+this\s+time)?|"
+    r"\b(?:not\s+(?:even\s+|rly\s+|really\s+)?(?:joking|kidding|a\s+joke|jk)|no\s+joke|for\s+real(?:\s+this\s+time)?|"
     r"i\s+mean\s+it|i'?m\s+serious|im\s+serious|being\s+serious|seriously\s+though|srsly|"
     r"actually\s+not|fr\s+fr|this\s+isn'?t\s+a\s+joke|deadass\s+(?:not|serious)|"
     r"(?:is|was|are|ai)n'?t\s+(?:even\s+)?(?:joking|kidding))\b",
