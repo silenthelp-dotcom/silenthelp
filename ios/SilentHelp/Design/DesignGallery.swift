@@ -47,6 +47,11 @@ struct DesignGallery: View {
             }
         }
         .preferredColorScheme(.dark)
+        .onAppear {
+            assert(UIFont(name: "HelveticaNeue-Bold", size: 12) != nil, "HelveticaNeue-Bold missing")
+            print("font HelveticaNeue-Bold resolves:", UIFont(name: "HelveticaNeue-Bold", size: 12) != nil,
+                  "HelveticaNeue:", UIFont(name: "HelveticaNeue", size: 12) != nil)
+        }
     }
 }
 

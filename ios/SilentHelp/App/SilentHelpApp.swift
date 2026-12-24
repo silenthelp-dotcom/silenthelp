@@ -7,11 +7,15 @@ struct SilentHelpApp: App {
 
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-gallery") {
                 DesignGallery()
             } else {
                 RootView().environment(router)
             }
+            #else
+            RootView().environment(router)
+            #endif
         }
     }
 }

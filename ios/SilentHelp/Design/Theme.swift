@@ -16,7 +16,7 @@ enum Theme {
         case .light, .thin, .ultraLight: name = "HelveticaNeue-Light"
         default: name = "HelveticaNeue"
         }
-        return .custom(name, size: size)
+        return .custom(name, size: size, relativeTo: .body)
     }
 
     static let sidePadding: CGFloat = 24

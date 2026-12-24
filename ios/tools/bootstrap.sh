@@ -5,7 +5,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 BIN="$HERE/bin"
 mkdir -p "$BIN"
 if [ ! -x "$BIN/xcodegen/bin/xcodegen" ]; then
-  curl -sL -o "$BIN/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip
+  curl -fsSL -o "$BIN/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip
   unzip -q -o "$BIN/xcodegen.zip" -d "$BIN"
 fi
 cd "$HERE/.."

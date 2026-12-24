@@ -6,12 +6,26 @@ struct GlassSurface<S: InsettableShape>: ViewModifier {
     var selected = false
     var tint: Color? = nil
 
+    static func border(selected: Bool) -> LinearGradient {
+        let hi = selected ? 0.60 : 0.45, mid = selected ? 0.25 : 0.15
+        return LinearGradient(
+            stops: [
+                .init(color: .white.opacity(hi), location: 0),
+                .init(color: .white.opacity(mid), location: 0.25),
+                .init(color: .white.opacity(0), location: 0.45),
+                .init(color: .white.opacity(0), location: 0.55),
+                .init(color: .white.opacity(mid), location: 0.75),
+                .init(color: .white.opacity(hi), location: 1),
+            ],
+            startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
                 .glassEffect(.regular.tint(tint?.opacity(0.25)).interactive(false), in: shape)
                 .overlay(shape.fill(Color.white.opacity(selected ? 0.12 : 0)))
-                .overlay(shape.strokeBorder(Color.white.opacity(selected ? 0.5 : 0), lineWidth: 1))
+                .overlay { if selected { shape.strokeBorder(Self.border(selected: true), lineWidth: 1.4) } }
         } else {
             content
                 .background {
@@ -22,26 +36,13 @@ struct GlassSurface<S: InsettableShape>: ViewModifier {
                     }
                 }
                 .overlay {
-                    // inner top highlight
-                    shape.strokeBorder(
+                    // inner top highlight, inset by the hairline width so it sits inside the border
+                    shape.inset(by: 1.4).strokeBorder(
                         LinearGradient(colors: [Color.white.opacity(selected ? 0.20 : 0.10), .clear],
                                        startPoint: .top, endPoint: .center),
                         lineWidth: 1)
                 }
-                .overlay {
-                    shape.strokeBorder(
-                        LinearGradient(
-                            stops: [
-                                .init(color: .white.opacity(selected ? 0.60 : 0.45), location: 0),
-                                .init(color: .white.opacity(selected ? 0.25 : 0.15), location: 0.25),
-                                .init(color: .white.opacity(0), location: 0.45),
-                                .init(color: .white.opacity(0), location: 0.55),
-                                .init(color: .white.opacity(selected ? 0.25 : 0.15), location: 0.75),
-                                .init(color: .white.opacity(selected ? 0.60 : 0.45), location: 1),
-                            ],
-                            startPoint: .topLeading, endPoint: .bottomTrailing),
-                        lineWidth: 1.4)
-                }
+                .overlay { shape.strokeBorder(Self.border(selected: selected), lineWidth: 1.4) }
                 .clipShape(shape)
         }
     }

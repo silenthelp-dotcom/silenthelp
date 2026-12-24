@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Pill style (10pt, 0.16em) intentionally differs from the 11pt/0.22em kicker style.
 struct GlassPill: View {
     let text: String
     var tint: Color? = nil

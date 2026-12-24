@@ -24,6 +24,6 @@ struct TopBar: View {
         }
         .padding(.horizontal, Theme.sidePadding)
         .padding(.top, 8)
-        .padding(.bottom, 12)
+        .padding(.bottom, Theme.sidePadding)
     }
 }
