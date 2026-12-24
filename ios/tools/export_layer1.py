@@ -2,6 +2,8 @@
 """Export layer1 data bundle + parity fixtures for the Swift port.
 
 Run: /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 ios/tools/export_layer1.py
+     ... export_layer1.py --check   exports to a temp dir and byte-compares with the committed
+                                    outputs; exits 1 listing any that differ (stale export).
 Each output file has its own emitter function; add new ones to EMITTERS.
 """
 import json
@@ -284,6 +286,17 @@ def _jsonable(name, v):
     raise TypeError(type(v).__name__)
 
 
+def _holds_pattern(v):
+    """True if a compiled regex sits anywhere inside `v` (those are pattern tables)."""
+    if isinstance(v, re.Pattern):
+        return True
+    if isinstance(v, dict):
+        return any(_holds_pattern(x) for x in v.values())
+    if isinstance(v, (list, tuple, set, frozenset)):
+        return any(_holds_pattern(x) for x in v)
+    return False
+
+
 def emit_tables():
     out = {}
     for mod in (layer1, context_signals):
@@ -292,10 +305,12 @@ def emit_tables():
                 continue
             if not isinstance(v, (bool, int, float, str, set, frozenset, list, tuple, dict)):
                 continue
+            if _holds_pattern(v):
+                continue  # pattern tables are exported by emit_patterns
             try:
                 j = _jsonable(k, v)
-            except TypeError:
-                continue  # holds regexes / paths: not a plain table
+            except TypeError as e:
+                raise SystemExit(f"table {k}: unserializable value ({e}); add it to _TABLE_SKIP or export it")
             if k in out:
                 raise SystemExit(f"duplicate table name {k}")
             out[k] = j
@@ -308,10 +323,12 @@ def emit_table_key_order():
         for k, v in vars(mod).items():
             if k.startswith("__") or k in _TABLE_SKIP or not isinstance(v, dict):
                 continue
+            if _holds_pattern(v):
+                continue
             try:
                 _jsonable(k, v)
-            except TypeError:
-                continue
+            except TypeError as e:
+                raise SystemExit(f"table {k}: unserializable value ({e}); add it to _TABLE_SKIP or export it")
             out[k] = [chr(x) if k == "_LEET" else str(x) for x in v]
     return out
 
@@ -760,16 +777,31 @@ def emit_system_words():
     return "\n".join(words) + "\n"
 
 
-def main():
+OUTPUTS = [  # (path relative to ROOT, under RES_DIR / FIX_DIR)
+    "ios/SilentHelpCore/Sources/SilentHelpCore/Resources/layer1_bundle.json",
+    "ios/SilentHelpCore/Sources/SilentHelpCore/Resources/system_words.txt",
+    "ios/SilentHelpCore/Tests/SilentHelpCoreTests/Fixtures/parity.json",
+    "ios/SilentHelpCore/Tests/SilentHelpCoreTests/Fixtures/prep.json",
+    "ios/SilentHelpCore/Tests/SilentHelpCoreTests/Fixtures/raw.json",
+]
+
+
+def export(root, verbose=True):
+    """Writes every output under `root` (ROOT for a real export)."""
+    res = root / RES_DIR.relative_to(ROOT)
+    fix = root / FIX_DIR.relative_to(ROOT)
     bundle = emit_bundle()
-    _write(RES_DIR / "layer1_bundle.json", bundle, separators=(",", ":"))
-    (RES_DIR / "system_words.txt").write_text(emit_system_words(), encoding="utf-8")
+    _write(res / "layer1_bundle.json", bundle, separators=(",", ":"))
+    res.mkdir(parents=True, exist_ok=True)
+    (res / "system_words.txt").write_text(emit_system_words(), encoding="utf-8")
     fx = emit_parity()
-    _write(FIX_DIR / "parity.json", fx, indent=1)
+    _write(fix / "parity.json", fx, indent=1)
     prep = emit_prep(fx)
-    _write(FIX_DIR / "prep.json", prep, indent=1)
+    _write(fix / "prep.json", prep, indent=1)
     raw = emit_raw(prep)
-    _write(FIX_DIR / "raw.json", raw, indent=1)
+    _write(fix / "raw.json", raw, indent=1)
+    if not verbose:
+        return
     print(f"db roots: {len(bundle['db_phrases'])} phrases across {len(bundle['db'])} levels")
     print(f"patterns: {len(bundle['patterns'])}")
     print(f"system_words: {len(layer1._SYSTEM_WORDS)} common_words: {len(bundle['common_words'])} "
@@ -780,6 +812,33 @@ def main():
         print(f"  covered {k}: {len(ids)} rows, e.g. {', '.join(ids[:3])}")
     for k, ids in CTX_COVERAGE.items():
         print(f"  context {k}: {len(ids)} rows, e.g. {', '.join(ids[:3])}")
+
+
+def check():
+    """Exit 0 if the committed outputs equal a fresh export byte for byte, else 1."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        export(Path(tmp), verbose=False)
+        stale = []
+        for rel in OUTPUTS:
+            fresh, committed = Path(tmp) / rel, ROOT / rel
+            if not committed.exists() or committed.read_bytes() != fresh.read_bytes():
+                stale.append(rel)
+    if stale:
+        print("STALE export (re-run ios/tools/export_layer1.py and commit):", file=sys.stderr)
+        for rel in stale:
+            print(f"  {rel}", file=sys.stderr)
+        sys.exit(1)
+    print(f"export up to date ({len(OUTPUTS)} files)")
+
+
+def main():
+    if sys.argv[1:] == ["--check"]:
+        check()
+    elif sys.argv[1:]:
+        raise SystemExit("usage: export_layer1.py [--check]")
+    else:
+        export(ROOT)
 
 
 if __name__ == "__main__":
