@@ -26,6 +26,10 @@ struct SilentHelpApp: App {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-gallery") {
                 DesignGallery()
+            } else if ProcessInfo.processInfo.arguments.contains("-keyboardPreview") {
+                KeyboardPreviewView()
+            } else if ProcessInfo.processInfo.arguments.contains("-keyboardHost") {
+                KeyboardHostView().ignoresSafeArea(.container, edges: .bottom).background(Color.black)
             } else {
                 RootView().environment(router)
             }

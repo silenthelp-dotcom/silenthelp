@@ -31,9 +31,14 @@ public struct ScanResult: Codable, Equatable, Sendable {
     /// and context-raised levels that came only from weak signals (level-1
     /// `weak`, `goodbye_soft`, `method_mention`).
     public let realRiskSignal: Bool
+    /// context_signals risk-signal names for THIS message (`sorted(sig.risk)`:
+    /// e.g. "ideation", "plan", "means", "goodbye", "goodbye_soft"), whether or
+    /// not they raised the level. Not part of Python's scan() output; empty in
+    /// results decoded from before this field existed.
+    public let riskSignals: [String]
 
     public init(level: Int, tier3: Bool, matched: Bool, categories: [String], hits: [Hit],
-                isJoke: Bool, realRiskSignal: Bool) {
+                isJoke: Bool, realRiskSignal: Bool, riskSignals: [String] = []) {
         self.level = level
         self.tier3 = tier3
         self.matched = matched
@@ -41,6 +46,19 @@ public struct ScanResult: Codable, Equatable, Sendable {
         self.hits = hits
         self.isJoke = isJoke
         self.realRiskSignal = realRiskSignal
+        self.riskSignals = riskSignals
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        level = try c.decode(Int.self, forKey: .level)
+        tier3 = try c.decode(Bool.self, forKey: .tier3)
+        matched = try c.decode(Bool.self, forKey: .matched)
+        categories = try c.decode([String].self, forKey: .categories)
+        hits = try c.decode([Hit].self, forKey: .hits)
+        isJoke = try c.decode(Bool.self, forKey: .isJoke)
+        realRiskSignal = try c.decode(Bool.self, forKey: .realRiskSignal)
+        riskSignals = try c.decodeIfPresent([String].self, forKey: .riskSignals) ?? []
     }
 }
 
@@ -96,7 +114,8 @@ public enum Detector {
         }
         return ScanResult(level: level, tier3: level == 4, matched: !hits.isEmpty,
                           categories: categories, hits: hits,
-                          isJoke: isJoke, realRiskSignal: ctx.blocked || (base.level >= 3 && !isJoke))
+                          isJoke: isJoke, realRiskSignal: ctx.blocked || (base.level >= 3 && !isJoke),
+                          riskSignals: ctx.riskSignals)
     }
 
     // MARK: layer1 pipeline helpers

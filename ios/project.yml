@@ -14,7 +14,20 @@ targets:
   SilentHelp:
     type: application
     platform: iOS
-    sources: [SilentHelp/App, SilentHelp/Data, SilentHelp/Design, SilentHelp/Resources, SilentHelp/Analysis, SilentHelp/Intent, SilentHelp/Notify, SilentHelp/Screens]
+    sources:
+      - SilentHelp/App
+      - SilentHelp/Data
+      - SilentHelp/Design
+      - SilentHelp/Resources
+      - SilentHelp/Analysis
+      - SilentHelp/Intent
+      - SilentHelp/Notify
+      - SilentHelp/Screens
+      # keyboard UI, shared for the DEBUG -keyboardPreview screen
+      - SilentHelpKeyboard/KeyboardModel.swift
+      - SilentHelpKeyboard/KeyboardView.swift
+      - SilentHelpKeyboard/Strip.swift
+      - SilentHelpKeyboard/JokePrefs.swift
     dependencies:
       - package: SilentHelpCore
       - target: SilentHelpKeyboard
@@ -45,11 +58,16 @@ targets:
   SilentHelpKeyboard:
     type: app-extension
     platform: iOS
-    sources: [SilentHelp/Keyboard]
+    sources:
+      - path: SilentHelpKeyboard
+        excludes: [Info.plist]
+      # shared design system, not copied
+      - SilentHelp/Design/Theme.swift
+      - SilentHelp/Design/GlassCard.swift
     dependencies:
       - package: SilentHelpCore
     info:
-      path: SilentHelp/Keyboard/Info.plist
+      path: SilentHelpKeyboard/Info.plist
       properties:
         CFBundleDisplayName: SilentHelp Keyboard
         NSExtension:

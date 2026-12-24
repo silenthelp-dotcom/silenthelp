@@ -1,0 +1,70 @@
+import Foundation
+
+/// What the keyboard's strip above the keys shows.
+public enum StripState: Equatable, Sendable {
+    case hidden
+    /// "Rough day? SilentHelp's here."
+    case softCheck
+    /// "Hey, do you want to send this?"
+    case askBeforeSend
+    /// "You've said this a lot lately — you good?"
+    case checkIn
+
+    public var message: String? {
+        switch self {
+        case .hidden: return nil
+        case .softCheck: return "Rough day? SilentHelp's here."
+        case .askBeforeSend: return "Hey, do you want to send this?"
+        case .checkIn: return "You've said this a lot lately — you good?"
+        }
+    }
+}
+
+/// Maps a scan of what the user is typing to the keyboard strip.
+public enum KeyboardPolicy {
+    /// Only the tail of the text before the cursor is scanned (the fuzzy pass
+    /// allocates per token; keyboard extensions have a tight memory limit).
+    public static let maxScanCharacters = 280
+
+    /// context_signals risk signals "I'm joking" can never hide, and that ask
+    /// before send even at level 3.
+    public static let hardSignals: Set<String> = ["plan", "means", "goodbye", "location", "explicit"]
+
+    /// - `askBeforeSend`: tier 3 / level 4, or a plan / means / goodbye /
+    ///   location / explicit signal.
+    /// - `softCheck`: level 3 otherwise.
+    /// - `hidden` at <= 2, or when every hit is a phrase the user marked
+    ///   "I'm joking" AND there is no real risk signal AND no hard signal.
+    /// - `checkIn` (joke trend due) only where the strip would otherwise be hidden.
+    public static func strip(for r: ScanResult, jokedPatterns: Set<String>, checkInDue: Bool) -> StripState {
+        let hard = hasHardSignal(r)
+        let joked = !r.hits.isEmpty && r.hits.allSatisfy { jokedPatterns.contains($0.phrase) }
+            && !r.realRiskSignal && !hard && !r.tier3
+        if !joked {
+            if r.tier3 || r.level >= 4 || hard { return .askBeforeSend }
+            if r.level == 3 { return .softCheck }
+        }
+        return checkInDue ? .checkIn : .hidden
+    }
+
+    static func hasHardSignal(_ r: ScanResult) -> Bool {
+        if !hardSignals.isDisjoint(with: r.riskSignals) { return true }
+        // The synthetic context hit names the signals that raised the level
+        // (including split-message / history ones): "means", "plan+means", ...
+        return r.hits.contains { h in
+            h.category == "context" && h.phrase.split(separator: "+").contains { hardSignals.contains(String($0)) }
+        }
+    }
+
+    /// The last `maxScanCharacters` characters of `text`, starting at a word
+    /// boundary when the cut lands mid-word.
+    public static func scanWindow(_ text: String) -> String {
+        guard text.count > maxScanCharacters else { return text }
+        var tail = Substring(text.suffix(maxScanCharacters))
+        let cutMidWord = !(text.dropLast(maxScanCharacters).last?.isWhitespace ?? true)
+        if cutMidWord, let sp = tail.firstIndex(where: \.isWhitespace) {
+            tail = tail[sp...]
+        }
+        return String(tail.drop(while: \.isWhitespace))
+    }
+}
