@@ -9,7 +9,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: M5S4WHU2RF
 targets:
   SilentHelp:
     type: application
@@ -57,7 +57,7 @@ targets:
         # Time-sensitive notifications (urgent alerts break through Focus / Sleep). Set to NO if
         # signing rejects com.apple.developer.usernotifications.time-sensitive: urgent alerts are
         # then posted as .active. Same mechanics as SILENTHELP_HEALTHKIT; see ios/README.md.
-        SILENTHELP_TIMESENSITIVE: YES
+        SILENTHELP_TIMESENSITIVE: NO
         CODE_SIGN_ENTITLEMENTS: Entitlements/SilentHelp-HealthKit$(SILENTHELP_HEALTHKIT)-TimeSensitive$(SILENTHELP_TIMESENSITIVE).entitlements
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) HEALTHKIT_$(SILENTHELP_HEALTHKIT) TIMESENSITIVE_$(SILENTHELP_TIMESENSITIVE)"
   SilentHelpTests:
