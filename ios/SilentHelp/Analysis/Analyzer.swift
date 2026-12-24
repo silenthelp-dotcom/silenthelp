@@ -1,0 +1,97 @@
+import Foundation
+import SilentHelpCore
+
+/// Runs a message through rules → (optional) deep check → Decision, records the event,
+/// tracks joke trends, and notifies. Not actor-isolated: scanning and file I/O run on the
+/// caller's executor; every AppStore/Notifier touch hops to the main actor.
+final class Analyzer: Sendable {
+    @MainActor static let shared: Analyzer = {
+        let store = AppStore.shared
+        return Analyzer(store: store, history: store.senderHistory, trend: store.jokeTrend,
+                        deep: AutoDeepCheck(store: store), notifier: Notifier(store: store))
+    }()
+
+    /// Cooldown key for messages with no sender. History and joke trend are skipped for
+    /// them: unrelated unknown senders must not share context.
+    static let anonymousKey = "\u{0}anonymous"
+
+    private let store: AppStore
+    private let history: SenderHistory
+    private let trend: JokeTrend
+    private let deep: DeepChecking?
+    private let notifier: Notifying
+
+    init(store: AppStore, history: SenderHistory, trend: JokeTrend, deep: DeepChecking?, notifier: Notifying) {
+        self.store = store
+        self.history = history
+        self.trend = trend
+        self.deep = deep
+        self.notifier = notifier
+    }
+
+    private func clean(_ s: String?) -> String? {
+        let t = s?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return t.isEmpty ? nil : t
+    }
+
+    /// Rules first; the deep check is consulted only when the rules see something (level ≥ 1).
+    private func assess(_ text: String, history hist: [String]) async -> (ScanResult, Int, Alert) {
+        let rules = Detector.scan(text, history: hist)
+        let model = rules.level >= 1 ? await deep?.level(text: text, history: hist) : nil
+        let level = Decision.combine(rules: rules, model: model)
+        return (rules, level, Decision.alert(level: level, tier3: rules.tier3))
+    }
+
+    /// A friend's message (Shortcuts automation). Empty/whitespace text → `.none`, nothing stored.
+    @discardableResult
+    func analyzeIncoming(text: String, sender: String?) async -> Alert {
+        guard let text = clean(text) else { return .none }
+        let sender = clean(sender)
+
+        let hist = sender.map { history.recent($0) } ?? []
+        let (rules, level, base) = await assess(text, history: hist)
+        if let sender {
+            history.append(sender, text: text)
+            if rules.isJoke { trend.record(subject: sender) }
+        }
+
+        var alert = base
+        if alert == .none, let sender, trend.shouldCheckIn(subject: sender) { alert = .checkIn }
+
+        // Claim once per message, only when there is something to say.
+        let notify = alert != .none && history.claimNotification(sender ?? Self.anonymousKey, level: level)
+        if notify, alert == .checkIn, let sender { trend.markCheckedIn(subject: sender) }
+
+        let event = MomentEvent(id: UUID(), date: Date(), source: .friend, subject: sender, level: level,
+                                category: rules.categories.first, isJoke: rules.isJoke)
+        let finalAlert = alert
+        await MainActor.run {
+            store.record(event)
+            guard finalAlert != .none else { return }
+            // Kept 24 h (purgeExpired) for the coaching screen the notification opens.
+            let item = IncomingItem(id: UUID(), sender: sender, text: text, result: rules, level: level, created: Date())
+            store.pendingIncoming[item.id] = item
+            store.save()
+            if notify { notifier.post(finalAlert, sender: sender, itemID: item.id) }
+        }
+        return finalAlert
+    }
+
+    /// The user's own text (keyboard, Check text, voice). Never notifies; the caller shows the result.
+    func analyzeSelf(text: String, source: MomentEvent.Source) async -> (ScanResult, Int, Alert) {
+        guard let text = clean(text) else {
+            return (Detector.scan(""), 0, .none)
+        }
+        let (rules, level, base) = await assess(text, history: [])
+        if rules.isJoke { trend.record(subject: "self") }
+        var alert = base
+        if alert == .none, trend.shouldCheckIn(subject: "self") {
+            alert = .checkIn
+            trend.markCheckedIn(subject: "self")
+        }
+        let event = MomentEvent(id: UUID(), date: Date(), source: source, subject: "self", level: level,
+                                category: rules.categories.first, isJoke: rules.isJoke)
+        await MainActor.run { store.record(event) }
+        return (rules, level, alert)
+    }
+}
