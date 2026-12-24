@@ -15,6 +15,17 @@ struct MomentEvent: Codable, Identifiable {
     let isJoke: Bool
 }
 
+extension MomentEvent {
+    /// Events are kept this long (purgeExpired).
+    static let retention: TimeInterval = 30 * 86400
+
+    /// Dashboard "Friend alerts": friend messages at level >= 2 in the last 7 days.
+    static func friendAlerts(_ events: [MomentEvent], now: Date) -> Int {
+        let weekAgo = now.addingTimeInterval(-7 * 86400)
+        return events.filter { $0.source == .friend && $0.level >= 2 && $0.date >= weekAgo && $0.date <= now }.count
+    }
+}
+
 /// Style changes wording of gentle alerts only; urgent alerts are never affected.
 enum NotifyStyle: String, Codable { case gentle, direct }
 
@@ -89,6 +100,14 @@ struct IncomingItem: Codable {
                                 riskSignals: r.riskSignals, seriousMarker: r.seriousMarker)
         return IncomingItem(id: old.id, sender: old.sender, text: kept.text, result: result,
                             level: max(old.level, new.level), created: kept.created)
+    }
+
+    /// Dashboard "missed alerts": unopened items, urgent first, then gentle / check-in, newest first.
+    static func missed(_ items: [IncomingItem]) -> [IncomingItem] {
+        items.filter { !$0.dismissed }.sorted {
+            let a = severity($0.alert, level: 0).0, b = severity($1.alert, level: 0).0
+            return a != b ? a > b : $0.created > $1.created
+        }
     }
 
     /// Result with `hits` removed: Hit.phrase is matched raw text.
@@ -265,12 +284,16 @@ final class AppStore {
         save()
     }
 
-    /// Drops incoming items older than 24 h (text included).
+    /// Drops incoming items older than 24 h (text included) and events older than 30 days.
     func purgeExpired() {
         let cutoff = now().addingTimeInterval(-24 * 3600)
         let before = pendingIncoming.count
         pendingIncoming = pendingIncoming.filter { $0.value.created >= cutoff }
-        let changed = pendingIncoming.count != before  // whole item (text and hits) is dropped
+        var changed = pendingIncoming.count != before  // whole item (text and hits) is dropped
+        let eventCutoff = now().addingTimeInterval(-MomentEvent.retention)
+        let eventsBefore = events.count
+        events.removeAll { $0.date < eventCutoff }
+        if events.count != eventsBefore { changed = true }
         if changed { save() }
     }
 

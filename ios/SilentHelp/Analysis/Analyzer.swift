@@ -19,13 +19,17 @@ final class Analyzer: Sendable {
     private let trend: JokeTrend
     private let deep: DeepChecking?
     private let notifier: Notifying
+    /// The deep check (on-device model or server) is abandoned after this; the rules' level stands.
+    private let deepTimeout: Duration
 
-    init(store: AppStore, history: SenderHistory, trend: JokeTrend, deep: DeepChecking?, notifier: Notifying) {
+    init(store: AppStore, history: SenderHistory, trend: JokeTrend, deep: DeepChecking?, notifier: Notifying,
+         deepTimeout: Duration = .seconds(4)) {
         self.store = store
         self.history = history
         self.trend = trend
         self.deep = deep
         self.notifier = notifier
+        self.deepTimeout = deepTimeout
     }
 
     private func clean(_ s: String?) -> String? {
@@ -39,7 +43,10 @@ final class Analyzer: Sendable {
         // Skipped for tier-3 / level >= 4: the alert is already urgent. The model may not lower tier-3, and
         // lowering a level-4 result is deliberately not attempted (the safe direction).
         let settled = rules.tier3 || rules.level >= 4
-        let model = (rules.level >= 1 && !settled) ? await deep?.level(text: text, history: hist) : nil
+        var model: Int?
+        if rules.level >= 1, !settled, let deep {
+            model = await Coach.withTimeout(deepTimeout) { await deep.level(text: text, history: hist) }
+        }
         let level = Decision.combine(rules: rules, model: model)
         return (rules, level, Decision.alert(level: level, tier3: rules.tier3))
     }
@@ -68,12 +75,16 @@ final class Analyzer: Sendable {
         else { notify = true }
         if notify, alert == .checkIn, let sender { trend.markCheckedIn(subject: sender) }
 
-        let event = MomentEvent(id: UUID(), date: Date(), source: .friend, subject: sender, level: level,
-                                category: rules.categories.first, isJoke: rules.isJoke)
+        // Only concerning (level >= 1) or joking messages are logged, and never with the friend's
+        // name: the name lives only on the IncomingItem, which is dropped after 24 h.
+        let event = (level >= 1 || rules.isJoke)
+            ? MomentEvent(id: UUID(), date: Date(), source: .friend, subject: nil, level: level,
+                          category: rules.categories.first, isJoke: rules.isJoke)
+            : nil
         let finalAlert = alert
-        await MainActor.run {
-            store.record(event)
-            guard finalAlert != .none else { return }
+        let toPost: UUID? = await MainActor.run {
+            if let event { store.record(event) }
+            guard finalAlert != .none else { return nil }
             // Kept 24 h (purgeExpired) for the coaching screen the notification opens.
             // One pending item per sender (R12). Its id is reused so a notification already
             // delivered for this sender opens the live item, and a re-post replaces that
@@ -97,8 +108,10 @@ final class Analyzer: Sendable {
             }
             store.pendingIncoming[item.id] = item
             store.save()
-            if post { notifier.post(finalAlert, sender: sender, itemID: item.id) }
+            return post ? item.id : nil
         }
+        // Awaited: the intent's perform() must not return before the request reaches the center.
+        if let toPost { await notifier.post(finalAlert, sender: sender, itemID: toPost) }
         return finalAlert
     }
 

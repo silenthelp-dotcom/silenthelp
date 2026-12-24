@@ -4,7 +4,7 @@ import SilentHelpCore
 
 @MainActor
 protocol Notifying: Sendable {
-    func post(_ alert: Alert, sender: String?, itemID: UUID)
+    func post(_ alert: Alert, sender: String?, itemID: UUID) async
 }
 
 /// Exact notification wording. `NotifyStyle` changes GENTLE alerts only:
@@ -41,7 +41,7 @@ final class Notifier: Notifying {
     private let store: AppStore
     init(store: AppStore) { self.store = store }
 
-    func post(_ alert: Alert, sender: String?, itemID: UUID) {
+    func post(_ alert: Alert, sender: String?, itemID: UUID) async {
         guard alert != .none else { return }
         let copy = NotificationCopy.make(alert, sender: sender, style: store.settings.notifyStyle)
         let content = UNMutableNotificationContent()
@@ -54,7 +54,7 @@ final class Notifier: Notifying {
         // (e.g. unsigned simulator builds) the system delivers it as `.active`.
         content.interruptionLevel = alert == .urgent ? .timeSensitive : .active
         let req = UNNotificationRequest(identifier: itemID.uuidString, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)
+        try? await UNUserNotificationCenter.current().add(req)
     }
 
     /// Full alerts, not provisional: provisional delivers quietly, which is wrong for urgent.

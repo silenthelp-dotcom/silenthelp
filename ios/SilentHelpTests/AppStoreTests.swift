@@ -30,6 +30,44 @@ final class AppStoreTests: XCTestCase {
         XCTAssertFalse(json.contains("\"text\""))
     }
 
+    // I2
+    func testEventsOlderThan30DaysPruned() {
+        let s = makeStore()
+        func ev(_ daysAgo: Double) -> MomentEvent {
+            MomentEvent(id: UUID(), date: clock.addingTimeInterval(-daysAgo * 86400), source: .checkText,
+                        subject: "self", level: 2, category: nil, isJoke: false)
+        }
+        s.events = [ev(31), ev(29), ev(1)]
+        s.purgeExpired()
+        XCTAssertEqual(s.events.count, 2)
+        XCTAssertFalse(s.events.contains { $0.date < clock.addingTimeInterval(-30 * 86400) })
+    }
+
+    func testFriendAlertsCountsLevel2PlusThisWeek() {
+        func ev(_ src: MomentEvent.Source, level: Int, daysAgo: Double, joke: Bool = false) -> MomentEvent {
+            MomentEvent(id: UUID(), date: clock.addingTimeInterval(-daysAgo * 86400), source: src,
+                        subject: nil, level: level, category: nil, isJoke: joke)
+        }
+        let events = [ev(.friend, level: 2, daysAgo: 1), ev(.friend, level: 4, daysAgo: 2),
+                      ev(.friend, level: 1, daysAgo: 1), ev(.friend, level: 0, daysAgo: 1, joke: true),
+                      ev(.friend, level: 3, daysAgo: 9), ev(.checkText, level: 4, daysAgo: 1)]
+        XCTAssertEqual(MomentEvent.friendAlerts(events, now: clock), 2)
+    }
+
+    // I4: missed alerts card — unopened items only, urgent first, then newest.
+    func testMissedAlertsOrder() {
+        func it(_ level: Int, tier3: Bool = false, ago: Double, dismissed: Bool = false) -> IncomingItem {
+            IncomingItem(id: UUID(), sender: nil, text: "t",
+                         result: ScanResult(level: level, tier3: tier3, matched: true, categories: [], hits: [],
+                                            isJoke: false, realRiskSignal: false),
+                         level: level, created: clock.addingTimeInterval(-ago), dismissed: dismissed)
+        }
+        let gNew = it(2, ago: 10), gOld = it(3, ago: 500), u = it(4, ago: 1000), t3 = it(3, tier3: true, ago: 2000)
+        let gone = it(4, ago: 5, dismissed: true)
+        let list = IncomingItem.missed([gOld, gone, t3, gNew, u])
+        XCTAssertEqual(list.map(\.id), [u.id, t3.id, gNew.id, gOld.id])
+    }
+
     func testIncomingPurgedAfter24h() {
         let s = makeStore()
         let old = item("old secret", at: clock.addingTimeInterval(-25 * 3600))

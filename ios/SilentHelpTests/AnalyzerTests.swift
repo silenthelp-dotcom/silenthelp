@@ -14,11 +14,25 @@ final class FakeDeep: DeepChecking, @unchecked Sendable {
     }
 }
 
+/// Ignores the request for `delay` (cooperatively cancellable), then answers.
+final class SlowDeep: DeepChecking {
+    let delay: Duration
+    let answer: Int?
+    init(_ delay: Duration, answer: Int?) { self.delay = delay; self.answer = answer }
+    func level(text: String, history: [String]) async -> Int? {
+        try? await Task.sleep(for: delay)
+        return answer
+    }
+}
+
 @MainActor
 final class FakeNotifier: Notifying {
     struct Post: Equatable { let alert: Alert; let sender: String?; let itemID: UUID }
     var posts: [Post] = []
-    func post(_ alert: Alert, sender: String?, itemID: UUID) {
+    /// Simulates UNUserNotificationCenter.add taking time; the post only lands after it.
+    var addDelay: Duration?
+    func post(_ alert: Alert, sender: String?, itemID: UUID) async {
+        if let addDelay { try? await Task.sleep(for: addDelay) }
         posts.append(Post(alert: alert, sender: sender, itemID: itemID))
     }
 }
@@ -134,6 +148,50 @@ final class AnalyzerTests: XCTestCase {
         XCTAssertEqual(alert, .none)
         XCTAssertTrue(notifier.posts.isEmpty)
         XCTAssertTrue(store.pendingIncoming.isEmpty)
+    }
+
+    // I1: a hung deep check must not hold the intent; the rules' level stands.
+    func testDeepCheckTimesOutToRulesLevel() async {
+        let a = Analyzer(store: store, history: store.senderHistory, trend: store.jokeTrend,
+                         deep: SlowDeep(.seconds(30), answer: 4), notifier: notifier, deepTimeout: .milliseconds(200))
+        let start = ContinuousClock.now
+        let alert = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        XCTAssertLessThan(ContinuousClock.now - start, .seconds(5))
+        XCTAssertEqual(alert, Decision.alert(level: Detector.scan("i am so stressed").level, tier3: false))
+        XCTAssertNotEqual(alert, .urgent, "the slow model's 4 was not used")
+    }
+
+    func testDeepCheckWithinTimeoutIsUsed() async {
+        let a = Analyzer(store: store, history: store.senderHistory, trend: store.jokeTrend,
+                         deep: SlowDeep(.milliseconds(10), answer: 4), notifier: notifier, deepTimeout: .seconds(4))
+        let alert = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        XCTAssertEqual(alert, .urgent)
+    }
+
+    // I2: only concerning or joking friend messages are logged, without the friend's name.
+    func testNeutralFriendMessageNotLogged() async {
+        let a = makeAnalyzer(nil)
+        _ = await a.analyzeIncoming(text: "whats the chem homework", sender: "Sam")
+        XCTAssertTrue(store.events.isEmpty)
+        _ = await a.analyzeIncoming(text: "kms this test 💀", sender: "Sam")
+        XCTAssertEqual(store.events.count, 1, "a joke is logged (joke trend / battery)")
+        XCTAssertTrue(store.events[0].isJoke)
+    }
+
+    func testFriendEventHasNoName() async {
+        let a = makeAnalyzer(nil)
+        _ = await a.analyzeIncoming(text: "i want to kms", sender: "Sam")
+        XCTAssertEqual(store.events.count, 1)
+        XCTAssertNil(store.events[0].subject)
+        XCTAssertEqual(store.events[0].source, .friend)
+    }
+
+    // I3: the notification request is awaited before analyzeIncoming (and the intent) returns.
+    func testNotificationAwaitedBeforeReturn() async {
+        notifier.addDelay = .milliseconds(150)
+        let a = makeAnalyzer(nil)
+        _ = await a.analyzeIncoming(text: "i want to kms", sender: "Sam")
+        XCTAssertEqual(notifier.posts.map(\.alert), [.urgent])
     }
 
     func testAlertCreatesItemMatchingNotification() async {

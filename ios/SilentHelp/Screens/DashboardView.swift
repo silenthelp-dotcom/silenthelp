@@ -1,7 +1,14 @@
 import SwiftUI
+import UIKit
+import UserNotifications
+import SilentHelpCore
 
 struct DashboardView: View {
     @Environment(AppRouter.self) private var router
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
+    /// nil until read; refreshed on every foreground.
+    @State private var notifStatus: UNAuthorizationStatus?
     private var store: AppStore { AppStore.shared }
 
     private struct Tile: Identifiable {
@@ -21,7 +28,9 @@ struct DashboardView: View {
         let weekAgo = now.addingTimeInterval(-7 * 86400)
         let week = store.events.filter { $0.date >= weekAgo }
         let checkIns = week.filter { $0.source != .friend }.count
-        let friendAlerts = week.filter { $0.source == .friend }.count
+        let friendAlerts = MomentEvent.friendAlerts(store.events, now: now)
+        let missed = IncomingItem.missed(Array(store.pendingIncoming.values))
+        let alertsOff = notifStatus.map { $0 != .authorized && $0 != .provisional && $0 != .ephemeral } ?? false
         let days = Set(week.map { Calendar.current.startOfDay(for: $0.date) }).count
         let battery = Battery.compute(events: store.events, weeklyRatio: store.weekly.completionRatio, sleepAvgHours: averageSleep(store.wearables.filter { $0.date >= now.addingTimeInterval(-8 * 86400) }), now: now)
         let lastRun = store.settings.lastIntentRun
@@ -42,6 +51,38 @@ struct DashboardView: View {
                                 .padding(12).frame(maxWidth: .infinity, alignment: .leading)
                                 .glassSurface(RoundedRectangle(cornerRadius: 16, style: .continuous), tint: Theme.urgent)
                                 .fadeUp(index: 1)
+                        }
+                        if alertsOff {
+                            Button {
+                                if let u = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(u) }
+                            } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "bell.slash.fill").foregroundStyle(Theme.urgent)
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text("Alerts are off — SilentHelp can't tell you when a friend needs help")
+                                            .font(Theme.font(13, weight: .medium)).foregroundStyle(.white)
+                                        Text("Turn on in Settings").font(Theme.font(12)).foregroundStyle(Theme.blueText)
+                                    }
+                                    .multilineTextAlignment(.leading)
+                                    Spacer(minLength: 0)
+                                    Image(systemName: "chevron.right").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                                }
+                                .padding(12)
+                                .glassSurface(RoundedRectangle(cornerRadius: 16, style: .continuous), tint: Theme.urgent)
+                            }
+                            .buttonStyle(.plain).fadeUp(index: 1)
+                        }
+                        if !missed.isEmpty {
+                            GlassCard(selected: missed.contains { $0.alert == .urgent }) {
+                                VStack(alignment: .leading, spacing: 12) {
+                                    Text("Friends who may need you").kickerStyle()
+                                    ForEach(missed, id: \.id) { item in
+                                        Button { router.path.append(.incoming(item.id)) } label: { missedRow(item, now: now) }
+                                            .buttonStyle(.plain)
+                                    }
+                                }
+                            }
+                            .fadeUp(index: 1)
                         }
                         if stale {
                             Button { router.path.append(.setup) } label: {
@@ -106,6 +147,32 @@ struct DashboardView: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            notifStatus = await Notifier.authorizationStatus()
+        }
+    }
+
+    /// Never shows the message text: name (or "A friend"), level pill, time.
+    private func missedRow(_ item: IncomingItem, now: Date) -> some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(NotificationCopy.name(item.sender))
+                    .font(Theme.font(15, weight: .medium)).foregroundStyle(.white)
+                HStack(spacing: 8) {
+                    switch item.alert {
+                    case .urgent: GlassPill(text: "SERIOUS · URGENT", tint: Theme.urgent)
+                    case .gentle: GlassPill(text: "Might be struggling")
+                    case .checkIn, .none: GlassPill(text: "Worth a check-in")
+                    }
+                    Text(item.created.formatted(.relative(presentation: .named, unitsStyle: .abbreviated)))
+                        .font(Theme.font(12)).foregroundStyle(Theme.secondary)
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+        }
+        .contentShape(Rectangle())
     }
 
     private var greeting: String {

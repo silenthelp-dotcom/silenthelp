@@ -76,8 +76,8 @@ enum Coach {
     }
 
     /// nil if `work` hasn't finished within `limit` (the work is cancelled).
-    static func withTimeout(_ limit: Duration, _ work: @escaping @Sendable () async -> Coaching?) async -> Coaching? {
-        await withTaskGroup(of: Coaching?.self) { g in
+    static func withTimeout<T: Sendable>(_ limit: Duration, _ work: @escaping @Sendable () async -> T?) async -> T? {
+        await withTaskGroup(of: T?.self) { g in
             g.addTask { await work() }
             g.addTask { try? await Task.sleep(for: limit); return nil }
             let first = await g.next() ?? nil
