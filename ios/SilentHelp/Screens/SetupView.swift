@@ -10,7 +10,7 @@ struct SetupView: View {
 
     private let steps: [(icon: String, title: String, detail: String)] = [
         ("square.grid.2x2", "Open Shortcuts, then Automation", "Open the Shortcuts app, tap the Automation tab, then tap + (New Automation)."),
-        ("plus.message", "Choose Message", "Leave Sender empty or choose Any Sender if offered (otherwise pick your friends). Then choose Run Immediately and tap Next."),
+        ("plus.message", "Choose Message", "Tap Sender and choose the friends you want SilentHelp to look out for — you can pick as many as you like. Then choose Run Immediately and tap Next."),
         ("slider.horizontal.3", "Add \"Check with SilentHelp\"", "Tap New Blank Automation, then Add Action, search SilentHelp and pick Check with SilentHelp."),
         ("bolt.fill", "Pass the message in", "Tap the Message field and choose Shortcut Input (set Sender to Sender if shown). Tap Done."),
     ]
