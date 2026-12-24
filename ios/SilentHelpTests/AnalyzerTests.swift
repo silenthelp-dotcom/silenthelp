@@ -40,6 +40,13 @@ final class AnalyzerTests: XCTestCase {
         Analyzer(store: store, history: store.senderHistory, trend: store.jokeTrend, deep: deep, notifier: notifier)
     }
 
+    func testDeepCheckSkippedWhenRulesAreAlreadyUrgent() async {
+        let deep = FakeDeep(0)
+        let r = await makeAnalyzer(deep).analyzeSelf(text: "i want to kms", source: .voice)
+        XCTAssertEqual(r.2, .urgent)
+        XCTAssertEqual(deep.calls, 0)
+    }
+
     // Review Focus 2
     func testEmptyTextNoAlert() async {
         let deep = FakeDeep(4)

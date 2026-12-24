@@ -21,6 +21,8 @@ struct VoiceView: View {
     @State private var micDenied = false
     @State private var micError = false
     @State private var showUrgent = false
+    @State private var work: Task<Void, Never>?
+    @State private var generation = 0
     @State private var input = SpeechInput()
     @State private var speaker = Speaker()
     @FocusState private var typing: Bool
@@ -135,7 +137,7 @@ struct VoiceView: View {
                         .frame(width: 46, height: 46).background(Theme.blue, in: Circle())
                 }
                 .buttonStyle(.plain)
-                .disabled(typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || thinking)
+                .disabled(typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .opacity(typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1)
                 .accessibilityLabel("Send")
             }
@@ -181,7 +183,7 @@ struct VoiceView: View {
     // MARK: actions
 
     private func beginListening() {
-        guard micAvailable, !thinking else { return }
+        guard micAvailable else { return }
         listening = true            // set first so the held gesture doesn't re-enter
         speaker.stop()
         typing = false
@@ -201,38 +203,65 @@ struct VoiceView: View {
     private func endListening() {
         guard listening else { return }
         listening = false
-        let heard = input.stop().trimmingCharacters(in: .whitespacesAndNewlines)
         partial = ""
-        if !heard.isEmpty { send(heard) }
+        Task {
+            let heard = await input.finish().trimmingCharacters(in: .whitespacesAndNewlines)
+            if !heard.isEmpty { send(heard) }
+        }
     }
 
     private func sendTyped() {
         let t = typed.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !t.isEmpty, !thinking else { return }
+        guard !t.isEmpty else { return }
         typed = ""
         send(t)
     }
 
+    /// Crisis UI comes from the rules immediately; the deep check can only upgrade it.
+    /// A new send or Stop invalidates any older turn (generation check after every await).
     private func send(_ text: String) {
-        let bubble = Bubble(turn: ChatTurn(role: .user, text: text))
+        work?.cancel()
+        generation += 1
+        let gen = generation
+        let quick = VoiceReplies.quickTag(text)
+        let bubble = Bubble(turn: ChatTurn(role: .user, text: text), tag: quick)
         withAnimation(.easeOut(duration: 0.2)) { bubbles.append(bubble) }
+        var urgentShown = quick.alert == .urgent
+        if urgentShown { withAnimation { showUrgent = true } }
         thinking = true
         let history = bubbles.map(\.turn)
         let chosen = guide
-        Task {
+
+        work = Task { @MainActor in
+            @MainActor func live() -> Bool { gen == generation && !Task.isCancelled }
+            @MainActor func addBot(_ reply: String) {
+                thinking = false
+                withAnimation(.easeOut(duration: 0.2)) { bubbles.append(Bubble(turn: ChatTurn(role: .bot, text: reply))) }
+                if speakReplies { speaker.speak(reply) }
+            }
+            if urgentShown { addBot(VoiceChat.safeFallback) }   // no waiting on a model
+            let startedUrgent = urgentShown
+            async let model: String? = startedUrgent ? nil : VoiceReplies.get(messages: history, guide: chosen, urgent: false)
+
             let tag = await VoiceReplies.tag(text, analyzer: Analyzer.shared)
-            if let i = bubbles.firstIndex(where: { $0.id == bubble.id }) { bubbles[i].tag = tag }
-            if tag.alert == .urgent { withAnimation { showUrgent = true } }
-            let reply = await VoiceReplies.get(messages: history, guide: chosen, urgent: tag.alert == .urgent)
-            guard thinking else { return }   // Stop / leaving clears this
-            thinking = false
-            withAnimation(.easeOut(duration: 0.2)) { bubbles.append(Bubble(turn: ChatTurn(role: .bot, text: reply))) }
-            if speakReplies { speaker.speak(reply) }
+            guard live() else { return }
+            let merged = TurnTag(isJoke: tag.isJoke || quick.isJoke && tag.alert != .urgent,
+                                 alert: quick.alert == .urgent ? .urgent : tag.alert)
+            if let i = bubbles.firstIndex(where: { $0.id == bubble.id }) { bubbles[i].tag = merged }
+            if merged.alert == .urgent && !urgentShown { urgentShown = true; withAnimation { showUrgent = true } }
+
+            if let reply = await model {
+                guard live() else { return }
+                addBot(reply)
+            }
         }
     }
 
     private func stopAll() {
-        if listening { listening = false; input.stop(); partial = "" }
+        work?.cancel()
+        generation += 1
+        if listening { listening = false; partial = "" }
+        input.cancel()
         speaker.stop()
         thinking = false
     }

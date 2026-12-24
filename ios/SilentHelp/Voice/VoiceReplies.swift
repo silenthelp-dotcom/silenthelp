@@ -108,66 +108,29 @@ struct FoundationReply: ReplyProviding {
     }
 }
 
-/// "Smarter checks": POST `/api/chat` `{message, messages: [{role: user|assistant, content}]}` →
-/// `{reply, …}`. Ephemeral session, 10 s timeout, any error → nil.
-struct ServerReply: ReplyProviding {
-    static let endpoint = URL(string: "https://silenthelp.onrender.com/api/chat")!
-    static let timeout: TimeInterval = 10
-
-    private struct Msg: Encodable { let role: String; let content: String }
-    private struct Body: Encodable { let message: String; let messages: [Msg] }
-    private struct Reply: Decodable { let reply: String? }
-
-    static func body(for messages: [ChatTurn]) -> Data? {
-        guard let last = messages.last, last.role == .user else { return nil }
-        let history = messages.dropLast().suffix(40).map {
-            Msg(role: $0.role == .user ? "user" : "assistant", content: String($0.text.prefix(4000)))
-        }
-        return try? JSONEncoder().encode(Body(message: String(last.text.prefix(4000)), messages: Array(history)))
-    }
-
-    func reply(to messages: [ChatTurn]) async -> String? {
-        guard let body = Self.body(for: messages) else { return nil }
-        var req = URLRequest(url: Self.endpoint, timeoutInterval: Self.timeout)
-        req.httpMethod = "POST"
-        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.httpBody = body
-        let cfg = URLSessionConfiguration.ephemeral
-        cfg.timeoutIntervalForRequest = Self.timeout
-        cfg.timeoutIntervalForResource = Self.timeout
-        cfg.urlCache = nil
-        let session = URLSession(configuration: cfg)
-        defer { session.finishTasksAndInvalidate() }
-        do {
-            let (data, resp) = try await session.data(for: req)
-            guard let http = resp as? HTTPURLResponse, http.statusCode == 200 else { return nil }
-            let t = try JSONDecoder().decode(Reply.self, from: data).reply?.trimmingCharacters(in: .whitespacesAndNewlines)
-            return (t?.isEmpty == false) ? t : nil
-        } catch { return nil }
-    }
-}
-
 struct TurnTag: Equatable, Sendable {
     let isJoke: Bool
     let alert: SilentHelpCore.Alert
 }
 
 enum VoiceReplies {
-    /// Foundation model → server (only with Smarter checks) → guided prompt. Never empty.
+    /// On-device Foundation model → guided prompt. Never empty. Nothing leaves the device.
     /// An urgent turn that gets no model reply gets the safe line, not a guide prompt.
-    static func get(messages: [ChatTurn], guide: Guide, foundation: ReplyProviding?, server: ReplyProviding?,
-                    smarterChecks: Bool, urgent: Bool = false) async -> String {
+    static func get(messages: [ChatTurn], guide: Guide, foundation: ReplyProviding?, urgent: Bool = false) async -> String {
         if let f = foundation, let r = clean(await f.reply(to: messages)) { return r }
-        if smarterChecks, let s = server, let r = clean(await s.reply(to: messages)) { return r }
         if urgent { return VoiceChat.safeFallback }
         return await GuidedReplies(guide: guide).reply(to: messages) ?? guide.prompts[0]
     }
 
-    @MainActor
-    static func get(messages: [ChatTurn], guide: Guide, urgent: Bool, store: AppStore = .shared) async -> String {
+    static func get(messages: [ChatTurn], guide: Guide, urgent: Bool) async -> String {
         await get(messages: messages, guide: guide,
-                  foundation: FoundationReply.isAvailable ? FoundationReply() : nil,
-                  server: ServerReply(), smarterChecks: store.settings.smarterChecks, urgent: urgent)
+                  foundation: FoundationReply.isAvailable ? FoundationReply() : nil, urgent: urgent)
+    }
+
+    /// Instant, rules-only tag (no deep check, nothing recorded). `tag` may later upgrade it.
+    static func quickTag(_ text: String) -> TurnTag {
+        let r = Detector.scan(text, history: [])
+        return TurnTag(isJoke: r.isJoke, alert: Decision.alert(level: r.level, tier3: r.tier3))
     }
 
     /// Records only the result (never the text) via `analyzeSelf(.voice)`.

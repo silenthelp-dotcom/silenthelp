@@ -1,9 +1,18 @@
 import AVFoundation
 
+private final class SpeakerDelegate: NSObject, AVSpeechSynthesizerDelegate {
+    func release() { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { release() }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { release() }
+}
+
 /// Speaks bot replies. Nothing is recorded or saved.
 @MainActor
 final class Speaker {
     private let synth = AVSpeechSynthesizer()
+    private let delegate = SpeakerDelegate()
+
+    init() { synth.delegate = delegate }
 
     var isSpeaking: Bool { synth.isSpeaking }
 

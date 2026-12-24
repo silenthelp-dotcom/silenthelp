@@ -24,21 +24,26 @@ final class VoiceRepliesTests: XCTestCase {
 
     func testGuidedFallbackWhenNoProviders() async {
         let history = [ChatTurn(role: .user, text: "my day was fine")]
-        let r = await VoiceReplies.get(messages: history, guide: .reflect, foundation: nil, server: nil, smarterChecks: true)
+        let r = await VoiceReplies.get(messages: history, guide: .reflect, foundation: nil)
         XCTAssertEqual(r, Guide.reflect.prompts[0])
         let history2 = history + [ChatTurn(role: .bot, text: r), ChatTurn(role: .user, text: "it was ok")]
-        let r2 = await VoiceReplies.get(messages: history2, guide: .reflect, foundation: nil, server: nil, smarterChecks: false)
+        let r2 = await VoiceReplies.get(messages: history2, guide: .reflect, foundation: nil)
         XCTAssertEqual(r2, Guide.reflect.prompts[1])
     }
 
-    func testProviderOrderAndSmarterChecksGate() async {
+    func testFoundationPreferredThenGuided() async {
         let h = [ChatTurn(role: .user, text: "hi")]
-        let a = await VoiceReplies.get(messages: h, guide: .plan, foundation: FixedReply(answer: "F"), server: FixedReply(answer: "S"), smarterChecks: true)
+        let a = await VoiceReplies.get(messages: h, guide: .plan, foundation: FixedReply(answer: "F"))
         XCTAssertEqual(a, "F")
-        let b = await VoiceReplies.get(messages: h, guide: .plan, foundation: FixedReply(answer: nil), server: FixedReply(answer: "S"), smarterChecks: true)
-        XCTAssertEqual(b, "S")
-        let c = await VoiceReplies.get(messages: h, guide: .plan, foundation: FixedReply(answer: nil), server: FixedReply(answer: "S"), smarterChecks: false)
-        XCTAssertEqual(c, Guide.plan.prompts[0])
+        let b = await VoiceReplies.get(messages: h, guide: .plan, foundation: FixedReply(answer: nil))
+        XCTAssertEqual(b, Guide.plan.prompts[0])
+        let c = await VoiceReplies.get(messages: h, guide: .plan, foundation: nil, urgent: true)
+        XCTAssertEqual(c, VoiceChat.safeFallback)
+    }
+
+    func testQuickTagIsImmediate() {
+        XCTAssertEqual(VoiceReplies.quickTag("i want to kms").alert, .urgent)
+        XCTAssertTrue(VoiceReplies.quickTag("kms this test 💀").isJoke)
     }
 
     func testSeriousTurnTaggedUrgent() async {

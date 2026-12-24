@@ -81,8 +81,13 @@ struct CheckTextView: View {
         focused = false
         working = true
         Task {
+            // Rules first (instant); the deep check can only upgrade the shown result.
+            let quick = Detector.scan(t, history: [])
+            let qa = Decision.alert(level: quick.level, tier3: quick.tier3)
+            withAnimation(.easeOut(duration: 0.25)) { outcome = (quick, quick.level, qa) }
             let r = await Analyzer.shared.analyzeSelf(text: t, source: .checkText)
-            withAnimation(.easeOut(duration: 0.25)) { outcome = (r.0, r.1, r.2) }
+            let alert: SilentHelpCore.Alert = qa == .urgent ? .urgent : r.2
+            withAnimation(.easeOut(duration: 0.25)) { outcome = (r.0, max(r.1, quick.level), alert) }
             working = false
         }
     }

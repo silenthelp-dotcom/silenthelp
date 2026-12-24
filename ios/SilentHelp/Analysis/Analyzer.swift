@@ -36,7 +36,9 @@ final class Analyzer: Sendable {
     /// Rules first; the deep check is consulted only when the rules see something (level ≥ 1).
     private func assess(_ text: String, history hist: [String]) async -> (ScanResult, Int, Alert) {
         let rules = Detector.scan(text, history: hist)
-        let model = rules.level >= 1 ? await deep?.level(text: text, history: hist) : nil
+        // Tier-3 / level 4 can't be lowered and 4 is the max, so the deep check can't change the alert.
+        let settled = rules.tier3 || rules.level >= 4
+        let model = (rules.level >= 1 && !settled) ? await deep?.level(text: text, history: hist) : nil
         let level = Decision.combine(rules: rules, model: model)
         return (rules, level, Decision.alert(level: level, tier3: rules.tier3))
     }
