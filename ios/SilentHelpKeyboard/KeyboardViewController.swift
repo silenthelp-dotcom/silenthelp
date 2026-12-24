@@ -1,62 +1,67 @@
 import UIKit
-import SwiftUI
-import Combine
 import SilentHelpCore
+
+/// The input view: transparent (the system's keyboard panel shows through)
+/// and an enabling view for the standard keyboard click.
+final class KeyboardInputView: UIInputView, UIInputViewAudioFeedback {
+    var enableInputClicksWhenVisible: Bool { true }
+}
 
 /// SilentHelp keyboard. No Full Access, no network: the detector runs in this
 /// process on what is before the cursor, and nothing typed is stored or sent.
 final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
     private let model = KeyboardModel.live()
-    private var host: UIHostingController<KeyboardView>?
+    private var root: KeyboardRootView?
     private var height: NSLayoutConstraint?
-    private var subs = Set<AnyCancellable>()
+
+    override func loadView() {
+        let v = KeyboardInputView(frame: .zero, inputViewStyle: .default)
+        v.backgroundColor = .clear
+        v.clipsToBounds = false
+        view = v
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = KeyPalette.uiBackground
         model.target = self
-
+        if view.bounds.width > 0 { model.metrics.width = view.bounds.width }
         let h = view.heightAnchor.constraint(equalToConstant: model.totalHeight)
-        h.priority = .defaultHigh
+        h.priority = UILayoutPriority(999)
         h.isActive = true
         height = h
-        model.objectWillChange
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] in self?.updateHeight() }
-            .store(in: &subs)
-
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _: UITraitCollection) in
+            self.applyAppearance()
+        }
         KeyboardMemory.log("launch")
         model.start()  // warms the detector off the main thread
     }
 
     /// The system keeps a finished session's input view (`self.view`) alive
-    /// after this controller is gone; a hosting view left inside it kept the
-    /// SwiftUI graph and model alive too (~2 MB per session, measured). So the
-    /// host is detached on disappear and on deinit.
-    private func installHost() {
-        guard host == nil else { return }
-        let host = UIHostingController(rootView: KeyboardView(model: model))
-        host.view.backgroundColor = KeyPalette.uiBackground
-        host.view.translatesAutoresizingMaskIntoConstraints = false
-        addChild(host)
-        view.addSubview(host.view)
+    /// after this controller is gone, so the keys view (which points at the
+    /// model) is detached on disappear and on deinit.
+    private func installRoot() {
+        guard root == nil else { return }
+        let r = KeyboardRootView(model: model)
+        r.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(r)
         NSLayoutConstraint.activate([
-            host.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            host.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            host.view.topAnchor.constraint(equalTo: view.topAnchor),
-            host.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            r.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            r.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            r.topAnchor.constraint(equalTo: view.topAnchor),
+            r.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
-        host.didMove(toParent: self)
-        self.host = host
+        r.onHeightChange = { [weak self] in self?.updateHeight() }
+        root = r
         applyAppearance()
     }
 
-    private func removeHost() {
-        guard let host else { return }
-        host.willMove(toParent: nil)
-        host.view.removeFromSuperview()
-        host.removeFromParent()
-        self.host = nil
+    private func removeRoot() {
+        root?.keysView.cancelAll()
+        root?.removeFromSuperview()
+        root = nil
+        model.onKeys = nil
+        model.onStrip = nil
+        model.onSuggestions = nil
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -66,84 +71,92 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        removeHost()
+        removeRoot()
         KeyboardMemory.log("disappear")
     }
 
     isolated deinit {
         model.endSession()
-        removeHost()
+        removeRoot()
         KeyboardMemory.relieve()
         KeyboardMemory.log("deinit")
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        installHost()
+        installRoot()
         refreshTraits()
         model.autoShift()
+        model.scheduleSuggestions()
         model.scanNow()
     }
 
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        let globe = needsInputModeSwitchKey
-        if model.showsGlobe != globe { model.showsGlobe = globe }
+        model.showsGlobe = needsInputModeSwitchKey
+        updateHeight()
     }
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
         refreshTraits()
+        model.autoShift()
+        model.scheduleSuggestions()
         model.contextChanged()
     }
 
     private func updateHeight() {
-        guard let height, height.constant != model.totalHeight else { return }
-        height.constant = model.totalHeight
+        guard let height else { return }
+        let h = model.totalHeight
+        if height.constant != h { height.constant = h }
     }
 
     /// Follow the host field's keyboard appearance; otherwise the system setting.
     private func applyAppearance() {
-        let style: UIUserInterfaceStyle
+        let dark: Bool
         switch textDocumentProxy.keyboardAppearance ?? .default {
-        case .dark: style = .dark
-        case .light: style = .light
-        default: style = .unspecified
+        case .dark: dark = true
+        case .light: dark = false
+        default: dark = traitCollection.userInterfaceStyle == .dark
         }
-        view.overrideUserInterfaceStyle = style
-        host?.overrideUserInterfaceStyle = style
-    }
-
-    override func traitCollectionDidChange(_ previous: UITraitCollection?) {
-        super.traitCollectionDidChange(previous)
-        applyAppearance()
+        if root?.palette.dark != dark { root?.palette = KeyPalette(dark: dark) }
     }
 
     private func refreshTraits() {
         applyAppearance()
-        model.returnLabel = Self.label(for: textDocumentProxy.returnKeyType ?? .default)
-    }
-
-    static func label(for t: UIReturnKeyType) -> String {
-        switch t {
-        case .go: return "go"
-        case .google, .yahoo, .search: return "search"
-        case .join: return "join"
-        case .next: return "next"
-        case .route: return "route"
-        case .send: return "send"
-        case .done: return "done"
-        case .emergencyCall: return "call"
-        case .continue: return "continue"
-        default: return "return"
+        let proxy = textDocumentProxy
+        model.returnKey = ReturnKey(proxy.returnKeyType ?? .default)
+        let type = proxy.keyboardType ?? .default
+        let kind: KeyboardKind
+        switch type {
+        case .emailAddress: kind = .email
+        case .URL: kind = .url
+        case .numberPad, .asciiCapableNumberPad, .phonePad: kind = .numberPad
+        case .decimalPad: kind = .decimalPad
+        default: kind = .text
         }
+        if kind != model.kind {
+            model.kind = kind
+            if type == .numbersAndPunctuation { model.page = .numbers }
+        }
+        model.suggestionsEnabled = proxy.autocorrectionType != .no && proxy.spellCheckingType != .no
+        model.language = Speller.language(textInputMode?.primaryLanguage)
     }
 
     // MARK: KeyboardTextTarget
 
     var contextBefore: String? { textDocumentProxy.documentContextBeforeInput }
-    var autocapitalizes: Bool { (textDocumentProxy.autocapitalizationType ?? .sentences) != .none }
+    var autocapitalizes: Bool { autocapMode != .none }
+    var autocapMode: AutocapMode {
+        switch textDocumentProxy.autocapitalizationType ?? .sentences {
+        case .none: return .none
+        case .words: return .words
+        case .allCharacters: return .allCharacters
+        default: return .sentences
+        }
+    }
     func insert(_ text: String) { textDocumentProxy.insertText(text) }
     func deleteBackward() { textDocumentProxy.deleteBackward() }
     func advanceInputMode() { advanceToNextInputMode() }
+    func moveCursor(by offset: Int) { textDocumentProxy.adjustTextPosition(byCharacterOffset: offset) }
 }

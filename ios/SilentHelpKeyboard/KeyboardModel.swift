@@ -12,13 +12,17 @@ import SilentHelpCore
 protocol KeyboardTextTarget: AnyObject {
     var contextBefore: String? { get }
     var autocapitalizes: Bool { get }
+    var autocapMode: AutocapMode { get }
     func insert(_ text: String)
     func deleteBackward()
     func advanceInputMode()
+    func moveCursor(by offset: Int)
 }
 
-enum ShiftState { case off, on, locked }
-enum KeyPage { case letters, numbers, symbols }
+extension KeyboardTextTarget {
+    var autocapMode: AutocapMode { autocapitalizes ? .sentences : .none }
+    func moveCursor(by offset: Int) {}
+}
 
 /// Runs the detector off the main thread. One serial queue: the warm-up is
 /// enqueued first, so no scan can finish (and no strip can show) before the
@@ -97,13 +101,26 @@ final class StripScanner: @unchecked Sendable {
 
 @MainActor
 final class KeyboardModel: ObservableObject {
-    @Published private(set) var strip: StripState = .hidden
-    @Published var expanded = false
-    @Published var shift: ShiftState = .off
-    @Published var page: KeyPage = .letters
-    @Published var returnLabel = "return"
-    @Published var showsGlobe = false
+    @Published private(set) var strip: StripState = .hidden { didSet { if strip != oldValue { onStrip?() } } }
+    @Published var expanded = false { didSet { if expanded != oldValue { onStrip?() } } }
     @Published private(set) var isWarm = false
+
+    // Per-keystroke state is not @Published: the UIKit keys view is told
+    // directly (onKeys), so no SwiftUI view re-renders per key.
+    var shift: ShiftState = .off { didSet { if shift != oldValue { onKeys?() } } }
+    var page: KeyPage = .letters { didSet { if page != oldValue { onKeys?() } } }
+    var returnKey: ReturnKey = .return { didSet { if returnKey != oldValue { onKeys?() } } }
+    var showsGlobe = false { didSet { if showsGlobe != oldValue { onKeys?() } } }
+    var kind: KeyboardKind = .text { didSet { if kind != oldValue { onKeys?() } } }
+    /// Suggestions off (autocorrectionType .no, email / URL / number fields).
+    var suggestionsEnabled = true
+    var language = "en_US"
+    var metrics = KeyboardMetrics(width: 430)
+    private(set) var suggestions: [Suggestion] = []
+
+    var onKeys: (() -> Void)?
+    var onStrip: (() -> Void)?
+    var onSuggestions: (() -> Void)?
 
     weak var target: KeyboardTextTarget?
     private let scanner: StripScanner
@@ -112,6 +129,9 @@ final class KeyboardModel: ObservableObject {
     private var phrases: [String] = []
     private var lastShiftTap = Date.distantPast
     private let deleteRepeater = Repeater()
+    private var engine = KeyboardTextEngine()
+    private var speller: Speller?
+    private var suggestionsQueued = false
     /// Whether the last scan may be marked "I'm joking" (no strong signal).
     private var jokeable = false
     private var jokeTap: KeyboardPolicy.JokeTap = .keepShowing
@@ -120,17 +140,30 @@ final class KeyboardModel: ObservableObject {
     private var softHiddenFor: String?
     private var lastScannedText = ""
 
-    /// Heights the extension sizes itself to.
-    static let keysHeight: CGFloat = 216
-    static let stripHeight: CGFloat = 92
-    static let expandedHeight: CGFloat = 176
+    /// Holding delete removes characters, then whole words after this many repeats.
+    static let wordDeleteAfter = 12
 
-    var totalHeight: CGFloat {
-        switch (strip, expanded) {
-        case (.hidden, _): return Self.keysHeight + 48  // room for the top row's key preview
-        case (_, false): return Self.keysHeight + Self.stripHeight
-        case (_, true): return Self.keysHeight + Self.expandedHeight
+    /// Compat for the DEBUG preview ("send", "return", or a word).
+    var returnLabel: String {
+        get {
+            switch returnKey {
+            case .return: return "return"
+            case .send: return "send"
+            case .word(let w, _): return w
+            }
         }
+        set {
+            switch newValue {
+            case "return": returnKey = .return
+            case "send": returnKey = .send
+            default: returnKey = .word(newValue, action: ["go", "search", "join", "route", "continue"].contains(newValue))
+            }
+        }
+    }
+
+    /// The bar row (or the expanded help) plus the keys.
+    var totalHeight: CGFloat {
+        (strip != .hidden && expanded ? metrics.expandedHeight : metrics.barHeight) + metrics.keysHeight
     }
 
     init(scanner: StripScanner) {
@@ -152,6 +185,7 @@ final class KeyboardModel: ObservableObject {
             self.isWarm = true
             KeyboardMemory.log("warm")
             self.scanNow()
+            self.warmSpeller()
         }
     }
 
@@ -224,23 +258,76 @@ final class KeyboardModel: ObservableObject {
 
     // MARK: keys
 
-    func type(_ s: String) {
-        let text = (page == .letters && shift != .off) ? s.uppercased() : s
-        target?.insert(text)
+    /// A character, space or return key.
+    func typeKey(_ key: KeyKind) {
+        switch key {
+        case .char(let s): typeText(s)
+        case .space: typeText(" ")
+        case .ret: typeText("\n")
+        default: break
+        }
+    }
+
+    private func typeText(_ s: String) {
+        let before = target?.contextBefore ?? ""
+        let cased = page == .letters && shift != .off && kind != .url ? s.uppercased() : s
+        apply(engine.type(cased, before: before))
+        if page != .letters, KeyboardTextEngine.returnsToLetters(typed: s, previous: before.last) {
+            page = .letters
+        }
         if shift == .on { shift = .off }
-        if s == " " && page != .letters { page = .letters }
-        if s == " " || s == "\n" { autoShift() }
-        contextChanged()
+        afterEdit()
+    }
+
+    /// A suggestion bar cell: replaces the word being typed, adds a space.
+    func pick(_ s: Suggestion) {
+        let before = target?.contextBefore ?? ""
+        apply(KeyboardTextEngine.replaceWord(before: before, with: s.word))
+        engine.reset()
+        afterEdit()
     }
 
     func delete() {
         target?.deleteBackward()
-        autoShift()
-        contextChanged()
+        engine.reset()
+        afterEdit()
     }
 
-    func beginDelete() { deleteRepeater.start { [weak self] in self?.delete() } }
+    /// Long-press delete after `wordDeleteAfter` repeats: the previous word.
+    func deleteWord() {
+        let n = KeyboardTextEngine.wordDeleteLength(before: target?.contextBefore ?? "")
+        for _ in 0..<max(1, n) { target?.deleteBackward() }
+        engine.reset()
+        afterEdit()
+    }
+
+    func beginDelete() {
+        deleteRepeater.start { [weak self] n in
+            if n > Self.wordDeleteAfter { self?.deleteWord() } else { self?.delete() }
+        }
+    }
     func endDelete() { deleteRepeater.stop() }
+
+    func moveCursor(by n: Int) {
+        target?.moveCursor(by: n)
+        engine.reset()
+        afterEdit()
+    }
+
+    private func apply(_ edits: [KeyboardTextEngine.Edit]) {
+        for e in edits {
+            switch e {
+            case .delete(let n): for _ in 0..<n { target?.deleteBackward() }
+            case .insert(let s): target?.insert(s)
+            }
+        }
+    }
+
+    private func afterEdit() {
+        autoShift()
+        scheduleSuggestions()
+        contextChanged()
+    }
 
     /// Session over (keyboard dismissed / host gone): no key may keep acting.
     func endSession() {
@@ -248,29 +335,66 @@ final class KeyboardModel: ObservableObject {
         pending?.cancel()
     }
 
+    /// Single tap: one capital. Double tap (also from auto-shift): caps lock.
     func tapShift() {
         let now = Date()
-        switch shift {
-        case .locked: shift = .off
-        case .on where now.timeIntervalSince(lastShiftTap) < 0.35: shift = .locked
-        case .on: shift = .off
-        case .off: shift = .on
+        if shift == .locked {
+            shift = .off
+        } else if now.timeIntervalSince(lastShiftTap) < 0.35 {
+            shift = .locked
+        } else {
+            shift = shift == .off ? .on : .off
         }
-        lastShiftTap = now
+        lastShiftTap = shift == .locked ? .distantPast : now
     }
 
     func autoShift() {
-        guard page == .letters, shift != .locked, target?.autocapitalizes ?? false else { return }
-        let ctx = target?.contextBefore ?? ""
-        let trimmed = ctx.trimmingCharacters(in: .whitespaces)
-        let sentenceStart = trimmed.isEmpty || ctx.hasSuffix("\n")
-            || (ctx.hasSuffix(" ") && [".", "!", "?"].contains(trimmed.last.map(String.init) ?? ""))
-        shift = sentenceStart ? .on : .off
+        guard shift != .locked, let target else { return }
+        let on = KeyboardTextEngine.shouldCapitalize(before: target.contextBefore ?? "", mode: target.autocapMode)
+        shift = on ? .on : .off
     }
 
     func nextPage() { page = page == .letters ? .numbers : .letters }
     func symbolsToggle() { page = page == .symbols ? .numbers : .symbols }
     func globe() { target?.advanceInputMode() }
+
+    // MARK: suggestions
+
+    /// Coalesced: fast typing computes once per run-loop turn, after the keys.
+    func scheduleSuggestions() {
+        guard !suggestionsQueued else { return }
+        suggestionsQueued = true
+        DispatchQueue.main.async { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.suggestionsQueued = false
+                self.updateSuggestions()
+            }
+        }
+    }
+
+    /// UITextChecker loads its dictionary on first use (~0.25 s); do that
+    /// right after the detector warm-up instead of on the first keystroke.
+    private func warmSpeller() {
+        guard speller == nil else { return }
+        speller = Speller()
+        _ = speller?.suggestions(word: "warm", sentenceStart: false, language: language)
+        KeyboardMemory.log("speller warm")
+    }
+
+    private func updateSuggestions() {
+        var new: [Suggestion] = []
+        if suggestionsEnabled, kind == .text, let target {
+            let before = target.contextBefore ?? ""
+            let word = KeyboardTextEngine.currentWord(before: before)
+            let start = KeyboardTextEngine.shouldCapitalize(before: before, mode: .sentences)
+            if speller == nil { speller = Speller() }
+            new = speller?.suggestions(word: word, sentenceStart: start, language: language) ?? []
+        }
+        guard new != suggestions else { return }
+        suggestions = new
+        onSuggestions?()
+    }
 }
 
 /// DEBUG: logs the extension's phys_footprint (numbers only, never text).

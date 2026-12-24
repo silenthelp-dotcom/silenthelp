@@ -31,6 +31,10 @@ targets:
       - SilentHelpKeyboard/KeyboardView.swift
       - SilentHelpKeyboard/Strip.swift
       - SilentHelpKeyboard/JokePrefs.swift
+      - SilentHelpKeyboard/KeyboardTextEngine.swift
+      - SilentHelpKeyboard/KeyboardLayout.swift
+      - SilentHelpKeyboard/KeyboardKeysView.swift
+      - SilentHelpKeyboard/Suggestions.swift
     dependencies:
       - package: SilentHelpCore
       - target: SilentHelpKeyboard

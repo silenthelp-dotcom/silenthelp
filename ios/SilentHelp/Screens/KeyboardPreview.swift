@@ -90,6 +90,13 @@ struct KeyboardHostView: UIViewRepresentable {
         v.font = .systemFont(ofSize: 18)
         v.returnKeyType = .send
         v.text = UserDefaults.standard.string(forKey: "keyboardText") ?? ""
+        v.accessibilityIdentifier = "keyboardHost"
+        if UserDefaults.standard.string(forKey: "keyboardScheme") == "light" {
+            v.overrideUserInterfaceStyle = .light
+            v.keyboardAppearance = .light
+            v.backgroundColor = .white
+            v.textColor = .black
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { v.becomeFirstResponder() }
         return v
     }
