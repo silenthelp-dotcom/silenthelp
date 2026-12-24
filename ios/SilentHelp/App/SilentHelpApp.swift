@@ -113,7 +113,7 @@ struct RootView: View {
         case .dashboard: DashboardView()
         case .setup: SetupView()
         case .settings: SettingsView()
-        case .voice: PlaceholderView(title: "Voice agent")   // Task 14
+        case .voice: VoiceView()
         case .care: PlaceholderView(title: "Find care")      // Task 15
         case .weekly: PlaceholderView(title: "Weekly care") // Task 16
         case .wearables: PlaceholderView(title: "Wearables") // Task 17
@@ -136,6 +136,7 @@ enum DebugRoute {
         case "resources": router.path = [.resources]
         case "setup": router.path = [.setup]
         case "settings": router.path = [.settings]
+        case "voice": router.path = [.voice]
         case "incoming":
             if let i = AppStore.shared.pendingIncoming.values.max(by: { $0.created < $1.created }) {
                 router.path = [.incoming(i.id)]

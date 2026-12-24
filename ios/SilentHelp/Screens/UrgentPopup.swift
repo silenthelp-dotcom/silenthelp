@@ -5,6 +5,8 @@ import SilentHelpCore
 /// (`AppStore.dismissPopup`) so it stays dismissed after relaunch.
 struct UrgentPopup: View {
     let sender: String?
+    /// The user's own words (voice / Check text) rather than a friend's message.
+    var isSelf = false
     let onDismiss: () -> Void
 
     nonisolated static func shouldShow(_ item: IncomingItem?) -> Bool {
@@ -33,11 +35,17 @@ struct UrgentPopup: View {
                 }
                 Text("This sounds serious")
                     .font(Theme.font(26, weight: .bold)).foregroundStyle(.white)
-                Text("\(name) might not be safe right now. You don't have to handle this alone — get a trusted adult involved, and reach out to 988 if they could be in danger.")
+                Text(isSelf
+                     ? "If you're thinking about hurting yourself, you deserve support right now. You don't have to handle this alone."
+                     : "\(name) might not be safe right now. You don't have to handle this alone — get a trusted adult involved, and reach out to 988 if they could be in danger.")
                     .font(Theme.font(15)).foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 CrisisButtons()
-                DraftInMessagesButton(recipient: AppStore.shared.settings.trustedContact, message: DraftCopy.friend)
+                if isSelf {
+                    DraftInMessagesButton(recipient: AppStore.shared.settings.trustedContact, message: DraftCopy.myself, title: "Talk to someone")
+                } else {
+                    DraftInMessagesButton(recipient: AppStore.shared.settings.trustedContact, message: DraftCopy.friend)
+                }
                 Button("Not now", action: onDismiss)
                     .font(Theme.font(15, weight: .medium)).foregroundStyle(Theme.secondary)
                     .frame(maxWidth: .infinity, minHeight: 36)

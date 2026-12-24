@@ -23,6 +23,7 @@ targets:
       - SilentHelp/Intent
       - SilentHelp/Notify
       - SilentHelp/Screens
+      - SilentHelp/Voice
       # keyboard UI for the DEBUG -keyboardPreview screen (files are #if DEBUG in the app)
       - SilentHelpKeyboard/KeyboardModel.swift
       - SilentHelpKeyboard/KeyboardView.swift
@@ -39,6 +40,8 @@ targets:
         UILaunchScreen: {}
         UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSMicrophoneUsageDescription: SilentHelp uses the microphone only while you hold the mic button, so you can talk instead of type.
+        NSSpeechRecognitionUsageDescription: SilentHelp turns what you say into text on your iPhone. Speech recognition runs on-device; your audio is not sent anywhere or saved.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app
