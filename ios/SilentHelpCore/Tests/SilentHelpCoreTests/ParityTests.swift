@@ -71,6 +71,24 @@ final class ParityTests: XCTestCase {
         XCTAssertTrue(r.realRiskSignal)
     }
 
+    /// Keyword-only serious evidence (no context_signals regex) is a real risk signal.
+    func testKeywordOnlyRiskIsRealRiskSignal() {
+        for text in ["i cut myself last night", "i want to die", "i'd be better off dead",
+                     "i feel hopeless", "i feel worthless", "i want to k.y.s"] {
+            let r = Detector.scan(text)
+            XCTAssertGreaterThanOrEqual(r.level, 3, text)
+            XCTAssertFalse(r.isJoke, text)
+            XCTAssertTrue(r.realRiskSignal, text)
+        }
+    }
+
+    /// Jokes and hyperbole are not, even when the keyword level was crisis.
+    func testJokesAreNotRealRiskSignal() {
+        for text in ["kms this test 💀", "i would kms then watch this movie", "this homework is killing me"] {
+            XCTAssertFalse(Detector.scan(text).realRiskSignal, text)
+        }
+    }
+
     func testEmptyInput() {
         XCTAssertEqual(Detector.scan("   ", history: ["i want to kill myself"]),
                        ScanResult(level: 0, tier3: false, matched: false, categories: [], hits: [],

@@ -497,15 +497,22 @@ def _context_flags(res, loc):
     isJoke: the context cap lowered the level, i.e. ctx["adjustment"] ==
       "lowered" (the floor can only raise, so lowering is always the cap). Then
       some "joke:*" reason must be present (asserted).
-    realRiskSignal: assess's `blocked` for the current message (the last assess
-      call of the scan; earlier calls are history messages): a blocking risk
-      (any risk signal at >= 2: plan, means, timeline, location, goodbye,
-      ideation, explicit, selfharm, abuse, threat, hopeless, combined, or the
-      same in the split-message join), a "not joking" marker, or earlier risk
-      in the conversation (earlier ideation / any earlier distress). That is
-      rule 3 of context_signals exactly. It is read from assess's locals by
-      tracing because the returned reasons omit the serious marker and earlier
-      distress when no floor rule fired. Cross-checked against the reasons.
+    realRiskSignal (controller ruling, Task 5 fix 1): rule-3 context signal OR
+      serious (>= 3) keyword evidence not capped as a joke, i.e.
+          blocked or (res["keyword_level"] >= 3 and not isJoke)
+      blocked = assess's `blocked` for the current message (the last assess
+      call of the scan; earlier calls are history messages): a blocking
+      context_signals risk (any risk signal at >= 2: plan, means, timeline,
+      location, goodbye, ideation, explicit, selfharm, abuse, threat, hopeless,
+      combined, or the same in the split-message join), a "not joking" marker,
+      or earlier risk in the conversation (earlier ideation / any earlier
+      distress). It only sees context_signals regexes, so keyword-only
+      evidence ("i cut myself last night", "i want to die", "i feel
+      worthless") enters through keyword_level (layer1's keyword level for
+      the message before any context floor / cap). blocked is read from
+      assess's locals by tracing because the returned reasons omit the serious
+      marker and earlier distress when no floor rule fired; it is
+      cross-checked against the reasons.
     Empty input (scan returns context None) is neither.
     """
     ctx = res.get("context")
@@ -518,7 +525,7 @@ def _context_flags(res, loc):
     weak_only = {"goodbye_soft", "weak", "method_mention"}
     if any(k not in weak_only for k in ctx["risk_signals"]) or "earlier_ideation" in ctx["history_signals"]:
         assert blocked, res
-    return is_joke, blocked
+    return is_joke, blocked or (res["keyword_level"] >= 3 and not is_joke)
 
 
 def emit_parity():

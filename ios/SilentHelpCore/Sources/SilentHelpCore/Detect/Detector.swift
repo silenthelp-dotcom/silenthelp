@@ -13,10 +13,23 @@ public struct ScanResult: Codable, Equatable, Sendable {
     public let hits: [Hit]
     /// The joke / hyperbole cap lowered the keyword level.
     public let isJoke: Bool
-    /// A real risk signal blocked any joke reading (context_signals rule 3): a
-    /// plan, means, timeline, location, goodbye, passive ideation, self-harm
-    /// behaviour, abuse or other risk signal at >= moderate, a "not joking"
-    /// marker, or risk earlier in the conversation.
+    /// Rule-3 context signal OR serious (>= 3) keyword evidence not capped as a
+    /// joke: `blocked || (keywordLevel >= 3 && !isJoke)`.
+    ///
+    /// - `blocked` (context_signals rule 3, regex signals only): a
+    ///   context_signals risk signal at >= moderate (plan, means, timeline,
+    ///   location, goodbye, passive ideation, explicit, self-harm behaviour,
+    ///   abuse, threat-with-secrecy, hopelessness, combined, or the same in the
+    ///   split-message join), a "not joking" marker, or risk earlier in the
+    ///   conversation (earlier ideation / any earlier distress).
+    /// - `keywordLevel` is layer1's keyword-database level for this message
+    ///   before any context floor / cap, so keyword-only evidence ("i cut myself
+    ///   last night", "i want to die", "i feel worthless") counts too, unless the
+    ///   joke cap lowered it ("kms this test 💀" stays false).
+    ///
+    /// Not covered: keyword hits below 3 (low/moderate) with no context signal,
+    /// and context-raised levels that came only from weak signals (level-1
+    /// `weak`, `goodbye_soft`, `method_mention`).
     public let realRiskSignal: Bool
 
     public init(level: Int, tier3: Bool, matched: Bool, categories: [String], hits: [Hit],
@@ -38,7 +51,11 @@ public enum Detector {
     ///
     /// - Parameter history: earlier messages from the SAME sender, oldest first
     ///   (Python's `history=`). Empty means no conversation context; only the
-    ///   last `_MAX_HISTORY` are used.
+    ///   last `_MAX_HISTORY` (6) are used.
+    ///   Integration note: Python's live /api/chat path (`request_history`)
+    ///   passes at most the last 8 user messages, each truncated to 500
+    ///   characters, before scan() keeps the last 6. Callers should apply the
+    ///   same truncation to match server behaviour; this function does not.
     public static func scan(_ text: String, history: [String] = []) -> ScanResult {
         let norm = TextPrep.normalize(text)
         if norm.isEmpty {
@@ -68,6 +85,7 @@ public enum Detector {
 
         let ctx = ContextSignals.assess(sig, contextBase(base), hist, joined: joined, text: variants.last!)
         let level = apply(base, ctx)
+        let isJoke = level < base.level  // only the cap can lower
         var hits = base.hits
         var categories = base.categories
         if level > base.level {
@@ -78,7 +96,7 @@ public enum Detector {
         }
         return ScanResult(level: level, tier3: level == 4, matched: !hits.isEmpty,
                           categories: categories, hits: hits,
-                          isJoke: level < base.level, realRiskSignal: ctx.blocked)
+                          isJoke: isJoke, realRiskSignal: ctx.blocked || (base.level >= 3 && !isJoke))
     }
 
     // MARK: layer1 pipeline helpers
