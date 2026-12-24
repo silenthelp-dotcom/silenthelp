@@ -62,6 +62,35 @@ struct IncomingItem: Codable {
         dismissed = try c.decodeIfPresent(Bool.self, forKey: .dismissed) ?? false
     }
 
+    var alert: Alert { Decision.alert(level: level, tier3: result.tier3) }
+
+    /// Severity order for keeping the right message: urgent > gentle > check-in > none, then level.
+    static func severity(_ alert: Alert, level: Int) -> (Int, Int) {
+        let rank: Int
+        switch alert {
+        case .urgent: rank = 3
+        case .gentle: rank = 2
+        case .checkIn: rank = 1
+        case .none: rank = 0
+        }
+        return (rank, level)
+    }
+
+    /// A newer message from the same sender while `old` is still unopened (R12: one item per sender,
+    /// id reused). Never downgrades: level = max, tier3 = either, and the more severe message's text,
+    /// hits and `created` are kept (ties go to the newer message).
+    static func merge(old: IncomingItem, new: IncomingItem) -> IncomingItem {
+        let newWins = severity(new.alert, level: new.level) >= severity(old.alert, level: old.level)
+        let kept = newWins ? new : old
+        let r = kept.result
+        let result = ScanResult(level: r.level, tier3: old.result.tier3 || new.result.tier3, matched: r.matched,
+                                categories: r.categories, hits: r.hits, isJoke: r.isJoke,
+                                realRiskSignal: r.realRiskSignal || old.result.realRiskSignal || new.result.realRiskSignal,
+                                riskSignals: r.riskSignals, seriousMarker: r.seriousMarker)
+        return IncomingItem(id: old.id, sender: old.sender, text: kept.text, result: result,
+                            level: max(old.level, new.level), created: kept.created)
+    }
+
     /// Result with `hits` removed: Hit.phrase is matched raw text.
     static func stripped(_ r: ScanResult) -> ScanResult {
         ScanResult(level: r.level, tier3: r.tier3, matched: r.matched, categories: r.categories,

@@ -75,18 +75,29 @@ final class Analyzer: Sendable {
             store.record(event)
             guard finalAlert != .none else { return }
             // Kept 24 h (purgeExpired) for the coaching screen the notification opens.
-            // One pending item per sender: the previous one (and its text) is replaced. Its id is
-            // reused so a notification already delivered for this sender opens the live item, and
-            // a re-post replaces that notification instead of stacking. Anonymous: always new.
-            let previous = sender.flatMap { s in store.pendingIncoming.values.first { $0.sender == s }?.id }
+            // One pending item per sender (R12). Its id is reused so a notification already
+            // delivered for this sender opens the live item, and a re-post replaces that
+            // notification instead of stacking. Anonymous: always new.
+            // An unopened item is merged, never downgraded: a milder follow-up keeps the urgent
+            // message, popup and banner. An opened (dismissed) one is replaced.
+            let previous = sender.flatMap { s in store.pendingIncoming.values.first { $0.sender == s } }
             if let sender {
                 for (id, i) in store.pendingIncoming where i.sender == sender { store.pendingIncoming[id] = nil }
             }
-            let item = IncomingItem(id: previous ?? UUID(), sender: sender, text: text, result: rules,
+            var item = IncomingItem(id: previous?.id ?? UUID(), sender: sender, text: text, result: rules,
                                     level: level, created: Date())
+            var post = notify
+            if let previous, !previous.dismissed {
+                item = IncomingItem.merge(old: previous, new: item)
+                // The live item (whose id is the banner identifier) is more severe than this message:
+                // a milder banner must not replace it. The existing one still opens the item.
+                if IncomingItem.severity(finalAlert, level: level) < IncomingItem.severity(item.alert, level: item.level) {
+                    post = false
+                }
+            }
             store.pendingIncoming[item.id] = item
             store.save()
-            if notify { notifier.post(finalAlert, sender: sender, itemID: item.id) }
+            if post { notifier.post(finalAlert, sender: sender, itemID: item.id) }
         }
         return finalAlert
     }

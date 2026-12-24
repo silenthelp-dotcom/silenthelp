@@ -201,6 +201,57 @@ final class AnalyzerFollowUpTests: XCTestCase {
         }
     }
 
+    /// C2: a milder follow-up must not replace an unopened urgent item or its notification.
+    func testUrgentThenGentleKeepsUrgentItem() async throws {
+        let clock = TestClock(Date(timeIntervalSince1970: 1_800_000_000))
+        store = AppStore(baseDirectory: base.appendingPathComponent("c2a"), now: { clock.now })
+        let a = makeAnalyzer(nil)
+        let u = await a.analyzeIncoming(text: "im going to kill myself tonight", sender: "Sam")
+        XCTAssertEqual(u, .urgent)
+        clock.now = clock.now.addingTimeInterval(120)  // past the 90 s cooldown
+        let g = await a.analyzeIncoming(text: "thanks for listening", sender: "Sam")
+        XCTAssertEqual(g, .gentle, "precondition: the follow-up alone is gentle")
+        let sam = store.pendingIncoming.values.filter { $0.sender == "Sam" }
+        XCTAssertEqual(sam.count, 1)
+        let item = try XCTUnwrap(sam.first)
+        XCTAssertEqual(item.text, "im going to kill myself tonight", "the most severe text is kept")
+        XCTAssertEqual(item.level, 4)
+        XCTAssertEqual(Decision.alert(level: item.level, tier3: item.result.tier3), .urgent)
+        XCTAssertTrue(UrgentPopup.shouldShow(item), "urgent popup still shows")
+        // The urgent banner's identifier (the item id) is never re-posted with a milder alert.
+        XCTAssertEqual(notifier.posts.map(\.alert), [.urgent])
+        XCTAssertFalse(notifier.posts.contains { $0.itemID == item.id && $0.alert != .urgent })
+    }
+
+    func testGentleThenUrgentUpgrades() async throws {
+        let a = makeAnalyzer(FakeDeep(2))
+        let g = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        let u = await a.analyzeIncoming(text: "i want to kms", sender: "Sam")
+        XCTAssertEqual([g, u], [.gentle, .urgent])
+        let sam = store.pendingIncoming.values.filter { $0.sender == "Sam" }
+        XCTAssertEqual(sam.count, 1)
+        let item = try XCTUnwrap(sam.first)
+        XCTAssertEqual(item.text, "i want to kms")
+        XCTAssertEqual(item.level, 4)
+        XCTAssertTrue(UrgentPopup.shouldShow(item))
+        XCTAssertEqual(notifier.posts.map(\.alert), [.gentle, .urgent])
+        XCTAssertEqual(notifier.posts[0].itemID, notifier.posts[1].itemID, "same id: urgent replaces the gentle banner")
+    }
+
+    func testMergeKeepsTier3() {
+        func r(_ tier3: Bool, _ level: Int) -> ScanResult {
+            ScanResult(level: level, tier3: tier3, matched: true, categories: [], hits: [], isJoke: false, realRiskSignal: false)
+        }
+        let id = UUID()
+        let old = IncomingItem(id: id, sender: "Sam", text: "a", result: r(true, 3), level: 3, created: Date(timeIntervalSince1970: 1))
+        let new = IncomingItem(id: UUID(), sender: "Sam", text: "b", result: r(false, 3), level: 3, created: Date(timeIntervalSince1970: 2))
+        let m = IncomingItem.merge(old: old, new: new)
+        XCTAssertEqual(m.id, id)
+        XCTAssertTrue(m.result.tier3)
+        XCTAssertEqual(m.text, "a", "the urgent (tier-3) message's text is kept")
+        XCTAssertFalse(m.dismissed)
+    }
+
     func testModelZeroOnJokeStillRecordsTrend() async {
         let clock = TestClock(Date(timeIntervalSince1970: 1_800_000_000))
         let trend = JokeTrend(store: base.appendingPathComponent("jokes-test.json"), now: { clock.now })
