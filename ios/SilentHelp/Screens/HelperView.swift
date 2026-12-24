@@ -30,10 +30,10 @@ struct HelperView: View {
                 .fadeUp(index: 4)
 
             if let result {
-                ResultPills(isJoke: result.isJoke, alert: Decision.alert(level: level, tier3: result.tier3))
+                ResultPills(isJoke: result.isJoke, alert: Decision.alert(level: level, tier3: result.tier3, isJoke: result.isJoke))
                     .padding(.top, 4)
                 CoachingSection(coaching: coaching, onTrustedAdult: { drafting = true },
-                                urgent: Decision.alert(level: level, tier3: result.tier3) == .urgent)
+                                urgent: Decision.alert(level: level, tier3: result.tier3, isJoke: result.isJoke) == .urgent)
             }
         }
         .sheet(isPresented: $drafting) { DraftView(kind: .friend) }
@@ -53,7 +53,7 @@ struct HelperView: View {
         level = r.level
         Task {
             coaching = await Coach.get(friend: [t], level: r.level,
-                                       urgent: Decision.alert(level: r.level, tier3: r.tier3) == .urgent)
+                                       urgent: Decision.alert(level: r.level, tier3: r.tier3, isJoke: r.isJoke) == .urgent)
             working = false
         }
     }

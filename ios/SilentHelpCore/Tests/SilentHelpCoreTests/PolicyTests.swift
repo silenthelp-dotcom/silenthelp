@@ -32,13 +32,24 @@ final class PolicyTests: XCTestCase {
         XCTAssertEqual(Decision.combine(rules: scan(level: 1), model: 3), 3)
         XCTAssertEqual(Decision.combine(rules: scan(level: 1), model: 9), 4)
     }
+    func testMatchedStressNeverErasedByModel() {
+        let r = Detector.scan("im stressed")
+        XCTAssertTrue(r.matched); XCTAssertFalse(r.isJoke)
+        let lvl = Decision.combine(rules: r, model: 0)
+        XCTAssertGreaterThanOrEqual(lvl, 1)
+        XCTAssertEqual(Decision.alert(level: lvl, tier3: r.tier3, isJoke: r.isJoke), .gentle)
+        let joke = Detector.scan("kms this test 💀")
+        XCTAssertEqual(Decision.alert(level: Decision.combine(rules: joke, model: 0), tier3: joke.tier3, isJoke: joke.isJoke), .none)
+    }
+
     func testAlertMapping() {
-        XCTAssertEqual(Decision.alert(level: 0, tier3: false), .none)
-        XCTAssertEqual(Decision.alert(level: 1, tier3: false), .none)
-        XCTAssertEqual(Decision.alert(level: 2, tier3: false), .gentle)
-        XCTAssertEqual(Decision.alert(level: 3, tier3: false), .gentle)
-        XCTAssertEqual(Decision.alert(level: 4, tier3: false), .urgent)
-        XCTAssertEqual(Decision.alert(level: 2, tier3: true), .urgent)
+        XCTAssertEqual(Decision.alert(level: 0, tier3: false, isJoke: false), .none)
+        XCTAssertEqual(Decision.alert(level: 1, tier3: false, isJoke: false), .gentle)
+        XCTAssertEqual(Decision.alert(level: 1, tier3: false, isJoke: true), .none)
+        XCTAssertEqual(Decision.alert(level: 2, tier3: false, isJoke: false), .gentle)
+        XCTAssertEqual(Decision.alert(level: 3, tier3: false, isJoke: false), .gentle)
+        XCTAssertEqual(Decision.alert(level: 4, tier3: false, isJoke: false), .urgent)
+        XCTAssertEqual(Decision.alert(level: 2, tier3: true, isJoke: false), .urgent)
     }
     func testHistoryExpiresAfter24h() {
         let h = SenderHistory(directory: dir, now: { self.clock.t })

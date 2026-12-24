@@ -182,7 +182,7 @@ final class AnalyzerTests: XCTestCase {
         let start = ContinuousClock.now
         let alert = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
         XCTAssertLessThan(ContinuousClock.now - start, .seconds(5))
-        XCTAssertEqual(alert, Decision.alert(level: Detector.scan("i am so stressed").level, tier3: false))
+        XCTAssertEqual(alert, Decision.alert(level: Detector.scan("i am so stressed").level, tier3: false, isJoke: false))
         XCTAssertNotEqual(alert, .urgent, "the slow model's 4 was not used")
     }
 
@@ -321,7 +321,7 @@ final class AnalyzerFollowUpTests: XCTestCase {
         let item = try XCTUnwrap(sam.first)
         XCTAssertEqual(item.text, "im going to kill myself tonight", "the most severe text is kept")
         XCTAssertEqual(item.level, 4)
-        XCTAssertEqual(Decision.alert(level: item.level, tier3: item.result.tier3), .urgent)
+        XCTAssertEqual(Decision.alert(level: item.level, tier3: item.result.tier3, isJoke: item.result.isJoke), .urgent)
         XCTAssertTrue(UrgentPopup.shouldShow(item), "urgent popup still shows")
         // The urgent banner's identifier (the item id) is never re-posted with a milder alert.
         XCTAssertEqual(notifier.posts.map(\.alert), [.urgent])
@@ -383,13 +383,19 @@ final class AnalyzerFollowUpTests: XCTestCase {
     }
 
     func testNoClaimForNoneAlert() async {
-        // Rules say 2 (no real-risk signal); the model lowers it to 1 → alert .none.
-        let a = makeAnalyzer(FakeDeep(1))
-        let alert = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        // A genuine joke ("kms this test 💀") is capped to 1 and stays silent → no claim is made.
+        let a = makeAnalyzer(FakeDeep(0))
+        let alert = await a.analyzeIncoming(text: "kms this test 💀", sender: "Sam")
         XCTAssertEqual(alert, .none)
-        XCTAssertEqual(store.events.last?.level, 1)
         XCTAssertTrue(notifier.posts.isEmpty)
-        // Had the .none message claimed (at level 1), a level-0 claim would be refused.
+        // Had the .none message claimed, a level-0 claim would be refused.
         XCTAssertTrue(store.senderHistory.claimNotification("Sam", level: 0))
+    }
+
+    func testEverydayStressFromFriendAlertsEvenIfModelLowers() async {
+        let a = makeAnalyzer(FakeDeep(0))
+        let alert = await a.analyzeIncoming(text: "im stressed", sender: "Sam")
+        XCTAssertEqual(alert, .gentle)
+        XCTAssertEqual(notifier.posts.map(\.alert), [.gentle])
     }
 }

@@ -24,15 +24,24 @@ final class KeyboardPolicyTests: XCTestCase {
         XCTAssertFalse(Detector.scan("hey whats up").seriousMarker)
     }
 
-    /// Hard / serious signals ask only from level 2; level <= 1 stays hidden.
+    /// Hard / serious signals ask only from level 2; below that any non-joke match gets the soft strip.
     func testStrongSignalsNeedLevelTwo() {
-        for r in [synthetic(level: 1, signals: ["means"]), synthetic(level: 1, serious: true),
-                  synthetic(level: 0, hits: [], serious: true)] {
-            XCTAssertEqual(KeyboardPolicy.strip(for: r, jokedPatterns: [], checkInDue: false), .hidden)
+        for r in [synthetic(level: 1, signals: ["means"]), synthetic(level: 1, serious: true)] {
+            XCTAssertEqual(KeyboardPolicy.strip(for: r, jokedPatterns: [], checkInDue: false), .softCheck)
         }
+        XCTAssertEqual(KeyboardPolicy.strip(for: synthetic(level: 0, hits: [], serious: true), jokedPatterns: [],
+                                            checkInDue: false), .hidden)
         XCTAssertEqual(KeyboardPolicy.strip(for: synthetic(level: 2, signals: ["plan"]), jokedPatterns: [],
                                             checkInDue: false), .askBeforeSend)
-        XCTAssertEqual(KeyboardPolicy.strip(for: synthetic(level: 2), jokedPatterns: [], checkInDue: false), .hidden)
+        XCTAssertEqual(KeyboardPolicy.strip(for: synthetic(level: 2), jokedPatterns: [], checkInDue: false), .softCheck)
+    }
+
+    /// Everyday stress gets the soft strip; jokes stay hidden.
+    func testEverydayStressGetsSoftStrip() {
+        XCTAssertEqual(KeyboardPolicy.strip(for: Detector.scan("im stressed"), jokedPatterns: [], checkInDue: false), .softCheck)
+        XCTAssertEqual(KeyboardPolicy.strip(for: Detector.scan("im tired"), jokedPatterns: [], checkInDue: false), .softCheck)
+        XCTAssertEqual(KeyboardPolicy.strip(for: Detector.scan("kms this test 💀"), jokedPatterns: [], checkInDue: false), .hidden)
+        XCTAssertEqual(KeyboardPolicy.strip(for: Detector.scan("hey whats up"), jokedPatterns: [], checkInDue: false), .hidden)
     }
 
     /// "I'm joking" only records phrases for results without a strong signal.

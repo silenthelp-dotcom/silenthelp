@@ -11,7 +11,7 @@ struct UrgentPopup: View {
 
     nonisolated static func shouldShow(_ item: IncomingItem?) -> Bool {
         guard let item, !item.dismissed else { return false }
-        return Decision.alert(level: item.level, tier3: item.result.tier3) == .urgent
+        return Decision.alert(level: item.level, tier3: item.result.tier3, isJoke: item.result.isJoke) == .urgent
     }
 
     private var name: String { NotificationCopy.name(sender) }

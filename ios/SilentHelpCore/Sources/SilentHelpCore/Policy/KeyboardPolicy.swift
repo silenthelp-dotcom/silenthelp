@@ -43,7 +43,8 @@ public enum KeyboardPolicy {
             && !r.realRiskSignal && acceptsJoke(r)
         if !joked {
             if r.tier3 || r.level >= 4 || (strong && r.level >= 2) { return .askBeforeSend }
-            if r.level == 3 { return .softCheck }
+            // Any other non-joke database match gets the soft strip (even everyday stress).
+            if r.level >= 1 && !r.isJoke { return .softCheck }
         }
         return checkInDue ? .checkIn : .hidden
     }

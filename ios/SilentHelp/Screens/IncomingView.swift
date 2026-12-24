@@ -106,7 +106,7 @@ struct IncomingState {
     /// Bumped per message shown; coaching requests for an older generation are dropped.
     private(set) var generation = 0
 
-    var alert: SilentHelpCore.Alert? { item.map { Decision.alert(level: $0.level, tier3: $0.result.tier3) } }
+    var alert: SilentHelpCore.Alert? { item.map { Decision.alert(level: $0.level, tier3: $0.result.tier3, isJoke: $0.result.isJoke) } }
 
     /// Loads `stored` if it is a different message than the one shown (or the first load).
     /// Returns true when coaching must be (re)requested. A vanished item keeps the shown snapshot.

@@ -91,7 +91,7 @@ struct CheckTextView: View {
         Task {
             // Rules first (instant); the deep check can only upgrade the shown result.
             let quick = Detector.scan(t, history: [])
-            let qa = Decision.alert(level: quick.level, tier3: quick.tier3)
+            let qa = Decision.alert(level: quick.level, tier3: quick.tier3, isJoke: quick.isJoke)
             withAnimation(.easeOut(duration: 0.25)) { outcome = (quick, quick.level, qa) }
             let r = await Analyzer.shared.analyzeSelf(text: t, source: .checkText)
             let merged = Self.merge(quick: (quick, quick.level, qa), deep: r)

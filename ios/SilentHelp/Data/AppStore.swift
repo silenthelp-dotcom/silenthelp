@@ -73,7 +73,7 @@ struct IncomingItem: Codable {
         dismissed = try c.decodeIfPresent(Bool.self, forKey: .dismissed) ?? false
     }
 
-    var alert: Alert { Decision.alert(level: level, tier3: result.tier3) }
+    var alert: Alert { Decision.alert(level: level, tier3: result.tier3, isJoke: result.isJoke) }
 
     /// Severity order for keeping the right message: urgent > gentle > check-in > none, then level.
     static func severity(_ alert: Alert, level: Int) -> (Int, Int) {

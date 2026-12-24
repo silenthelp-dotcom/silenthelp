@@ -136,7 +136,7 @@ enum VoiceReplies {
     /// Instant, rules-only tag (no deep check, nothing recorded). `tag` may later upgrade it.
     static func quickTag(_ text: String) -> TurnTag {
         let r = Detector.scan(text, history: [])
-        return TurnTag(isJoke: r.isJoke, alert: Decision.alert(level: r.level, tier3: r.tier3))
+        return TurnTag(isJoke: r.isJoke, alert: Decision.alert(level: r.level, tier3: r.tier3, isJoke: r.isJoke))
     }
 
     /// Records only the result (never the text) via `analyzeSelf(.voice)`.

@@ -10,15 +10,20 @@ public enum Decision {
         let level: Int
         if model >= rules.level {
             level = model
+        } else if !rules.realRiskSignal && !rules.tier3 {
+            // A non-joke database match never drops to "nothing": the model may soften it, not erase it.
+            level = (rules.matched && !rules.isJoke && rules.level >= 1) ? max(model, 1) : model
         } else {
-            level = (!rules.realRiskSignal && !rules.tier3) ? model : rules.level
+            level = rules.level
         }
         return min(max(level, 0), 4)
     }
 
-    public static func alert(level: Int, tier3: Bool) -> Alert {
+    public static func alert(level: Int, tier3: Bool, isJoke: Bool) -> Alert {
         if tier3 || level >= 4 { return .urgent }
         if level >= 2 { return .gentle }
+        // Any non-joke database match gets a (gentle) response, even everyday stress.
+        if level >= 1 && !isJoke { return .gentle }
         return .none
     }
 }

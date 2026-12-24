@@ -56,7 +56,7 @@ final class Analyzer: Sendable {
             model = await Coach.withTimeout(deepTimeout) { await deep.level(text: text, history: hist) }
         }
         let level = Decision.combine(rules: rules, model: model)
-        return (rules, level, Decision.alert(level: level, tier3: rules.tier3))
+        return (rules, level, Decision.alert(level: level, tier3: rules.tier3, isJoke: rules.isJoke))
     }
 
     /// A friend's message (Shortcuts automation). Empty/whitespace text → `.none`, nothing stored.
