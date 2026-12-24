@@ -58,6 +58,11 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
         self.host = nil
     }
 
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        model.endSession()
+    }
+
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         removeHost()
@@ -65,6 +70,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
     }
 
     isolated deinit {
+        model.endSession()
         removeHost()
         KeyboardMemory.relieve()
         KeyboardMemory.log("deinit")
@@ -80,7 +86,8 @@ final class KeyboardViewController: UIInputViewController, KeyboardTextTarget {
 
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        model.showsGlobe = needsInputModeSwitchKey
+        let globe = needsInputModeSwitchKey
+        if model.showsGlobe != globe { model.showsGlobe = globe }
     }
 
     override func textDidChange(_ textInput: UITextInput?) {

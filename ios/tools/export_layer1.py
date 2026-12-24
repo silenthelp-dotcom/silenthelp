@@ -548,6 +548,8 @@ def emit_parity():
                     "hits": [{"phrase": h["phrase"], "category": h["category"], "tier": int(h["tier"])}
                              for h in res["hits"]],
                     "isJoke": is_joke, "realRiskSignal": real_risk,
+                    # the current message's context_signals "not joking" marker
+                    "seriousMarker": bool(loc["sig"]["serious_marker"]) if res.get("context") else False,
                 },
             })
     ids = [f["id"] for f in fixtures]

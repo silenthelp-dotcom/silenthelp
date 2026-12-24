@@ -1,3 +1,6 @@
+// Compiled into the extension, and into the app only for the DEBUG
+// -keyboardPreview screen.
+#if SILENTHELP_KEYBOARD || DEBUG
 import Foundation
 
 /// Phrases the user tapped "I'm joking" on, in the keyboard's own sandboxed
@@ -20,3 +23,4 @@ final class JokePrefs: @unchecked Sendable {
 
     func removeAll() { defaults.removeObject(forKey: key) }
 }
+#endif

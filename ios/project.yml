@@ -23,7 +23,7 @@ targets:
       - SilentHelp/Intent
       - SilentHelp/Notify
       - SilentHelp/Screens
-      # keyboard UI, shared for the DEBUG -keyboardPreview screen
+      # keyboard UI for the DEBUG -keyboardPreview screen (files are #if DEBUG in the app)
       - SilentHelpKeyboard/KeyboardModel.swift
       - SilentHelpKeyboard/KeyboardView.swift
       - SilentHelpKeyboard/Strip.swift
@@ -81,6 +81,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app.keyboard
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SILENTHELP_KEYBOARD"
         TARGETED_DEVICE_FAMILY: "1"
 schemes:
   SilentHelp:

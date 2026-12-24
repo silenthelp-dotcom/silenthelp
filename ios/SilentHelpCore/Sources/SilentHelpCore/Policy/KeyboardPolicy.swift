@@ -30,22 +30,31 @@ public enum KeyboardPolicy {
     /// before send even at level 3.
     public static let hardSignals: Set<String> = ["plan", "means", "goodbye", "location", "explicit"]
 
-    /// - `askBeforeSend`: tier 3 / level 4, or a plan / means / goodbye /
-    ///   location / explicit signal.
+    /// - `askBeforeSend`: tier 3 / level 4, or at level >= 2 a plan / means /
+    ///   goodbye / location / explicit signal or a "not joking" marker (R15).
     /// - `softCheck`: level 3 otherwise.
-    /// - `hidden` at <= 2, or when every hit is a phrase the user marked
-    ///   "I'm joking" AND there is no real risk signal AND no hard signal.
+    /// - `hidden` at <= 2 (always at <= 1), or when every hit is a phrase the
+    ///   user marked "I'm joking" AND there is no real risk signal AND no strong
+    ///   signal.
     /// - `checkIn` (joke trend due) only where the strip would otherwise be hidden.
     public static func strip(for r: ScanResult, jokedPatterns: Set<String>, checkInDue: Bool) -> StripState {
-        let hard = hasHardSignal(r)
+        let strong = hasStrongSignal(r)
         let joked = !r.hits.isEmpty && r.hits.allSatisfy { jokedPatterns.contains($0.phrase) }
-            && !r.realRiskSignal && !hard && !r.tier3
+            && !r.realRiskSignal && acceptsJoke(r)
         if !joked {
-            if r.tier3 || r.level >= 4 || hard { return .askBeforeSend }
+            if r.tier3 || r.level >= 4 || (strong && r.level >= 2) { return .askBeforeSend }
             if r.level == 3 { return .softCheck }
         }
         return checkInDue ? .checkIn : .hidden
     }
+
+    /// Whether "I'm joking" may record this result's phrases: never for tier 3
+    /// or a strong (hard / "not joking") signal.
+    public static func acceptsJoke(_ r: ScanResult) -> Bool {
+        !r.tier3 && r.level < 4 && !hasStrongSignal(r)
+    }
+
+    static func hasStrongSignal(_ r: ScanResult) -> Bool { r.seriousMarker || hasHardSignal(r) }
 
     static func hasHardSignal(_ r: ScanResult) -> Bool {
         if !hardSignals.isDisjoint(with: r.riskSignals) { return true }

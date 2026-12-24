@@ -36,9 +36,13 @@ public struct ScanResult: Codable, Equatable, Sendable {
     /// not they raised the level. Not part of Python's scan() output; empty in
     /// results decoded from before this field existed.
     public let riskSignals: [String]
+    /// context_signals' "not joking" marker on THIS message ("fr fr", "this
+    /// isn't a joke", "i mean it", ...). False in results decoded from before
+    /// this field existed.
+    public let seriousMarker: Bool
 
     public init(level: Int, tier3: Bool, matched: Bool, categories: [String], hits: [Hit],
-                isJoke: Bool, realRiskSignal: Bool, riskSignals: [String] = []) {
+                isJoke: Bool, realRiskSignal: Bool, riskSignals: [String] = [], seriousMarker: Bool = false) {
         self.level = level
         self.tier3 = tier3
         self.matched = matched
@@ -47,6 +51,7 @@ public struct ScanResult: Codable, Equatable, Sendable {
         self.isJoke = isJoke
         self.realRiskSignal = realRiskSignal
         self.riskSignals = riskSignals
+        self.seriousMarker = seriousMarker
     }
 
     public init(from decoder: Decoder) throws {
@@ -59,6 +64,7 @@ public struct ScanResult: Codable, Equatable, Sendable {
         isJoke = try c.decode(Bool.self, forKey: .isJoke)
         realRiskSignal = try c.decode(Bool.self, forKey: .realRiskSignal)
         riskSignals = try c.decodeIfPresent([String].self, forKey: .riskSignals) ?? []
+        seriousMarker = try c.decodeIfPresent(Bool.self, forKey: .seriousMarker) ?? false
     }
 }
 
@@ -115,7 +121,7 @@ public enum Detector {
         return ScanResult(level: level, tier3: level == 4, matched: !hits.isEmpty,
                           categories: categories, hits: hits,
                           isJoke: isJoke, realRiskSignal: ctx.blocked || (base.level >= 3 && !isJoke),
-                          riskSignals: ctx.riskSignals)
+                          riskSignals: ctx.riskSignals, seriousMarker: sig.seriousMarker)
     }
 
     // MARK: layer1 pipeline helpers

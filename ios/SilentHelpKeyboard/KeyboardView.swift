@@ -1,3 +1,6 @@
+// Compiled into the extension, and into the app only for the DEBUG
+// -keyboardPreview screen.
+#if SILENTHELP_KEYBOARD || DEBUG
 import SwiftUI
 import SilentHelpCore
 
@@ -66,7 +69,7 @@ struct KeyboardView: View {
                 ForEach(r[2], id: \.self) { charKey($0, unit * 1.38) }
                 Spacer(minLength: 0)
             }
-            DeleteKey(width: unit * 1.35, height: keyHeight, action: model.delete)
+            DeleteKey(width: unit * 1.35, height: keyHeight, model: model)
         }
         HStack(spacing: spacing) {
             KeyCap(width: unit * 1.35, height: keyHeight, style: .function, action: model.nextPage) {
@@ -144,12 +147,13 @@ struct KeyButtonStyle: ButtonStyle {
 }
 
 /// Delete: one tap deletes once; holding repeats after 0.45 s every 80 ms.
+/// The repeat lives in the model (stopped when the session ends) and the
+/// pressed state is a @GestureState, so a cancelled gesture also stops it.
 struct DeleteKey: View {
     let width: CGFloat
     let height: CGFloat
-    let action: () -> Void
-    @StateObject private var repeater = Repeater()
-    @State private var pressed = false
+    @ObservedObject var model: KeyboardModel
+    @GestureState private var pressed = false
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 9, style: .continuous)
@@ -160,35 +164,33 @@ struct DeleteKey: View {
             .background(shape.fill(Color.white.opacity(pressed ? 0.24 : 0.09)))
             .overlay(shape.strokeBorder(Color.white.opacity(0.10), lineWidth: 0.8))
             .contentShape(shape)
-            .gesture(
-                DragGesture(minimumDistance: 0)
-                    .onChanged { _ in
-                        guard !pressed else { return }
-                        pressed = true
-                        repeater.start(action)
-                    }
-                    .onEnded { _ in
-                        pressed = false
-                        repeater.stop()
-                    }
-            )
+            .gesture(DragGesture(minimumDistance: 0).updating($pressed) { _, state, _ in state = true })
+            .onChange(of: pressed) { _, down in
+                if down { model.beginDelete() } else { model.endDelete() }
+            }
+            .onDisappear { model.endDelete() }
             .accessibilityLabel("Delete")
             .accessibilityAddTraits(.isButton)
-            .accessibilityAction { action() }
+            .accessibilityAction { model.delete() }
     }
 }
 
+/// Runs `action` now, then repeatedly while held, at most `maxRepeats` times
+/// per hold. Cancelled on stop() and on deinit.
 @MainActor
-final class Repeater: ObservableObject {
+final class Repeater {
+    static let maxRepeats = 200
     private var task: Task<Void, Never>?
 
-    func start(_ action: @escaping () -> Void) {
-        task?.cancel()
+    func start(_ action: @escaping @MainActor () -> Void) {
+        stop()
         action()
         task = Task {
             try? await Task.sleep(for: .milliseconds(450))
-            while !Task.isCancelled {
+            var n = 1
+            while !Task.isCancelled && n < Self.maxRepeats {
                 action()
+                n += 1
                 try? await Task.sleep(for: .milliseconds(80))
             }
         }
@@ -198,4 +200,7 @@ final class Repeater: ObservableObject {
         task?.cancel()
         task = nil
     }
+
+    isolated deinit { task?.cancel() }
 }
+#endif

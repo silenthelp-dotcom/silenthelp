@@ -1,3 +1,6 @@
+// Compiled into the extension, and into the app only for the DEBUG
+// -keyboardPreview screen.
+#if SILENTHELP_KEYBOARD || DEBUG
 import Foundation
 import SwiftUI
 import os
@@ -24,6 +27,7 @@ final class StripScanner: @unchecked Sendable {
     struct Outcome: Sendable {
         let state: StripState
         let phrases: [String]
+        let jokeable: Bool
     }
 
     static let debounce: DispatchTimeInterval = .milliseconds(400)
@@ -60,7 +64,8 @@ final class StripScanner: @unchecked Sendable {
             if r.isJoke { recordJokeDay() }
             let due = trend.shouldCheckIn(subject: "self")
             let state = KeyboardPolicy.strip(for: r, jokedPatterns: prefs.patterns, checkInDue: due)
-            let out = Outcome(state: state, phrases: r.hits.map(\.phrase))
+            let out = Outcome(state: state, phrases: r.hits.map(\.phrase),
+                              jokeable: KeyboardPolicy.acceptsJoke(r))
             Task { @MainActor [self] in
                 if lock.withLock({ latest == generation }) { deliver(out) }
             }
@@ -102,6 +107,9 @@ final class KeyboardModel: ObservableObject {
     private var pending: DispatchWorkItem?
     private var phrases: [String] = []
     private var lastShiftTap = Date.distantPast
+    private let deleteRepeater = Repeater()
+    /// Whether the last scan may be marked "I'm joking" (no strong signal).
+    private var jokeable = false
 
     /// Heights the extension sizes itself to.
     static let keysHeight: CGFloat = 216
@@ -161,6 +169,7 @@ final class KeyboardModel: ObservableObject {
 
     private func apply(_ out: StripScanner.Outcome) {
         phrases = out.phrases
+        jokeable = out.jokeable
         if out.state != strip {
             strip = out.state
             if strip == .hidden { expanded = false }
@@ -172,7 +181,8 @@ final class KeyboardModel: ObservableObject {
 
     func joking() {
         if strip == .checkIn { scanner.markCheckedIn() }
-        scanner.markJoking(phrases)
+        // Phrases are recorded only for results without a strong signal.
+        scanner.markJoking(jokeable ? phrases : [])
         expanded = false
         scanNow()  // the policy decides whether it may hide
     }
@@ -199,6 +209,15 @@ final class KeyboardModel: ObservableObject {
         target?.deleteBackward()
         autoShift()
         contextChanged()
+    }
+
+    func beginDelete() { deleteRepeater.start { [weak self] in self?.delete() } }
+    func endDelete() { deleteRepeater.stop() }
+
+    /// Session over (keyboard dismissed / host gone): no key may keep acting.
+    func endSession() {
+        deleteRepeater.stop()
+        pending?.cancel()
     }
 
     func tapShift() {
@@ -254,3 +273,4 @@ enum KeyboardMemory {
         #endif
     }
 }
+#endif

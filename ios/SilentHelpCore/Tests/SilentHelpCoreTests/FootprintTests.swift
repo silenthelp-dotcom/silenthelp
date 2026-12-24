@@ -47,5 +47,7 @@ final class FootprintTests: XCTestCase {
               + "scan20=+\(mb(afterScan - before)) long5=+\(mb(afterLong - before)) "
               + "total=\(mb(afterLong)) peak=\(mb(Self.peakFootprint())) warm20=\(String(format: "%.2f", warm))s")
         XCTAssertGreaterThan(before, 0)
+        // Loose ceiling so a regression fails (was ~168 MB before Task 13, ~34 MB after).
+        XCTAssertLessThan(afterLong - before, 60 * 1_048_576, "detector footprint regressed")
     }
 }

@@ -1,3 +1,6 @@
+// Compiled into the extension, and into the app only for the DEBUG
+// -keyboardPreview screen.
+#if SILENTHELP_KEYBOARD || DEBUG
 import SwiftUI
 import SilentHelpCore
 
@@ -104,3 +107,4 @@ private struct HelpLine: View {
         .accessibilityElement(children: .combine)
     }
 }
+#endif

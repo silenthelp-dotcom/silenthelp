@@ -6,10 +6,42 @@ final class KeyboardPolicyTests: XCTestCase {
         KeyboardPolicy.strip(for: Detector.scan(text), jokedPatterns: joked, checkInDue: due)
     }
 
-    func synthetic(level: Int, real: Bool = false, hits: [String] = ["x"], signals: [String] = []) -> ScanResult {
+    func synthetic(level: Int, real: Bool = false, hits: [String] = ["x"], signals: [String] = [],
+                   serious: Bool = false) -> ScanResult {
         ScanResult(level: level, tier3: level == 4, matched: !hits.isEmpty, categories: [],
                    hits: hits.map { Hit(phrase: $0, category: "c", tier: 1) },
-                   isJoke: false, realRiskSignal: real, riskSignals: signals)
+                   isJoke: false, realRiskSignal: real, riskSignals: signals, seriousMarker: serious)
+    }
+
+    /// R15: a "not joking" marker is a strong signal.
+    func testSeriousMarkerAsks() {
+        let r = Detector.scan("nobody would miss me fr fr this isnt a joke")
+        XCTAssertTrue(r.seriousMarker)
+        XCTAssertGreaterThanOrEqual(r.level, 2)
+        XCTAssertEqual(strip("nobody would miss me fr fr this isnt a joke"), .askBeforeSend)
+        XCTAssertEqual(KeyboardPolicy.strip(for: synthetic(level: 2, serious: true), jokedPatterns: ["x"],
+                                            checkInDue: false), .askBeforeSend)
+        XCTAssertFalse(Detector.scan("hey whats up").seriousMarker)
+    }
+
+    /// Hard / serious signals ask only from level 2; level <= 1 stays hidden.
+    func testStrongSignalsNeedLevelTwo() {
+        for r in [synthetic(level: 1, signals: ["means"]), synthetic(level: 1, serious: true),
+                  synthetic(level: 0, hits: [], serious: true)] {
+            XCTAssertEqual(KeyboardPolicy.strip(for: r, jokedPatterns: [], checkInDue: false), .hidden)
+        }
+        XCTAssertEqual(KeyboardPolicy.strip(for: synthetic(level: 2, signals: ["plan"]), jokedPatterns: [],
+                                            checkInDue: false), .askBeforeSend)
+        XCTAssertEqual(KeyboardPolicy.strip(for: synthetic(level: 2), jokedPatterns: [], checkInDue: false), .hidden)
+    }
+
+    /// "I'm joking" only records phrases for results without a strong signal.
+    func testAcceptsJoke() {
+        XCTAssertTrue(KeyboardPolicy.acceptsJoke(synthetic(level: 3)))
+        XCTAssertFalse(KeyboardPolicy.acceptsJoke(synthetic(level: 3, signals: ["means"])))
+        XCTAssertFalse(KeyboardPolicy.acceptsJoke(synthetic(level: 2, serious: true)))
+        XCTAssertFalse(KeyboardPolicy.acceptsJoke(synthetic(level: 4)))
+        XCTAssertFalse(KeyboardPolicy.acceptsJoke(Detector.scan("i have the pills saved up")))
     }
 
     func testJokeHidden() {

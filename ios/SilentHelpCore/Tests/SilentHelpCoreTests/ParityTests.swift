@@ -13,6 +13,7 @@ private struct ParityRow: Decodable {
         let hits: [Hit]
         let isJoke: Bool
         let realRiskSignal: Bool
+        let seriousMarker: Bool
     }
     let id: String
     let text: String
@@ -36,14 +37,15 @@ final class ParityTests: XCTestCase {
             let ok = got.level == e.level && got.tier3 == e.tier3 && got.matched == e.matched
                 && got.categories == e.categories && got.hits == e.hits
                 && got.isJoke == e.isJoke && got.realRiskSignal == e.realRiskSignal
+                && got.seriousMarker == e.seriousMarker
             if !ok {
                 failures += 1
                 XCTFail("""
                 \(r.id) \(r.text.debugDescription) history=\(r.history)
                   python: level=\(e.level) tier3=\(e.tier3) matched=\(e.matched) cats=\(e.categories) \
-                joke=\(e.isJoke) risk=\(e.realRiskSignal) hits=\(e.hits)
+                joke=\(e.isJoke) risk=\(e.realRiskSignal) serious=\(e.seriousMarker) hits=\(e.hits)
                   swift:  level=\(got.level) tier3=\(got.tier3) matched=\(got.matched) cats=\(got.categories) \
-                joke=\(got.isJoke) risk=\(got.realRiskSignal) hits=\(got.hits)
+                joke=\(got.isJoke) risk=\(got.realRiskSignal) serious=\(got.seriousMarker) hits=\(got.hits)
                 """)
             }
         }
