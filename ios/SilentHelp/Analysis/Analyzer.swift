@@ -10,7 +10,8 @@ final class Analyzer: Sendable {
     @MainActor static let shared: Analyzer = {
         let store = AppStore.shared
         return Analyzer(store: store, history: store.senderHistory, trend: store.jokeTrend,
-                        deep: AutoDeepCheck(store: store), notifier: Notifier(store: store))
+                        deep: AutoDeepCheck(store: store), notifier: Notifier(store: store),
+                        duplicateWindow: 15)
     }()
 
     // Messages with no sender skip history, joke trend and cooldown: unrelated unknown
@@ -23,15 +24,20 @@ final class Analyzer: Sendable {
     private let notifier: Notifying
     /// The deep check (on-device model or server) is abandoned after this; the rules' level stands.
     private let deepTimeout: Duration
+    /// The same message can arrive twice when a friend's text matches both the friends automation and the
+    /// "Message Contains" automation. Only the first run within `duplicateWindow` is analyzed.
+    private let recent: RecentMessages
 
     init(store: AppStore, history: SenderHistory, trend: JokeTrend, deep: DeepChecking?, notifier: Notifying,
-         deepTimeout: Duration = .seconds(4)) {
+         deepTimeout: Duration = .seconds(4), duplicateWindow: TimeInterval = 0,
+         now: @escaping @Sendable () -> Date = { Date() }) {
         self.store = store
         self.history = history
         self.trend = trend
         self.deep = deep
         self.notifier = notifier
         self.deepTimeout = deepTimeout
+        self.recent = RecentMessages(window: duplicateWindow, now: now)
     }
 
     private func clean(_ s: String?) -> String? {
@@ -58,6 +64,9 @@ final class Analyzer: Sendable {
     func analyzeIncoming(text: String, sender: String?) async -> Alert {
         guard let text = clean(text) else { return .none }
         let sender = clean(sender)
+        // Claimed synchronously, before any await, so two simultaneous runs can't both pass.
+        // Anonymous messages are never deduplicated: two unknown people can send the same words.
+        if let sender, !recent.claim(sender: sender, text: text) { return .none }
         let gen = await MainActor.run { store.wipeGeneration }
 
         let hist = sender.map { history.recent($0) } ?? []
@@ -153,5 +162,30 @@ final class Analyzer: Sendable {
             return alert
         }
         return (rules, level, alert)
+    }
+}
+
+/// Remembers recently analyzed (sender, text) pairs for a short window. Thread-safe.
+final class RecentMessages: @unchecked Sendable {
+    private let lock = NSLock()
+    private var seen: [String: Date] = [:]
+    private let window: TimeInterval
+    private let now: @Sendable () -> Date
+
+    init(window: TimeInterval, now: @escaping @Sendable () -> Date) {
+        self.window = window
+        self.now = now
+    }
+
+    /// True the first time a pair is seen within the window; false for a duplicate.
+    func claim(sender: String?, text: String) -> Bool {
+        let key = (sender ?? "") + "\u{1F}" + text
+        let t = now()
+        return lock.withLock {
+            seen = seen.filter { t.timeIntervalSince($0.value) < window }
+            if seen[key] != nil { return false }
+            seen[key] = t
+            return true
+        }
     }
 }

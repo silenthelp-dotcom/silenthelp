@@ -54,6 +54,25 @@ final class AnalyzerTests: XCTestCase {
         Analyzer(store: store, history: store.senderHistory, trend: store.jokeTrend, deep: deep, notifier: notifier)
     }
 
+    func testDuplicateFromBothAutomationsIsAnalyzedOnce() async {
+        final class Clock: @unchecked Sendable { var t = Date(timeIntervalSince1970: 1_000_000) }
+        let clock = Clock()
+        let a = Analyzer(store: store, history: store.senderHistory, trend: store.jokeTrend, deep: nil,
+                         notifier: notifier, duplicateWindow: 15, now: { clock.t })
+        let first = await a.analyzeIncoming(text: "i want to kms", sender: "Jordan")
+        let dup = await a.analyzeIncoming(text: "i want to kms", sender: "Jordan")
+        XCTAssertEqual(first, .urgent)
+        XCTAssertEqual(dup, .none)
+        XCTAssertEqual(notifier.posts.count, 1)
+        // A different message from the same friend is still analyzed.
+        let other = await a.analyzeIncoming(text: "nobody would care if i was gone", sender: "Jordan")
+        XCTAssertNotEqual(other, .none)
+        // After the window, the same text counts again.
+        clock.t += 16
+        let later = await a.analyzeIncoming(text: "i want to kms", sender: "Jordan")
+        XCTAssertEqual(later, .urgent)
+    }
+
     func testDeepCheckSkippedWhenRulesAreAlreadyUrgent() async {
         let deep = FakeDeep(0)
         let r = await makeAnalyzer(deep).analyzeSelf(text: "i want to kms", source: .voice)
