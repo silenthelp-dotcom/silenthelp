@@ -18,10 +18,10 @@ final class FakeCoach: CoachProviding, @unchecked Sendable {
 final class CoachTests: XCTestCase {
     var base: URL!
 
-    override func setUp() {
+    override func setUp() async throws {
         base = FileManager.default.temporaryDirectory.appendingPathComponent("coach-\(UUID().uuidString)")
     }
-    override func tearDown() { try? FileManager.default.removeItem(at: base) }
+    override func tearDown() async throws { try? FileManager.default.removeItem(at: base) }
 
     func testFallbackAlwaysHasResources() {
         for level in 0...4 {
@@ -88,6 +88,63 @@ final class CoachTests: XCTestCase {
         let c = await Coach.get(friend: ["x"], mine: [], level: 4, foundation: Slow(), server: nil,
                                 smarterChecks: false, foundationTimeout: .milliseconds(100))
         XCTAssertEqual(c, Coach.fallback(level: 4))
+    }
+
+    func testUrgentBelowLevel3ForcesDanger() async {
+        let fb = Coach.fallback(level: 2, urgent: true)
+        XCTAssertTrue(fb.danger)
+        XCTAssertTrue(fb.escalationReason?.contains("988") == true)
+        let model = FakeCoach(Coaching(replies: ["hey"], avoid: [], danger: false, escalationReason: nil))
+        let c = await Coach.get(friend: ["x"], mine: [], level: 2, urgent: true,
+                                foundation: model, server: nil, smarterChecks: false)
+        XCTAssertTrue(c.danger)
+        XCTAssertTrue(c.escalationReason?.contains("988") == true)
+    }
+
+    func urgentItem(id: UUID, text: String, created: Date, dismissed: Bool = false) -> IncomingItem {
+        IncomingItem(id: id, sender: "Jordan", text: text,
+                     result: ScanResult(level: 4, tier3: true, matched: true, categories: [], hits: [],
+                                        isJoke: false, realRiskSignal: true),
+                     level: 4, created: created, dismissed: dismissed)
+    }
+
+    func testIncomingStateReloadsWhenIdIsReused() {
+        let id = UUID()
+        let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+        var s = IncomingState()
+        XCTAssertTrue(s.load(urgentItem(id: id, text: "first", created: t0)))
+        XCTAssertTrue(s.showPopup)
+        let g1 = s.generation
+        s.coaching = Coach.fallback(level: 4)
+        s.showPopup = false  // user dismissed
+
+        // Same message again (e.g. closeIncoming blanked it): no reload, popup stays down.
+        XCTAssertFalse(s.load(urgentItem(id: id, text: "", created: t0, dismissed: true)))
+        XCTAssertFalse(s.showPopup)
+        XCTAssertEqual(s.item?.text, "first")
+        XCTAssertEqual(s.generation, g1)
+
+        // New urgent message, same id: reloaded, popup re-armed, coaching reset.
+        let newer = urgentItem(id: id, text: "second", created: t0.addingTimeInterval(60))
+        XCTAssertTrue(s.load(newer))
+        XCTAssertEqual(s.item?.text, "second")
+        XCTAssertTrue(s.showPopup)
+        XCTAssertNil(s.coaching)
+        XCTAssertGreaterThan(s.generation, g1)
+        XCTAssertTrue(s.isShowing(newer))
+        XCTAssertFalse(s.isShowing(urgentItem(id: id, text: "x", created: t0)))
+
+        // Item vanishes (purged): keep the snapshot.
+        XCTAssertFalse(s.load(nil))
+        XCTAssertEqual(s.item?.text, "second")
+    }
+
+    func testIncomingStateFirstLoadMissing() {
+        var s = IncomingState()
+        XCTAssertFalse(s.load(nil))
+        XCTAssertTrue(s.loaded)
+        XCTAssertNil(s.item)
+        XCTAssertFalse(s.showPopup)
     }
 
     func testDismissedPopupStaysDismissed() {

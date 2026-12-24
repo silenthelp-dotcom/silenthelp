@@ -25,7 +25,7 @@ enum Coach {
 
     /// helper.py `_fallback`, ported: its reply first (verbatim), then two more in the same voice.
     /// Always carries 988 / 741741; at level ≥ 3 it is an escalation.
-    static func fallback(level: Int) -> Coaching {
+    static func fallback(level: Int, urgent: Bool = false) -> Coaching {
         let replies = [
             "Hey, I'm really glad you told me. That sounds so heavy and you're not alone in it. Are you safe right now?",
             "I'm here and I'm not going anywhere. Do you want to talk about what's been going on?",
@@ -35,7 +35,7 @@ enum Coach {
             "Don't promise to keep it secret if they're in danger.",
             "Don't argue, minimize, or tell them to just cheer up.",
         ]
-        if level >= 3 {
+        if level >= 3 || urgent {
             return Coaching(replies: replies, avoid: avoid, danger: true,
                             escalationReason: "This sounds like more than one friend can carry. Loop in a trusted adult now, and if they might be in danger, reach \(resources) — telling someone is being a good friend, not betraying them.")
         }
@@ -43,14 +43,14 @@ enum Coach {
         return Coaching(replies: replies, avoid: avoid, danger: false, escalationReason: nil)
     }
 
-    /// Cleans a provider answer; nil if it has no usable reply. At level ≥ 3 danger is forced on
-    /// and the escalation always names 988 / 741741, whatever the provider said.
-    static func finalize(_ c: Coaching?, level: Int) -> Coaching? {
+    /// Cleans a provider answer; nil if it has no usable reply. At level ≥ 3 or an urgent alert
+    /// danger is forced on and the escalation always names 988 / 741741, whatever the provider said.
+    static func finalize(_ c: Coaching?, level: Int, urgent: Bool = false) -> Coaching? {
         guard let c else { return nil }
         let replies = c.replies.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         guard !replies.isEmpty else { return nil }
         let avoid = c.avoid.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
-        let danger = c.danger || level >= 3
+        let danger = c.danger || level >= 3 || urgent
         var reason = c.escalationReason?.trimmingCharacters(in: .whitespacesAndNewlines)
         if reason?.isEmpty == true { reason = nil }
         if danger {
@@ -62,14 +62,17 @@ enum Coach {
 
     /// Foundation model → server (only if Smarter checks is on) → fallback. Never nil.
     static func get(friend: [String], mine: [String], level: Int,
+                    urgent: Bool = false,
                     foundation: CoachProviding?, server: CoachProviding?, smarterChecks: Bool,
                     foundationTimeout: Duration = .seconds(20)) async -> Coaching {
         if let f = foundation,
-           let c = finalize(await withTimeout(foundationTimeout, { await f.coach(friend: friend, mine: mine) }), level: level) {
+           let c = finalize(await withTimeout(foundationTimeout, { await f.coach(friend: friend, mine: mine) }),
+                            level: level, urgent: urgent) {
             return c
         }
-        if smarterChecks, let s = server, let c = finalize(await s.coach(friend: friend, mine: mine), level: level) { return c }
-        return fallback(level: level)
+        if smarterChecks, let s = server,
+           let c = finalize(await s.coach(friend: friend, mine: mine), level: level, urgent: urgent) { return c }
+        return fallback(level: level, urgent: urgent)
     }
 
     /// nil if `work` hasn't finished within `limit` (the work is cancelled).
@@ -85,8 +88,9 @@ enum Coach {
 
     /// App wiring: Foundation model when available, server per the user's setting.
     @MainActor
-    static func get(friend: [String], mine: [String] = [], level: Int, store: AppStore = .shared) async -> Coaching {
-        await get(friend: friend, mine: mine, level: level,
+    static func get(friend: [String], mine: [String] = [], level: Int, urgent: Bool = false,
+                    store: AppStore = .shared) async -> Coaching {
+        await get(friend: friend, mine: mine, level: level, urgent: urgent,
                   foundation: FoundationCoach.isAvailable ? FoundationCoach() : nil,
                   server: ServerCoach(), smarterChecks: store.settings.smarterChecks)
     }

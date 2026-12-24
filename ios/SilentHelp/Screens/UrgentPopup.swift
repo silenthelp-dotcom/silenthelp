@@ -4,11 +4,10 @@ import SilentHelpCore
 /// Shown over IncomingView for urgent items. Dismissal is stored on the IncomingItem
 /// (`AppStore.dismissPopup`) so it stays dismissed after relaunch.
 struct UrgentPopup: View {
-    let level: Int
     let sender: String?
     let onDismiss: () -> Void
 
-    static func shouldShow(_ item: IncomingItem?) -> Bool {
+    nonisolated static func shouldShow(_ item: IncomingItem?) -> Bool {
         guard let item, !item.dismissed else { return false }
         return Decision.alert(level: item.level, tier3: item.result.tier3) == .urgent
     }

@@ -52,7 +52,8 @@ struct HelperView: View {
         result = r
         level = r.level
         Task {
-            coaching = await Coach.get(friend: [t], level: r.level)
+            coaching = await Coach.get(friend: [t], level: r.level,
+                                       urgent: Decision.alert(level: r.level, tier3: r.tier3) == .urgent)
             working = false
         }
     }
