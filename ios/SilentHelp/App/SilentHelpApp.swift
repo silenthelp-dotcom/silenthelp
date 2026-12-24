@@ -115,7 +115,7 @@ struct RootView: View {
         case .settings: SettingsView()
         case .voice: VoiceView()
         case .care: CareView()
-        case .weekly: PlaceholderView(title: "Weekly care") // Task 16
+        case .weekly: WeeklyView()
         case .wearables: PlaceholderView(title: "Wearables") // Task 17
         }
     }
@@ -138,6 +138,17 @@ enum DebugRoute {
         case "settings": router.path = [.settings]
         case "voice": router.path = [.voice]
         case "care": router.path = [.care]
+        case "weekly":
+            if d.bool(forKey: "seedWeekly") {
+                let s = AppStore.shared
+                var w = WeeklyPlan.empty()
+                w.addGoal("Sleep by 11"); w.addGoal("Walk outside")
+                for (i, m) in [DayMark.done, .done, .partial, .missed].enumerated() { w.set(m, goal: "Sleep by 11", day: i) }
+                for (i, m) in [DayMark.done, .done].enumerated() { w.set(m, goal: "Walk outside", day: i) }
+                w.note = "Rough Wednesday, better after."
+                s.weekly = w; s.save()
+            }
+            router.path = [.weekly]
         case "incoming":
             if let i = AppStore.shared.pendingIncoming.values.max(by: { $0.created < $1.created }) {
                 router.path = [.incoming(i.id)]
