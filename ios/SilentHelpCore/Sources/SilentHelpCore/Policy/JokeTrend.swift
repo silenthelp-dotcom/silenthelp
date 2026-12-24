@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 /// Tracks days on which joke-about-self-harm hits occurred per subject
 /// ("self" or a sender name); suggests a check-in at 5 distinct days of the last 7.
@@ -19,21 +20,24 @@ public final class JokeTrend: @unchecked Sendable {
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
-    private func load() -> [String: Subject] {
-        guard let data = try? Data(contentsOf: store),
-              let m = try? JSONDecoder().decode([String: Subject].self, from: data) else { return [:] }
-        return m
+    private var readFailed = false
+
+    private func key(_ subject: String) -> String {
+        SHA256.hash(data: Data(subject.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// nil on read failure; never write after that.
+    private func load() -> [String: Subject]? {
+        switch FileStore.read(store) {
+        case .missing: return [:]
+        case .failed: readFailed = true; return nil
+        case .data(let d): return (try? JSONDecoder().decode([String: Subject].self, from: d)) ?? [:]
+        }
     }
 
     private func save(_ m: [String: Subject]) {
-        try? FileManager.default.createDirectory(at: store.deletingLastPathComponent(),
-                                                 withIntermediateDirectories: true)
         guard let data = try? JSONEncoder().encode(m) else { return }
-        #if os(iOS)
-        try? data.write(to: store, options: [.atomic, .completeFileProtection])
-        #else
-        try? data.write(to: store, options: [.atomic])
-        #endif
+        FileStore.write(data, to: store)
     }
 
     /// Day strings for today and the 6 days before it.
@@ -45,19 +49,19 @@ public final class JokeTrend: @unchecked Sendable {
 
     public func record(subject: String) {
         lock.lock(); defer { lock.unlock() }
-        var m = load()
-        var s = m[subject] ?? Subject()
+        guard var m = load() else { return }
+        var s = m[key(subject)] ?? Subject()
         let today = dayString(now())
         if !s.days.contains(today) { s.days.append(today) }
         let keep = lastSeven()
         s.days = s.days.filter { keep.contains($0) }
-        m[subject] = s
+        m[key(subject)] = s
         save(m)
     }
 
     public func shouldCheckIn(subject: String) -> Bool {
         lock.lock(); defer { lock.unlock() }
-        guard let s = load()[subject] else { return false }
+        guard let s = load()?[key(subject)] else { return false }
         if let c = s.checkedInAt, now().timeIntervalSince(c) < 7 * 86400 { return false }
         let keep = lastSeven()
         return Set(s.days).intersection(keep).count >= 5
@@ -65,10 +69,10 @@ public final class JokeTrend: @unchecked Sendable {
 
     public func markCheckedIn(subject: String) {
         lock.lock(); defer { lock.unlock() }
-        var m = load()
-        var s = m[subject] ?? Subject()
+        guard var m = load() else { return }
+        var s = m[key(subject)] ?? Subject()
         s.checkedInAt = now()
-        m[subject] = s
+        m[key(subject)] = s
         save(m)
     }
 

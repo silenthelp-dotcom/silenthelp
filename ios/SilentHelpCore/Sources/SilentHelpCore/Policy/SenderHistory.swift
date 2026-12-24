@@ -4,13 +4,14 @@ import CryptoKit
 /// Rolling 24 h per-sender message history plus notification cooldown.
 /// One file per sender (name = SHA-256 hex of the sender string).
 public final class SenderHistory: @unchecked Sendable {
-    private struct Entry: Codable { var text: String; var date: Date; var level: Int? }
+    private struct Entry: Codable { var text: String; var date: Date }
     private struct Notified: Codable { var date: Date; var level: Int }
     private struct Store: Codable { var entries: [Entry] = []; var lastNotified: Notified? }
 
     private let directory: URL
     private let now: () -> Date
     private let lock = NSLock()
+    private var _lastReadFailed = false
     private static let window: TimeInterval = 24 * 3600
     private static let maxStored = 20
     private static let cooldown: TimeInterval = 90
@@ -20,58 +21,111 @@ public final class SenderHistory: @unchecked Sendable {
         self.now = now
     }
 
+    /// True if the most recent read hit an I/O error (e.g. protected data
+    /// unavailable). Nothing is written after a failed read.
+    public var lastReadFailed: Bool {
+        lock.lock(); defer { lock.unlock() }
+        return _lastReadFailed
+    }
+
     private func file(_ sender: String) -> URL {
         let hex = SHA256.hash(data: Data(sender.utf8)).map { String(format: "%02x", $0) }.joined()
         return directory.appendingPathComponent(hex + ".json")
     }
 
-    private func load(_ sender: String) -> Store {
-        guard let data = try? Data(contentsOf: file(sender)),
-              var s = try? JSONDecoder().decode(Store.self, from: data) else { return Store() }
-        let cutoff = now().addingTimeInterval(-Self.window)
-        s.entries.removeAll { $0.date < cutoff }
+    private func prune(_ s: Store) -> Store {
+        var s = s
+        let t = now()
+        s.entries.removeAll { $0.date < t.addingTimeInterval(-Self.window) }
+        if let n = s.lastNotified, t.timeIntervalSince(n.date) >= Self.cooldown { s.lastNotified = nil }
         return s
     }
 
-    private func save(_ s: Store, _ sender: String) {
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    /// nil on read failure (flag set); empty store when the file is missing.
+    private func load(_ url: URL) -> Store? {
+        switch FileStore.read(url) {
+        case .missing: _lastReadFailed = false; return Store()
+        case .failed: _lastReadFailed = true; return nil
+        case .data(let d):
+            _lastReadFailed = false
+            return (try? JSONDecoder().decode(Store.self, from: d)) ?? Store()
+        }
+    }
+
+    private func save(_ s: Store, to url: URL) {
+        let s = prune(s)
+        if s.entries.isEmpty && s.lastNotified == nil {
+            try? FileManager.default.removeItem(at: url)
+            return
+        }
         guard let data = try? JSONEncoder().encode(s) else { return }
-        #if os(iOS)
-        try? data.write(to: file(sender), options: [.atomic, .completeFileProtection])
-        #else
-        try? data.write(to: file(sender), options: [.atomic])
-        #endif
+        FileStore.write(data, to: url)
     }
 
     /// Oldest-first; at most the last 8, each cut to 500 characters (/api/chat semantics).
     public func recent(_ sender: String) -> [String] {
         lock.lock(); defer { lock.unlock() }
-        return load(sender).entries.suffix(8).map { String($0.text.prefix(500)) }
+        guard let s = load(file(sender)) else { return [] }
+        return prune(s).entries.suffix(8).map(\.text)
     }
 
     public func append(_ sender: String, text: String) {
         lock.lock(); defer { lock.unlock() }
-        var s = load(sender)
-        s.entries.append(Entry(text: text, date: now(), level: nil))
-        if s.entries.count > Self.maxStored { s.entries.removeFirst(s.entries.count - Self.maxStored) }
-        save(s, sender)
+        let url = file(sender)
+        if var s = load(url) {
+            s.entries.append(Entry(text: String(text.prefix(500)), date: now()))
+            s = prune(s)
+            if s.entries.count > Self.maxStored { s.entries.removeFirst(s.entries.count - Self.maxStored) }
+            save(s, to: url)
+        }
+        sweepLocked()
     }
 
-    /// False if this sender was notified within 90 s at >= `level`. Records the notification when true.
-    public func shouldNotify(_ sender: String, level: Int) -> Bool {
+    /// Records the claim when it returns true; call once per message.
+    /// False if this sender was notified within 90 s at >= `level`.
+    public func claimNotification(_ sender: String, level: Int) -> Bool {
         lock.lock(); defer { lock.unlock() }
-        var s = load(sender)
+        let url = file(sender)
+        guard var s = load(url) else { return false }
         let t = now()
         if let n = s.lastNotified, t.timeIntervalSince(n.date) < Self.cooldown, n.level >= level {
             return false
         }
         s.lastNotified = Notified(date: t, level: level)
-        save(s, sender)
+        save(s, to: url)
         return true
     }
 
+    /// Rewrites or deletes every sender file with expired data. Call at launch.
+    public func sweep() {
+        lock.lock(); defer { lock.unlock() }
+        sweepLocked()
+    }
+
+    private func sweepLocked() {
+        for url in senderFiles() {
+            guard case .data(let d) = FileStore.read(url) else { continue }
+            guard let s = try? JSONDecoder().decode(Store.self, from: d) else {
+                try? FileManager.default.removeItem(at: url); continue
+            }
+            let p = prune(s)
+            if p.entries.count != s.entries.count || (p.lastNotified == nil) != (s.lastNotified == nil) {
+                save(p, to: url)
+            }
+        }
+    }
+
+    private func senderFiles() -> [URL] {
+        let all = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+        return all.filter {
+            let n = $0.deletingPathExtension().lastPathComponent
+            return $0.pathExtension == "json" && n.count == 64 && n.allSatisfy(\.isHexDigit)
+        }
+    }
+
+    /// Deletes only the sender files this class created.
     public func purgeAll() {
         lock.lock(); defer { lock.unlock() }
-        try? FileManager.default.removeItem(at: directory)
+        for url in senderFiles() { try? FileManager.default.removeItem(at: url) }
     }
 }

@@ -61,12 +61,12 @@ final class PolicyTests: XCTestCase {
     }
     func testCooldown90s() {
         let h = SenderHistory(directory: dir, now: { self.clock.t })
-        XCTAssertTrue(h.shouldNotify("amy", level: 2))
+        XCTAssertTrue(h.claimNotification("amy", level: 2))
         clock.t += 30
-        XCTAssertFalse(h.shouldNotify("amy", level: 2))
-        XCTAssertTrue(h.shouldNotify("amy", level: 4))
+        XCTAssertFalse(h.claimNotification("amy", level: 2))
+        XCTAssertTrue(h.claimNotification("amy", level: 4))
         clock.t += 100
-        XCTAssertTrue(h.shouldNotify("amy", level: 2))
+        XCTAssertTrue(h.claimNotification("amy", level: 2))
     }
     func testJokeTrendFiveOfSeven() {
         let store = dir.appendingPathComponent("jt.json")
@@ -78,8 +78,21 @@ final class PolicyTests: XCTestCase {
         XCTAssertTrue(j.shouldCheckIn(subject: "self"))
         j.markCheckedIn(subject: "self")
         XCTAssertFalse(j.shouldCheckIn(subject: "self"))
-        clock.t += 6 * 86400
-        XCTAssertFalse(j.shouldCheckIn(subject: "self"))
+        for _ in 0..<6 {
+            clock.t += 86400
+            j.record(subject: "self")
+            XCTAssertFalse(j.shouldCheckIn(subject: "self"))
+        }
+        clock.t += 86400
+        j.record(subject: "self")
+        XCTAssertTrue(j.shouldCheckIn(subject: "self"))
+    }
+    func testSweepDeletesExpiredFiles() {
+        let h = SenderHistory(directory: dir, now: { self.clock.t })
+        h.append("amy", text: "x")
+        clock.t += 25 * 3600
+        h.sweep()
+        XCTAssertEqual((try? FileManager.default.contentsOfDirectory(atPath: dir.path))?.count ?? 0, 0)
     }
     func testPurgeAllRemovesFiles() {
         let h = SenderHistory(directory: dir, now: { self.clock.t })
