@@ -13,13 +13,21 @@ public enum JSONValue: Decodable, Sendable, Equatable {
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.singleValueContainer()
-        if c.decodeNil() { self = .null }
-        else if let b = try? c.decode(Bool.self) { self = .bool(b) }
-        else if let i = try? c.decode(Int.self) { self = .int(i) }
-        else if let d = try? c.decode(Double.self) { self = .double(d) }
-        else if let s = try? c.decode(String.self) { self = .string(s) }
-        else if let a = try? c.decode([JSONValue].self) { self = .array(a) }
-        else { self = .object(try c.decode([String: JSONValue].self)) }
+        if c.decodeNil() { self = .null; return }
+        // Every failed `try?` creates a DecodingError whose call-stack array is
+        // autoreleased (~2 KB each). Strings are tried first (most nodes are
+        // strings), and the failed probes are drained per node: without this the
+        // bundle decode pinned ~90 MB, far past a keyboard extension's limit.
+        let v: JSONValue? = autoreleasepool {
+            if let s = try? c.decode(String.self) { return .string(s) }
+            if let b = try? c.decode(Bool.self) { return .bool(b) }
+            if let i = try? c.decode(Int.self) { return .int(i) }
+            if let d = try? c.decode(Double.self) { return .double(d) }
+            return nil
+        }
+        if let v { self = v; return }
+        if let a = autoreleasepool(invoking: { try? c.decode([JSONValue].self) }) { self = .array(a); return }
+        self = .object(try c.decode([String: JSONValue].self))
     }
 
     public var string: String? { if case .string(let s) = self { return s }; return nil }
@@ -60,7 +68,8 @@ public struct Layer1Bundle: Decodable, Sendable {
     public let dbPhrases: [String]
     public let commonWords: Set<String>
     public let typoGuardWords: Set<String>
-    public let systemWords: Set<String>
+    /// layer1's `_SYSTEM_WORDS`, from `system_words.txt` (not the JSON).
+    public let systemWords: SortedWordList
     /// Module-level regex sources by Python variable name (`NAME[i]` for list members),
     /// already rewritten to ICU syntax with Python's `\b`/`\w` meaning.
     public let patterns: [String: String]
@@ -76,7 +85,7 @@ public struct Layer1Bundle: Decodable, Sendable {
     enum CodingKeys: String, CodingKey {
         case version, db, patterns, tables
         case dbPhrases = "db_phrases", commonWords = "common_words"
-        case typoGuardWords = "typo_guard_words", systemWords = "system_words"
+        case typoGuardWords = "typo_guard_words"
         case patternReplacements = "pattern_replacements"
         case tableKeyOrder = "table_key_order"
     }
@@ -88,11 +97,18 @@ public struct Layer1Bundle: Decodable, Sendable {
         dbPhrases = try c.decode([String].self, forKey: .dbPhrases)
         commonWords = Set(try c.decode([String].self, forKey: .commonWords))
         typoGuardWords = Set(try c.decode([String].self, forKey: .typoGuardWords))
-        systemWords = Set(try c.decode([String].self, forKey: .systemWords))
+        systemWords = try Self.loadSystemWords()
         patterns = try c.decode([String: String].self, forKey: .patterns)
         patternReplacements = try c.decode([String: [String: String]].self, forKey: .patternReplacements)
         tables = try c.decode([String: JSONValue].self, forKey: .tables)
         tableKeyOrder = try c.decodeIfPresent([String: [String]].self, forKey: .tableKeyOrder) ?? [:]
+    }
+
+    static func loadSystemWords() throws -> SortedWordList {
+        guard let url = Bundle.module.url(forResource: "system_words", withExtension: "txt") else {
+            fatalError("system_words.txt missing from SilentHelpCore resources")
+        }
+        return SortedWordList(data: try Data(contentsOf: url, options: .alwaysMapped))
     }
 
     public static let shared: Layer1Bundle = {

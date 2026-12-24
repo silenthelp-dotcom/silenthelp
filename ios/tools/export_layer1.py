@@ -247,8 +247,6 @@ def emit_bundle():
         "db_phrases": sorted(layer1._DB_PHRASES),
         "common_words": sorted(layer1._COMMON_WORDS),
         "typo_guard_words": sorted(layer1._TYPO_GUARD),
-        # exactly layer1._load_system_words() (alpha, len>=3, lowercased, deduped)
-        "system_words": sorted(layer1._SYSTEM_WORDS),
         "patterns": patterns,
         "pattern_replacements": tables,
         "tables": emit_tables(),
@@ -750,9 +748,20 @@ def _write(path, obj, **kw):
     path.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True, **kw) + "\n", encoding="utf-8")
 
 
+def emit_system_words():
+    """exactly layer1._load_system_words() (alpha, len>=3, lowercased, deduped),
+    sorted by code point (== UTF-8 byte order), one per line. Kept out of the
+    JSON: the keyboard extension memory-maps it and binary-searches it instead
+    of decoding 234k strings into a Set (Task 13 memory budget)."""
+    words = sorted(layer1._SYSTEM_WORDS)
+    assert all(w and "\n" not in w for w in words)
+    return "\n".join(words) + "\n"
+
+
 def main():
     bundle = emit_bundle()
     _write(RES_DIR / "layer1_bundle.json", bundle, separators=(",", ":"))
+    (RES_DIR / "system_words.txt").write_text(emit_system_words(), encoding="utf-8")
     fx = emit_parity()
     _write(FIX_DIR / "parity.json", fx, indent=1)
     prep = emit_prep(fx)
@@ -761,7 +770,7 @@ def main():
     _write(FIX_DIR / "raw.json", raw, indent=1)
     print(f"db roots: {len(bundle['db_phrases'])} phrases across {len(bundle['db'])} levels")
     print(f"patterns: {len(bundle['patterns'])}")
-    print(f"system_words: {len(bundle['system_words'])} common_words: {len(bundle['common_words'])} "
+    print(f"system_words: {len(layer1._SYSTEM_WORDS)} common_words: {len(bundle['common_words'])} "
           f"typo_guard: {len(bundle['typo_guard_words'])}")
     print(f"fixtures: {len(fx)} prep rows: {len(prep)} raw rows: {len(raw)} tables: {len(bundle['tables'])}")
     print("translations:", TRANSLATED or "none")

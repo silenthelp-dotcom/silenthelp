@@ -305,7 +305,7 @@ public enum TextPrep {
             var pick = ""
             for probe in [tok, sq] {
                 for del in deletes(probe, Py.len(probe) >= 10 ? 2 : 1) {
-                    for k in d.despacedDel[del] ?? [] {
+                    for k in d.despacedDel.candidates(del) {
                         let dist = dl(probe, k)
                         let cur = pick.isEmpty ? "~" : pick
                         if dist <= (Py.len(k) < 10 ? 1 : 2) && (dist < best || (dist == best && Py.less(k, cur))) {
@@ -399,7 +399,7 @@ final class PrepData: @unchecked Sendable {
     let commonWords: Set<String>
     let despaced: [String: String]
     let despacedSq: [String: String]
-    let despacedDel: [String: [String]]
+    let despacedDel: DeleteVariantIndex
     let slangTokens: [String: String]
     /// `[w for w in (*_SLANG_TOKENS, "kms") if w.isalpha() and len(w) >= 3]`
     let slangCandidates: [String]
@@ -440,11 +440,8 @@ final class PrepData: @unchecked Sendable {
         }
         squeezedVocab = sqv
         deleteIndex = del
-        var dd: [String: [String]] = [:]
-        for k in despaced.keys where Py.len(k) >= 7 {
-            for d in TextPrep.deletes(k, Py.len(k) < 10 ? 1 : 2) { dd[d, default: []].append(k) }
-        }
-        despacedDel = dd
+        despacedDel = DeleteVariantIndex(keys: Py.sorted(despaced.keys.filter { Py.len($0) >= 7 }),
+                                         budget: { Py.len($0) < 10 ? 1 : 2 })
 
         invisible = b.pattern("_INVISIBLE_RE")
         km = b.pattern("_KM_RE")

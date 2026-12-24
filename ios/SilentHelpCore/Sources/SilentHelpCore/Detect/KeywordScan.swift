@@ -344,7 +344,7 @@ final class ScanData: @unchecked Sendable {
     let fuzzyWords: [FuzzyWord]
     let fuzzyWordSet: Set<String>
     let fuzzyStopwords: Set<String>
-    let systemWords: Set<String>
+    let systemWords: SortedWordList
     let otherSubjects: Set<String>
     let categoryLevel: [String: Int]
 
