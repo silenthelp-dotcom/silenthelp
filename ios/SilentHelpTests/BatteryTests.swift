@@ -54,4 +54,14 @@ final class BatteryTests: XCTestCase {
         XCTAssertEqual(r.value, 80)
         XCTAssertFalse(r.sources.contains("Sleep"))
     }
+
+    func testExactlySevenDaysBoundaryIncluded() {
+        XCTAssertEqual(Battery.compute(events: [ev(daysAgo: 7)], weeklyRatio: nil, sleepAvgHours: nil, now: now).value, 76)
+        XCTAssertEqual(Battery.compute(events: [ev(daysAgo: 7.001)], weeklyRatio: nil, sleepAvgHours: nil, now: now).value, 80)
+    }
+
+    func testJokeAtModerateLevelPenalisedTwice() {
+        // Pins current behaviour: -4 for level>=2 and -2 for the joke hit.
+        XCTAssertEqual(Battery.compute(events: [ev(level: 2, joke: true)], weeklyRatio: nil, sleepAvgHours: nil, now: now).value, 74)
+    }
 }

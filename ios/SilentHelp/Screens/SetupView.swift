@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UserNotifications
 
 struct SetupView: View {
     @Environment(\.openURL) private var openURL
@@ -8,10 +9,10 @@ struct SetupView: View {
     private var store: AppStore { AppStore.shared }
 
     private let steps: [(icon: String, title: String, detail: String)] = [
-        ("square.grid.2x2", "Open Shortcuts, then Automation", "In the Shortcuts app, tap the Automation tab."),
-        ("plus.message", "New Automation, then Message", "Tap +, choose Message, and pick who or what to watch."),
-        ("slider.horizontal.3", "Choose \"Check with SilentHelp\"", "Pass it the Message, and the Sender too."),
-        ("bolt.fill", "Run Immediately", "Pick Run Immediately so it works without a tap."),
+        ("square.grid.2x2", "Open Shortcuts, then Automation", "Open the Shortcuts app, tap the Automation tab, then tap + (New Automation)."),
+        ("plus.message", "Choose Message", "Leave Sender empty or choose Any Sender if offered (otherwise pick your friends). Then choose Run Immediately and tap Next."),
+        ("slider.horizontal.3", "Add \"Check with SilentHelp\"", "Tap New Blank Automation, then Add Action, search SilentHelp and pick Check with SilentHelp."),
+        ("bolt.fill", "Pass the message in", "Tap the Message field and choose Shortcut Input (set Sender to Sender if shown). Tap Done."),
     ]
 
     private var tested: Bool {
@@ -39,6 +40,8 @@ struct SetupView: View {
             GlassCard {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("2 · Set up the automation").kickerStyle()
+                    Text("Wording can differ slightly by iOS version.")
+                        .font(Theme.font(12)).foregroundStyle(Theme.secondary)
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                         HStack(alignment: .top, spacing: 14) {
                             Image(systemName: s.icon)
@@ -84,7 +87,15 @@ struct SetupView: View {
                     Text("Alerts").kickerStyle()
                     Text("Turn on notifications so SilentHelp can tell you when a friend may need you.")
                         .font(Theme.font(14)).foregroundStyle(Theme.secondary)
-                    GlassButton(title: "Turn on alerts", systemImage: "bell.badge") { Notifier.requestAuthorization() }
+                    GlassButton(title: "Turn on alerts", systemImage: "bell.badge") {
+                        UNUserNotificationCenter.current().getNotificationSettings { st in
+                            if st.authorizationStatus == .denied {
+                                DispatchQueue.main.async {
+                                    if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                                }
+                            } else { Notifier.requestAuthorization() }
+                        }
+                    }
                 }
             }.fadeUp(index: 4)
         }

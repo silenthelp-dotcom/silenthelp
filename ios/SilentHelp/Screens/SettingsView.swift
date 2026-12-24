@@ -60,7 +60,6 @@ struct SettingsView: View {
             Button("Delete everything", role: .destructive) {
                 AppStore.shared.wipeEverything()
                 router.path = []
-                UserDefaults.standard.set(false, forKey: RootView.setupSeenKey)
                 RootView.showSetupOnFirstLaunch(router)
             }
             Button("Cancel", role: .cancel) {}

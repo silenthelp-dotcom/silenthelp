@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UserNotifications
 import SilentHelpCore
 
 /// Event log entry. Deliberately has NO text field: raw message text never lands in history.
@@ -249,5 +250,10 @@ final class AppStore {
         readFailed = false; loadError = nil
         senderHistory.purgeAll()
         jokeTrend.purgeAll()
+        // Delivered banners hold friend names; setup is shown again after a wipe.
+        let center = UNUserNotificationCenter.current()
+        center.removeAllPendingNotificationRequests()
+        center.removeAllDeliveredNotifications()
+        UserDefaults.standard.set(false, forKey: "setupSeen")
     }
 }

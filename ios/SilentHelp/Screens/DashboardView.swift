@@ -22,7 +22,7 @@ struct DashboardView: View {
         let week = store.events.filter { $0.date >= weekAgo }
         let checkIns = week.filter { $0.source != .friend }.count
         let friendAlerts = week.filter { $0.source == .friend }.count
-        let days = Set(store.events.map { Calendar.current.startOfDay(for: $0.date) }).count
+        let days = Set(week.map { Calendar.current.startOfDay(for: $0.date) }).count
         let battery = Battery.compute(events: store.events, weeklyRatio: nil, sleepAvgHours: nil, now: now)
         let lastRun = store.settings.lastIntentRun
         let stale = lastRun == nil || now.timeIntervalSince(lastRun!) > 7 * 86400
@@ -76,9 +76,9 @@ struct DashboardView: View {
                             VStack(alignment: .leading, spacing: 12) {
                             Text("This week").kickerStyle()
                             HStack(alignment: .top, spacing: 8) {
-                                metric("\(checkIns)", "Check-ins")
+                                metric("\(checkIns)", "Checks")
                                 metric("\(friendAlerts)", "Friend alerts")
-                                metric("\(days)", "Days logged")
+                                metric("\(days)", "Days this week")
                             }
                             }
                         }
