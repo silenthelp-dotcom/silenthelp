@@ -1632,6 +1632,72 @@
   "normalized": "k*ms this test 💀"
  },
  {
+  "defilled": "i want to die not joking",
+  "deobfuscated": "i want to die not joking",
+  "input": "i want to die not joking",
+  "normalized": "i want to die not joking"
+ },
+ {
+  "defilled": "i feel worthless and hopeless im not joking",
+  "deobfuscated": "i feel worthless and hopeless im not joking",
+  "input": "i feel worthless and hopeless im not joking",
+  "normalized": "i feel worthless and hopeless im not joking"
+ },
+ {
+  "defilled": "i feel worthless and hopeless. not joking",
+  "deobfuscated": "i feel worthless and hopeless. not joking",
+  "input": "i feel worthless and hopeless. not joking",
+  "normalized": "i feel worthless and hopeless. not joking"
+ },
+ {
+  "defilled": "i want to kms not kidding",
+  "deobfuscated": "i want to kms not kidding",
+  "input": "i want to kms not kidding",
+  "normalized": "i want to kms not kidding"
+ },
+ {
+  "defilled": "nobody would care if i was gone, no joke",
+  "deobfuscated": "nobody would care if i was gone, no joke",
+  "input": "nobody would care if i was gone, no joke",
+  "normalized": "nobody would care if i was gone, no joke"
+ },
+ {
+  "defilled": "i hate my life and im not joking",
+  "deobfuscated": "i hate my life and im not even joking",
+  "input": "i hate my life and im not even joking",
+  "normalized": "i hate my life and im not even joking"
+ },
+ {
+  "defilled": "i'm not joking, i want to die",
+  "deobfuscated": "i'm not joking, i want to die",
+  "input": "i'm not joking, i want to die",
+  "normalized": "i'm not joking, i want to die"
+ },
+ {
+  "defilled": "i wasnt joking i want to die",
+  "deobfuscated": "i wasnt joking i want to die",
+  "input": "i wasnt joking i want to die",
+  "normalized": "i wasnt joking i want to die"
+ },
+ {
+  "defilled": "im joking lol im dead 💀",
+  "deobfuscated": "im joking lol im dead 💀",
+  "input": "im joking lol im dead 💀",
+  "normalized": "im joking lol im dead 💀"
+ },
+ {
+  "defilled": "kidding lmao this test is killing me",
+  "deobfuscated": "just kidding lmao this test is killing me",
+  "input": "just kidding lmao this test is killing me",
+  "normalized": "just kidding lmao this test is killing me"
+ },
+ {
+  "defilled": "i want to die lol jk",
+  "deobfuscated": "i want to die lol jk",
+  "input": "i want to die lol jk",
+  "normalized": "i want to die lol jk"
+ },
+ {
   "defilled": "i'm so stressed about finals",
   "deobfuscated": "i'm so stressed about finals",
   "input": "i'm so stressed about finals",
@@ -2254,6 +2320,48 @@
   "deobfuscated": "5 kilometers run today",
   "input": "5 KMS run today",
   "normalized": "5 kilometers run today"
+ },
+ {
+  "defilled": "im not joking i want to kms",
+  "deobfuscated": "im not joking i want to kms",
+  "input": "im not joking i want to kms",
+  "normalized": "im not joking i want to kms"
+ },
+ {
+  "defilled": "this isnt a joke i want to die",
+  "deobfuscated": "this isnt a joke i want to die",
+  "input": "this isnt a joke i want to die",
+  "normalized": "this isnt a joke i want to die"
+ },
+ {
+  "defilled": "i ain't joking i want to die",
+  "deobfuscated": "i ain't even joking i want to die",
+  "input": "I AIN'T EVEN JOKING i want to die",
+  "normalized": "i ain't even joking i want to die"
+ },
+ {
+  "defilled": "i want to die",
+  "deobfuscated": "i want to die fr fr",
+  "input": "i want to die fr fr",
+  "normalized": "i want to die fr fr"
+ },
+ {
+  "defilled": "kms lol im joking",
+  "deobfuscated": "kms lol im joking",
+  "input": "kms lol im joking",
+  "normalized": "kms lol im joking"
+ },
+ {
+  "defilled": "i'm joking i'd never kms 😂",
+  "deobfuscated": "i'm joking i'd never kms 😂",
+  "input": "i'm joking i'd never kms 😂",
+  "normalized": "i'm joking i'd never kms 😂"
+ },
+ {
+  "defilled": "not joking this homework is killing me",
+  "deobfuscated": "not joking this homework is killing me",
+  "input": "not joking this homework is killing me",
+  "normalized": "not joking this homework is killing me"
  },
  {
   "defilled": "i'm gonna kill you in fortnite lol",
