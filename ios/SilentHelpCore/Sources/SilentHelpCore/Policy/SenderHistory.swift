@@ -21,11 +21,16 @@ public final class SenderHistory: @unchecked Sendable {
         self.now = now
     }
 
-    /// True if the most recent read hit an I/O error (e.g. protected data
-    /// unavailable). Nothing is written after a failed read.
+    /// Sticky: true once any read hit an I/O error (e.g. protected data
+    /// unavailable), until `resetReadFailure()`. Nothing is written after a failed read.
     public var lastReadFailed: Bool {
         lock.lock(); defer { lock.unlock() }
         return _lastReadFailed
+    }
+
+    public func resetReadFailure() {
+        lock.lock(); defer { lock.unlock() }
+        _lastReadFailed = false
     }
 
     private func file(_ sender: String) -> URL {
@@ -44,10 +49,9 @@ public final class SenderHistory: @unchecked Sendable {
     /// nil on read failure (flag set); empty store when the file is missing.
     private func load(_ url: URL) -> Store? {
         switch FileStore.read(url) {
-        case .missing: _lastReadFailed = false; return Store()
+        case .missing: return Store()
         case .failed: _lastReadFailed = true; return nil
         case .data(let d):
-            _lastReadFailed = false
             return (try? JSONDecoder().decode(Store.self, from: d)) ?? Store()
         }
     }
@@ -86,7 +90,8 @@ public final class SenderHistory: @unchecked Sendable {
     public func claimNotification(_ sender: String, level: Int) -> Bool {
         lock.lock(); defer { lock.unlock() }
         let url = file(sender)
-        guard var s = load(url) else { return false }
+        // Fail open: an unreadable file must not suppress a possible crisis notification.
+        guard var s = load(url) else { return true }
         let t = now()
         if let n = s.lastNotified, t.timeIntervalSince(n.date) < Self.cooldown, n.level >= level {
             return false
@@ -106,7 +111,7 @@ public final class SenderHistory: @unchecked Sendable {
         for url in senderFiles() {
             guard case .data(let d) = FileStore.read(url) else { continue }
             guard let s = try? JSONDecoder().decode(Store.self, from: d) else {
-                try? FileManager.default.removeItem(at: url); continue
+                continue
             }
             let p = prune(s)
             if p.entries.count != s.entries.count || (p.lastNotified == nil) != (s.lastNotified == nil) {

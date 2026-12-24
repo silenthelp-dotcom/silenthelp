@@ -94,6 +94,21 @@ final class PolicyTests: XCTestCase {
         h.sweep()
         XCTAssertEqual((try? FileManager.default.contentsOfDirectory(atPath: dir.path))?.count ?? 0, 0)
     }
+    func testClaimFailsOpenOnReadFailure() throws {
+        let h = SenderHistory(directory: dir, now: { self.clock.t })
+        h.append("amy", text: "x")
+        let f = try FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)[0]
+        try FileManager.default.removeItem(at: f)
+        try FileManager.default.createDirectory(at: f, withIntermediateDirectories: true)
+        XCTAssertTrue(h.claimNotification("amy", level: 2))
+        XCTAssertTrue(h.lastReadFailed)
+        var isDir: ObjCBool = false
+        XCTAssertTrue(FileManager.default.fileExists(atPath: f.path, isDirectory: &isDir))
+        XCTAssertTrue(isDir.boolValue)
+        XCTAssertEqual((try FileManager.default.contentsOfDirectory(atPath: f.path)).count, 0)
+        h.resetReadFailure()
+        XCTAssertFalse(h.lastReadFailed)
+    }
     func testPurgeAllRemovesFiles() {
         let h = SenderHistory(directory: dir, now: { self.clock.t })
         h.append("amy", text: "x"); h.append("bob", text: "y")

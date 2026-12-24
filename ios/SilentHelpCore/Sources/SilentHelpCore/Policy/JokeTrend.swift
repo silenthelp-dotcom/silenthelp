@@ -20,8 +20,6 @@ public final class JokeTrend: @unchecked Sendable {
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
-    private var readFailed = false
-
     private func key(_ subject: String) -> String {
         SHA256.hash(data: Data(subject.utf8)).map { String(format: "%02x", $0) }.joined()
     }
@@ -30,7 +28,7 @@ public final class JokeTrend: @unchecked Sendable {
     private func load() -> [String: Subject]? {
         switch FileStore.read(store) {
         case .missing: return [:]
-        case .failed: readFailed = true; return nil
+        case .failed: return nil
         case .data(let d): return (try? JSONDecoder().decode([String: Subject].self, from: d)) ?? [:]
         }
     }
