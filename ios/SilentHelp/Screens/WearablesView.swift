@@ -23,6 +23,7 @@ struct WearablesView: View {
 
     var body: some View {
         let shown = rows.compactMap(\.day)
+        let stale = (days.map(\.date).max()).map { $0 < Date().addingTimeInterval(-8 * 86400) } ?? false
         let known = shown.filter { $0.sleepHours != nil }.count
         ScreenScaffold(title: "Wearables") {
             Text("Wearables").kickerStyle().fadeUp(index: 0)
@@ -35,11 +36,16 @@ struct WearablesView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Average sleep").font(Theme.font(12)).foregroundStyle(Theme.secondary)
                     if let avg = averageSleep(shown) {
-                        Text(String(format: "%.1f h", avg)).font(Theme.font(30, weight: .bold)).foregroundStyle(.white)
+                        Text(String(format: "%.1f h", avg)).font(Theme.font(30, weight: .bold))
+                            .foregroundStyle(stale ? Theme.secondary : .white)
                     } else {
                         Text("unknown").font(Theme.font(24, weight: .bold)).foregroundStyle(Theme.secondary)
                     }
                     Text("based on \(known) of 7 nights").font(Theme.font(12)).foregroundStyle(Theme.secondary)
+                    if let newest = days.map(\.date).max() {
+                        Text("Last data: \(newest.formatted(.dateTime.month(.abbreviated).day()))" + (stale ? " (older than 8 days, not used for your battery)" : ""))
+                            .font(Theme.font(12)).foregroundStyle(Theme.secondary)
+                    }
                 }
             }
             .fadeUp(index: 2)
@@ -113,9 +119,12 @@ struct WearablesView: View {
             do {
                 let parsed = try await HealthSource().last7Days()
                 let any = parsed.contains { $0.sleepHours != nil || $0.steps != nil || $0.restingHR != nil }
-                store.wearables = parsed; store.save()
-                show(any ? "Imported from Apple Health." : "Nothing came back. Access may be off, or the watch wasn't worn. Those days show as unknown.",
-                     error: false)
+                guard any else {
+                    show("Nothing came back from Apple Health. Access may be off, or the watch wasn't worn. Your saved days are unchanged.", error: false)
+                    return
+                }
+                store.wearables = mergeWearables(existing: store.wearables, incoming: parsed); store.save()
+                show("Imported from Apple Health. Days it had no data for keep what was saved.", error: false)
             } catch {
                 show("Couldn't read Apple Health.", error: true)
             }

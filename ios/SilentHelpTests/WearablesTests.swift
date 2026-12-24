@@ -71,4 +71,18 @@ final class WearablesTests: XCTestCase {
         XCTAssertTrue(s.wearables.isEmpty)
         XCTAssertTrue(AppStore(baseDirectory: base).wearables.isEmpty)
     }
+
+    func testMergeKeepsCSVWhenHealthEmptyAndHealthWinsWhereItHasData() {
+        let cal = Calendar.current
+        let d1 = cal.startOfDay(for: Date()), d0 = cal.date(byAdding: .day, value: -1, to: d1)!
+        let csv = [DaySummary(date: d0, sleepHours: 7, steps: 100, restingHR: 60, source: "CSV"),
+                   DaySummary(date: d1, sleepHours: 6, steps: nil, restingHR: nil, source: "CSV")]
+        let empty = [DaySummary(date: d0, sleepHours: nil, steps: nil, restingHR: nil, source: "Apple Health"),
+                     DaySummary(date: d1, sleepHours: nil, steps: nil, restingHR: nil, source: "Apple Health")]
+        XCTAssertEqual(mergeWearables(existing: csv, incoming: empty), csv)
+        let partial = [DaySummary(date: d0, sleepHours: nil, steps: nil, restingHR: nil, source: "Apple Health"),
+                       DaySummary(date: d1, sleepHours: 8, steps: 5, restingHR: nil, source: "Apple Health")]
+        let m = mergeWearables(existing: csv, incoming: partial)
+        XCTAssertEqual(m[0], csv[0]); XCTAssertEqual(m[1], partial[1])
+    }
 }

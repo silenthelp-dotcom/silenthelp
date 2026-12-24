@@ -31,3 +31,14 @@ enum HealthKitSupport {
         #endif
     }
 }
+
+/// Apple Health wins for days where it returned any value; other days keep what was already stored.
+/// Days Health returned empty never overwrite existing data. Result: newest 7 days, oldest first.
+func mergeWearables(existing: [DaySummary], incoming: [DaySummary]) -> [DaySummary] {
+    let cal = Calendar.current
+    var byDay = Dictionary(existing.map { (cal.startOfDay(for: $0.date), $0) }, uniquingKeysWith: { _, b in b })
+    for d in incoming where d.sleepHours != nil || d.steps != nil || d.restingHR != nil {
+        byDay[cal.startOfDay(for: d.date)] = d
+    }
+    return Array(byDay.values.sorted { $0.date < $1.date }.suffix(7))
+}
