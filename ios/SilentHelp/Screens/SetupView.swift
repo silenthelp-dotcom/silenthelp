@@ -88,12 +88,10 @@ struct SetupView: View {
                     Text("Turn on notifications so SilentHelp can tell you when a friend may need you.")
                         .font(Theme.font(14)).foregroundStyle(Theme.secondary)
                     GlassButton(title: "Turn on alerts", systemImage: "bell.badge") {
-                        UNUserNotificationCenter.current().getNotificationSettings { st in
-                            if st.authorizationStatus == .denied {
-                                DispatchQueue.main.async {
-                                    if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
-                                }
-                            } else { Notifier.requestAuthorization() }
+                        Task { @MainActor in
+                            if await Notifier.authorizationStatus() == .denied {
+                                if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                            } else { await Notifier.requestAuthorization() }
                         }
                     }
                 }

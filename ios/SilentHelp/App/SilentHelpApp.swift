@@ -45,7 +45,7 @@ struct SilentHelpApp: App {
             store.purgeExpired()
             store.senderHistory.sweep()
             // Foreground only: background intent launches never reach .active.
-            Notifier.requestAuthorization()
+            Task { await Notifier.requestAuthorization() }
         }
     }
 }

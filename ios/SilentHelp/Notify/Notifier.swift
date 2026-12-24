@@ -54,12 +54,18 @@ final class Notifier: Notifying {
         // (e.g. unsigned simulator builds) the system delivers it as `.active`.
         content.interruptionLevel = alert == .urgent ? .timeSensitive : .active
         let req = UNNotificationRequest(identifier: itemID.uuidString, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(req) { _ in }
+        UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)
     }
 
     /// Full alerts, not provisional: provisional delivers quietly, which is wrong for urgent.
-    static func requestAuthorization() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+    /// Async API on purpose: a completion closure formed here would be main-actor isolated and
+    /// trap when UserNotifications calls it on its own queue.
+    nonisolated static func requestAuthorization() async {
+        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+    }
+
+    nonisolated static func authorizationStatus() async -> UNAuthorizationStatus {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
     }
 }
 
