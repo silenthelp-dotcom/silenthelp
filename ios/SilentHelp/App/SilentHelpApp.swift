@@ -8,7 +8,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         // Set before launch finishes so a tap that cold-launches the app is delivered.
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
-        Notifier.requestAuthorization()
         #if DEBUG
         DebugIntentRunner.runIfRequested()
         #endif
@@ -40,6 +39,8 @@ struct SilentHelpApp: App {
             store.reloadIfNeeded()
             store.purgeExpired()
             store.senderHistory.sweep()
+            // Foreground only: background intent launches never reach .active.
+            Notifier.requestAuthorization()
         }
     }
 }
@@ -67,13 +68,7 @@ struct RootView: View {
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $router.path) {
-            ZStack {
-                Backdrop()
-                VStack(spacing: 0) {
-                    TopBar(title: "SilentHelp")
-                    Spacer()
-                }
-            }
+            DashboardView()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Route.self) { route in destination(route) }
         }
@@ -81,6 +76,20 @@ struct RootView: View {
         #if DEBUG
         .onAppear { DebugRoute.openIfRequested(router) }
         #endif
+        .onAppear { Self.showSetupOnFirstLaunch(router) }
+    }
+
+    static let setupSeenKey = "setupSeen"
+
+    /// Setup is shown once on first launch (and again after Delete everything); also reachable from Settings.
+    static func showSetupOnFirstLaunch(_ router: AppRouter) {
+        let d = UserDefaults.standard
+        guard router.path.isEmpty, !d.bool(forKey: setupSeenKey) else { return }
+        #if DEBUG
+        if d.string(forKey: "openRoute") != nil { return }
+        #endif
+        d.set(true, forKey: setupSeenKey)
+        router.path = [.setup]
     }
 
     @ViewBuilder
@@ -97,7 +106,13 @@ struct RootView: View {
         case .helper: HelperView()
         case .draft: DraftView(kind: .myself)
         case .resources: ResourcesView()
-        default: Color.clear  // later tasks
+        case .dashboard: DashboardView()
+        case .setup: SetupView()
+        case .settings: SettingsView()
+        case .voice: PlaceholderView(title: "Voice agent")   // Task 14
+        case .care: PlaceholderView(title: "Find care")      // Task 15
+        case .weekly: PlaceholderView(title: "Weekly care") // Task 16
+        case .wearables: PlaceholderView(title: "Wearables") // Task 17
         }
     }
 }
@@ -115,6 +130,8 @@ enum DebugRoute {
         case "helper": router.path = [.helper]
         case "draft": router.path = [.draft]
         case "resources": router.path = [.resources]
+        case "setup": router.path = [.setup]
+        case "settings": router.path = [.settings]
         case "incoming":
             if let i = AppStore.shared.pendingIncoming.values.max(by: { $0.created < $1.created }) {
                 router.path = [.incoming(i.id)]

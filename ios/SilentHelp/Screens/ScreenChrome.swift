@@ -86,13 +86,6 @@ struct GlassButton: View {
     }
 }
 
-enum Links {
-    static let call988 = URL(string: "tel:988")!
-    static let text988 = URL(string: "sms:988")!
-    static let textCTL = URL(string: "sms:741741&body=HOME")!
-    static let call911 = URL(string: "tel:911")!
-}
-
 /// 988 call / text and Crisis Text Line. Present in every urgent surface.
 struct CrisisButtons: View {
     @Environment(\.openURL) private var openURL

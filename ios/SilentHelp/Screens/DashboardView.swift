@@ -1,0 +1,123 @@
+import SwiftUI
+
+struct DashboardView: View {
+    @Environment(AppRouter.self) private var router
+    private var store: AppStore { AppStore.shared }
+
+    private struct Tile: Identifiable {
+        let id: String; let icon: String; let route: Route
+    }
+    private let tiles = [
+        Tile(id: "Voice agent", icon: "waveform", route: .voice),
+        Tile(id: "Help a Friend", icon: "person.2.fill", route: .helper),
+        Tile(id: "Check text", icon: "text.bubble.fill", route: .check),
+        Tile(id: "Find care", icon: "cross.case.fill", route: .care),
+        Tile(id: "Weekly care", icon: "calendar", route: .weekly),
+        Tile(id: "Wearables", icon: "applewatch", route: .wearables),
+    ]
+
+    var body: some View {
+        let now = Date()
+        let weekAgo = now.addingTimeInterval(-7 * 86400)
+        let week = store.events.filter { $0.date >= weekAgo }
+        let checkIns = week.filter { $0.source != .friend }.count
+        let friendAlerts = week.filter { $0.source == .friend }.count
+        let days = Set(store.events.map { Calendar.current.startOfDay(for: $0.date) }).count
+        let battery = Battery.compute(events: store.events, weeklyRatio: nil, sleepAvgHours: nil, now: now)
+        let lastRun = store.settings.lastIntentRun
+        let stale = lastRun == nil || now.timeIntervalSince(lastRun!) > 7 * 86400
+
+        ZStack {
+            Backdrop()
+            VStack(spacing: 0) {
+                TopBar(title: "SilentHelp", onMenu: { router.path.append(.settings) })
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(greeting)
+                            .font(Theme.font(28, weight: .bold)).foregroundStyle(.white)
+                            .fadeUp(index: 0)
+                        if let err = store.loadError {
+                            Text(err)
+                                .font(Theme.font(13)).foregroundStyle(Theme.urgent)
+                                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                                .glassSurface(RoundedRectangle(cornerRadius: 16, style: .continuous), tint: Theme.urgent)
+                                .fadeUp(index: 1)
+                        }
+                        if stale {
+                            Button { router.path.append(.setup) } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "bolt.horizontal.circle").foregroundStyle(Theme.blueText)
+                                    Text(lastRun == nil ? "Finish setting up automatic checks" : "Automatic checks haven't run in over a week. Check your setup.")
+                                        .font(Theme.font(13)).foregroundStyle(.white)
+                                        .multilineTextAlignment(.leading)
+                                    Spacer(minLength: 0)
+                                    Image(systemName: "chevron.right").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                                }
+                                .padding(12)
+                                .glassSurface(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            }
+                            .buttonStyle(.plain).fadeUp(index: 1)
+                        }
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text("Mental battery · 7 days").kickerStyle()
+                                Text("\(battery.value)%")
+                                    .font(Theme.font(44, weight: .bold)).foregroundStyle(.white)
+                                ProgressView(value: Double(battery.value), total: 100).tint(Theme.blue)
+                                if !battery.sources.isEmpty {
+                                    HStack(spacing: 6) { ForEach(battery.sources, id: \.self) { GlassPill(text: $0) } }
+                                }
+                                Text("A rough estimate from this week, not a diagnosis.")
+                                    .font(Theme.font(12)).foregroundStyle(Theme.secondary)
+                            }
+                        }
+                        .fadeUp(index: 2)
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 12) {
+                            Text("This week").kickerStyle()
+                            HStack(alignment: .top, spacing: 8) {
+                                metric("\(checkIns)", "Check-ins")
+                                metric("\(friendAlerts)", "Friend alerts")
+                                metric("\(days)", "Days logged")
+                            }
+                            }
+                        }
+                        .fadeUp(index: 3)
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                            ForEach(tiles) { t in
+                                Button { router.path.append(t.route) } label: {
+                                    VStack(alignment: .leading, spacing: 14) {
+                                        Image(systemName: t.icon)
+                                            .font(.system(size: 22, weight: .medium)).foregroundStyle(Theme.blueText)
+                                        Text(t.id).font(Theme.font(16, weight: .medium)).foregroundStyle(.white)
+                                    }
+                                    .padding(18)
+                                    .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
+                                    .glassSurface(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .fadeUp(index: 4)
+                    }
+                    .padding(.horizontal, Theme.sidePadding)
+                    .padding(.bottom, 40)
+                }
+            }
+        }
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private var greeting: String {
+        let n = store.settings.userName?.trimmingCharacters(in: .whitespaces) ?? ""
+        return n.isEmpty ? "Hi there" : "Hi, \(n)"
+    }
+
+    private func metric(_ value: String, _ label: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(value).font(Theme.font(26, weight: .bold)).foregroundStyle(.white)
+            Text(label).font(Theme.font(11)).foregroundStyle(Theme.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
