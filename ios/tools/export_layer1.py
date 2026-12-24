@@ -5,9 +5,16 @@ Run: /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 ios/tools/ex
 Each output file has its own emitter function; add new ones to EMITTERS.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
+
+# layer1._alt orders equal-length alternatives by set iteration, i.e. by the
+# per-process string hash seed. Pin it so the bundle is byte-reproducible.
+if os.environ.get("PYTHONHASHSEED") != "0":
+    os.environ["PYTHONHASHSEED"] = "0"
+    os.execv(sys.executable, [sys.executable, *sys.argv])
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -168,6 +175,11 @@ def emit_bundle():
         assert level["file"] == fname
         with (layer1._DB_DIR / fname).open(encoding="utf-8") as f:
             doc = json.load(f)
+        # Swift reads this raw doc value; layer1 applies bool() to it, so only a
+        # real bool (or absence) means the same thing on both sides.
+        gate = doc.get("bypasses_four_day_trend_gate")
+        assert gate is None or isinstance(gate, bool), f"{fname}: bypasses_four_day_trend_gate={gate!r}"
+        assert bool(gate) == level["bypasses_gate"], fname
         db.append({
             "file": fname, "level": severity, "category": category,
             "name": level["name"], "doc": doc,
@@ -318,18 +330,155 @@ def _raw_expected(r):
     }
 
 
+# Synthetic `_scan_core` inputs (already normalized) that drive the guard
+# branches the parity texts never reach. emit_raw asserts each branch fired.
+RAW_EXTRA = [
+    # benign idiom swallows a db hit that does not end where the idiom ends
+    "i cut myself some slack today",
+    "i cut myself a slice of cake",
+    # a level's own negative-context guard overlaps a hit
+    "i want it to end the meeting already",
+    "i wish i was dead of laughter at that",
+    # ambiguous root explained away by a mundane referent / a nearby laugh
+    "there is no way out of this parking garage",
+    "no way out lol",
+    "i give up on this puzzle lmao",
+    # ambiguous root followed by an innocent completion
+    "i want it to stop raining",
+    "i want it all to stop in this group chat",
+    # fuzzy: one-letter substitution / deletion / insertion / transposition
+    "i feel so depressad",
+    "i feel so lonly",
+    "i feel so hopelessy",
+    "im so exhuasted",
+    "i am so stresssed",
+    # several fuzzy words in one message
+    "i feel so depresed and lonley and hopless",
+    # violent action + person target (pair_re)
+    "i want to stab him",
+    "im going to make him disappear",
+    # received threat laughed off / not laughed off
+    "i will kill you lol",
+    "i'll beat you up 😂",
+    "you should die nobody likes you",
+]
+
+
+class _BranchCoverage:
+    """Counts the `_scan_core` guard branches parity must exercise, by tracing
+    layer1 (source lines located by their text, so line edits don't break it)."""
+
+    def __init__(self):
+        import inspect
+        src_lines, first = inspect.getsourcelines(layer1._scan_core)
+        bs_lines, bs_first = inspect.getsourcelines(layer1._benign_swallows)
+        lv_lines, lv_first = inspect.getsourcelines(layer1._lev1)
+
+        def after(lines, base, marker):
+            for i, l in enumerate(lines):
+                if marker in l:
+                    return base + i + 1
+            raise SystemExit(f"coverage marker not found: {marker!r}")
+
+        def at(lines, base, marker):
+            return after(lines, base, marker) - 1
+
+        self.lines = {
+            "benign_swallow": after(bs_lines, bs_first, "continue"),
+            "neg_span_drop": after(src_lines, first, "any(s < m.end() and m.start() < e for s, e in neg_spans)"),
+            "ambiguous_mundane_or_laugh_drop": after(src_lines, first, "if mundane or _near_laugh(m.span()):"),
+            "innocent_completion_drop": after(src_lines, first, "_INNOCENT_COMPLETION_RE.match(text, m.end())"),
+            "lev1_substitution_true": after(lv_lines, lv_first, "if a[i + 1:] == b[i + 1:]:"),
+        }
+        self.returns = {
+            "lev1_transposition_true": at(lv_lines, lv_first, "return (i + 1 < la and a[i] == b[i + 1]"),
+            "lev1_insertion_true": at(lv_lines, lv_first, "return a[i:] == b[i + 1:]"),
+            "lev1_deletion_true": at(lv_lines, lv_first, "return a[i + 1:] == b[i:]"),
+        }
+        self.file = layer1._scan_core.__code__.co_filename
+        self.funcs = {"_scan_core", "_keep", "_keep_lvl", "_benign_swallows", "_lev1"}
+        self.hits = {k: [] for k in [*self.lines, *self.returns,
+                                      "pair_re_hit", "received_threat_laughed_off",
+                                      "received_threat_kept", "multi_word_fuzzy"]}
+        self._id = None
+        self._ret_line = {}
+
+    def _local(self, frame, event, arg):
+        if event == "line":
+            for k, ln in self.lines.items():
+                if frame.f_lineno == ln:
+                    self._mark(k)
+            self._ret_line[id(frame)] = frame.f_lineno
+        elif event == "return" and arg is True:
+            ln = self._ret_line.get(id(frame), frame.f_lineno)
+            for k, rl in self.returns.items():
+                if ln == rl:
+                    self._mark(k)
+        return self._local
+
+    def _global(self, frame, event, arg):
+        c = frame.f_code
+        if c.co_filename == self.file and c.co_name in self.funcs:
+            return self._local
+        return None
+
+    def _mark(self, k):
+        if not self.hits[k] or self.hits[k][-1] != self._id:
+            self.hits[k].append(self._id)
+
+    def scan(self, rid, text):
+        self._id = rid
+        sys.settrace(self._global)
+        try:
+            r = layer1._scan_core(text)
+        finally:
+            sys.settrace(None)
+        pair_hit = False
+        for lvl in layer1._LEVELS:
+            if lvl["pair_re"] is not None:
+                ph = {m.group(0) for m in lvl["pair_re"].finditer(text)}
+                if any(h["phrase"] in ph and h["category"] == lvl["category"] for h in r["hits"]):
+                    pair_hit = True
+        if pair_hit:
+            self._mark("pair_re_hit")
+        if layer1._RECEIVED_THREAT_RE.search(text):
+            self._mark("received_threat_kept" if r["received_threat"] else "received_threat_laughed_off")
+        if sum(h["category"] == "fuzzy" for h in r["hits"]) >= 2:
+            self._mark("multi_word_fuzzy")
+        return r
+
+    def check(self):
+        missing = [k for k, ids in self.hits.items() if not ids]
+        if missing:
+            raise SystemExit(f"raw.json leaves _scan_core branches unexercised: {missing}")
+        return {k: ids for k, ids in self.hits.items()}
+
+
+RAW_COVERAGE = {}
+
+
 def emit_raw(prep):
-    """Python `_scan_core` on every spelling scan() feeds it: the normalized,
-    de-obfuscated and de-filled form of each prep text."""
+    """Python `_scan_core` on every spelling scan() feeds it (the normalized,
+    de-obfuscated and de-filled form of each prep text) plus RAW_EXTRA; asserts
+    every guard branch in _BranchCoverage fired at least once."""
+    cov = _BranchCoverage()
     seen, rows = set(), []
+
+    def add(t, kind):
+        if not t or t in seen:
+            return
+        seen.add(t)
+        rid = f"raw-{len(rows):04d}-{kind}"
+        rows.append({"id": rid, "text": t, "expected": _raw_expected(cov.scan(rid, t))})
+
     for p in prep:
         for kind in ("normalized", "deobfuscated", "defilled"):
-            t = p[kind]
-            if not t or t in seen:
-                continue
-            seen.add(t)
-            rows.append({"id": f"raw-{len(rows):04d}-{kind[:3]}", "text": t,
-                         "expected": _raw_expected(layer1._scan_core(t))})
+            add(p[kind], kind[:3])
+    for t in RAW_EXTRA:
+        n = layer1._normalize(t)
+        assert n == t, f"RAW_EXTRA must be normalized already: {t!r} -> {n!r}"
+        add(t, "xtr")
+    RAW_COVERAGE.update(cov.check())
     return rows
 
 
@@ -353,6 +502,8 @@ def main():
           f"typo_guard: {len(bundle['typo_guard_words'])}")
     print(f"fixtures: {len(fx)} prep rows: {len(prep)} raw rows: {len(raw)} tables: {len(bundle['tables'])}")
     print("translations:", TRANSLATED or "none")
+    for k, ids in RAW_COVERAGE.items():
+        print(f"  covered {k}: {len(ids)} rows, e.g. {', '.join(ids[:3])}")
 
 
 if __name__ == "__main__":

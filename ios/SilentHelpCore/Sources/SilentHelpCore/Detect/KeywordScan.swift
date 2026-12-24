@@ -47,6 +47,12 @@ public struct RawScan: Equatable, Sendable {
 public enum KeywordScan {
     typealias Span = (start: Int, end: Int)
 
+    /// Port of `layer1._scan_core`: the keyword matchers over ONE spelling.
+    ///
+    /// - Precondition: `text` must be `TextPrep.normalize` output (or a
+    ///   `deobfuscate` / `defill` of it), exactly as Python's `scan()` feeds
+    ///   `_scan_core`. Raw input is not lowercased, NFKC'd or space-collapsed
+    ///   here, and the matchers assume all three.
     public static func scanCore(_ text: String) -> RawScan {
         let d = ScanData.shared
         let t = PyText(text)
@@ -351,9 +357,16 @@ final class ScanData: @unchecked Sendable {
             m += c.templates.map { rx($0[1].string!) }
             for s in [c.exactRe, c.rootsRe, c.pairRe] { if let s { m.append(rx(s)) } }
             var bypass = false
-            if case .bool(let v)? = lvl.doc.object?["bypasses_four_day_trend_gate"] { bypass = v }
-            return Level(category: lvl.category, bypassesGate: bypass,
-                         matchers: m, neg: c.neg.compactMap { $0.map(rx) })
+            switch lvl.doc.object?["bypasses_four_day_trend_gate"] {
+            case .bool(let v)?: bypass = v
+            case nil, .null?: bypass = false  // Python bool(doc.get(...)) of a missing key
+            default: fatalError("\(lvl.file): bypasses_four_day_trend_gate is not a bool")
+            }
+            let neg = c.neg.map { src -> NSRegularExpression in
+                guard let src else { fatalError("\(lvl.file): null negative_context_regex in bundle") }
+                return rx(src)
+            }
+            return Level(category: lvl.category, bypassesGate: bypass, matchers: m, neg: neg)
         }
         benign = b.pattern("_BENIGN_RE")
         laugh = b.pattern("_LAUGH_RE")

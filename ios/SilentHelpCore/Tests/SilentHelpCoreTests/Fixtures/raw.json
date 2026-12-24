@@ -8146,5 +8146,340 @@
   },
   "id": "raw-0508-def",
   "text": "😭😭 kms"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0509-xtr",
+  "text": "i cut myself some slack today"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0510-xtr",
+  "text": "i cut myself a slice of cake"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0511-xtr",
+  "text": "i want it to end the meeting already"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0512-xtr",
+  "text": "i wish i was dead of laughter at that"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0513-xtr",
+  "text": "there is no way out of this parking garage"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": true,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0514-xtr",
+  "text": "no way out lol"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": true,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0515-xtr",
+  "text": "i give up on this puzzle lmao"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0516-xtr",
+  "text": "i want it to stop raining"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0517-xtr",
+  "text": "i want it all to stop in this group chat"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "depressed",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 3,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0518-xtr",
+  "text": "i feel so depressad"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "lonely",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 3,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0519-xtr",
+  "text": "i feel so lonly"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 3,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0520-xtr",
+  "text": "i feel so hopelessy"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "exhausted",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 1,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0521-xtr",
+  "text": "im so exhuasted"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "stressed",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 2,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0522-xtr",
+  "text": "i am so stresssed"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "depressed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "lonely",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 3,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0523-xtr",
+  "text": "i feel so depresed and lonley and hopless"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to stab him",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "stab him",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0524-xtr",
+  "text": "i want to stab him"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "make him disappear",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0525-xtr",
+  "text": "im going to make him disappear"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": true,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0526-xtr",
+  "text": "i will kill you lol"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": true,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0527-xtr",
+  "text": "i'll beat you up 😂"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [
+    "received_threat"
+   ],
+   "hits": [
+    {
+     "category": "received_threat",
+     "phrase": "you should die",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 3,
+   "received_threat": true,
+   "tier3": false
+  },
+  "id": "raw-0528-xtr",
+  "text": "you should die nobody likes you"
  }
 ]
