@@ -49,10 +49,15 @@ struct DraftInMessagesButton: View {
 
     var body: some View {
         PrimaryButton(title: title) {
-            let recipients = DraftCopy.phone(recipient).map { [$0] } ?? []
-            if !MessageComposer.shared.present(recipients: recipients, body: message),
-               let url = DraftCopy.smsURL(to: recipient, body: message) {
-                openURL(url)
+            // Opens Messages with the draft filled in (the user sends it). More reliable on device
+            // than the in-app compose sheet; falls back to the compose sheet if the URL can't open.
+            if let url = DraftCopy.smsURL(to: recipient, body: message) {
+                openURL(url) { opened in
+                    if !opened {
+                        let recipients = DraftCopy.phone(recipient).map { [$0] } ?? []
+                        MessageComposer.shared.present(recipients: recipients, body: message)
+                    }
+                }
             }
         }
     }
