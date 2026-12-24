@@ -72,6 +72,16 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app.tests
         GENERATE_INFOPLIST_FILE: YES
+  SilentHelpUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [SilentHelpUITests]
+    dependencies:
+      - target: SilentHelp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
   SilentHelpKeyboard:
     type: app-extension
     platform: iOS
@@ -106,4 +116,4 @@ schemes:
       targets:
         SilentHelp: all
     test:
-      targets: [SilentHelpTests]
+      targets: [SilentHelpTests, SilentHelpUITests]
