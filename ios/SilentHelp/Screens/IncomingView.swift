@@ -129,7 +129,7 @@ struct IncomingView: View {
         .overlay {
             if showPopup, let item {
                 UrgentPopup(level: item.level, sender: item.sender) {
-                    AppStore.shared.dismissPopup(itemID)
+                    if isSameMessage { AppStore.shared.dismissPopup(itemID) }
                     withAnimation(.easeOut(duration: 0.25)) { showPopup = false }
                 }
             }
@@ -146,7 +146,14 @@ struct IncomingView: View {
                                       : await Coach.get(friend: [i.text], level: i.level)
         }
         .onDisappear {
-            AppStore.shared.closeIncoming(itemID)
+            if isSameMessage { AppStore.shared.closeIncoming(itemID) }
         }
+    }
+
+    /// The id is reused when the same sender writes again; never close or dismiss a newer
+    /// message than the one this screen showed.
+    private var isSameMessage: Bool {
+        guard let shown = item else { return false }
+        return AppStore.shared.pendingIncoming[itemID]?.created == shown.created
     }
 }
