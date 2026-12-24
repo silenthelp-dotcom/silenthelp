@@ -28,6 +28,9 @@ final class StripScanner: @unchecked Sendable {
         let state: StripState
         let phrases: [String]
         let jokeable: Bool
+        let jokeTap: KeyboardPolicy.JokeTap
+        /// The text that was scanned (memory only; never logged or stored).
+        let text: String
     }
 
     static let debounce: DispatchTimeInterval = .milliseconds(400)
@@ -65,7 +68,8 @@ final class StripScanner: @unchecked Sendable {
             let due = trend.shouldCheckIn(subject: "self")
             let state = KeyboardPolicy.strip(for: r, jokedPatterns: prefs.patterns, checkInDue: due)
             let out = Outcome(state: state, phrases: r.hits.map(\.phrase),
-                              jokeable: KeyboardPolicy.acceptsJoke(r))
+                              jokeable: KeyboardPolicy.acceptsJoke(r),
+                              jokeTap: KeyboardPolicy.jokeTap(strip: state, result: r), text: text)
             Task { @MainActor [self] in
                 if lock.withLock({ latest == generation }) { deliver(out) }
             }
@@ -110,6 +114,11 @@ final class KeyboardModel: ObservableObject {
     private let deleteRepeater = Repeater()
     /// Whether the last scan may be marked "I'm joking" (no strong signal).
     private var jokeable = false
+    private var jokeTap: KeyboardPolicy.JokeTap = .keepShowing
+    /// Text the user hid a soft strip for with "I'm joking". The soft strip stays hidden while
+    /// they keep typing the same message (text still starts with this); memory only.
+    private var softHiddenFor: String?
+    private var lastScannedText = ""
 
     /// Heights the extension sizes itself to.
     static let keysHeight: CGFloat = 216
@@ -170,8 +179,15 @@ final class KeyboardModel: ObservableObject {
     private func apply(_ out: StripScanner.Outcome) {
         phrases = out.phrases
         jokeable = out.jokeable
-        if out.state != strip {
-            strip = out.state
+        jokeTap = out.jokeTap
+        lastScannedText = out.text
+        var state = out.state
+        if let hidden = softHiddenFor {
+            if !out.text.hasPrefix(hidden) { softHiddenFor = nil }      // a different message
+            else if state == .softCheck { state = .hidden }             // stronger strips still show
+        }
+        if state != strip {
+            strip = state
             if strip == .hidden { expanded = false }
         }
         KeyboardMemory.log("scan")
@@ -180,11 +196,23 @@ final class KeyboardModel: ObservableObject {
     // MARK: strip buttons
 
     func joking() {
-        if strip == .checkIn { scanner.markCheckedIn() }
-        // Phrases are recorded only for results without a strong signal.
-        scanner.markJoking(jokeable ? phrases : [])
-        expanded = false
-        scanNow()  // the policy decides whether it may hide
+        switch jokeTap {
+        case .record:
+            if strip == .checkIn { scanner.markCheckedIn() }
+            // Phrases are recorded only for results without a strong signal.
+            scanner.markJoking(jokeable ? phrases : [])
+            expanded = false
+            scanNow()  // the policy decides whether it may hide
+        case .hideForCurrentText:
+            // No phrase is recorded; the joke day still counts toward the check-in trend.
+            scanner.markJoking([])
+            softHiddenFor = lastScannedText
+            expanded = false
+            strip = .hidden
+        case .keepShowing:
+            scanner.markJoking([])  // joke day only, as before
+            expanded = false
+        }
     }
 
     func talk() {

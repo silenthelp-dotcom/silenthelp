@@ -76,6 +76,9 @@ struct SetupView: View {
                     Text("4 · Keyboard (optional)").kickerStyle()
                     Text("Add the SilentHelp keyboard to get a check-in while you type. Allow Full Access is not required.")
                         .font(Theme.font(14)).foregroundStyle(Theme.secondary)
+                    Text("The SilentHelp keyboard keeps its own joke counter on this phone; remove the keyboard in Settings to erase it.")
+                        .font(Theme.font(12)).foregroundStyle(Theme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     GlassButton(title: "Open Settings", systemImage: "gearshape") {
                         if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
                     }

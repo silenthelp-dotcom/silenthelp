@@ -95,10 +95,26 @@ final class KeyboardPolicyTests: XCTestCase {
         XCTAssertTrue(k.tier3)
         XCTAssertEqual(KeyboardPolicy.strip(for: k, jokedPatterns: Set(k.hits.map(\.phrase)), checkInDue: false),
                        .askBeforeSend)
-        // level 3 with real risk (keyword evidence) is not suppressed either
+        // level 3 with real risk (keyword evidence) is not suppressed by recorded phrases either
         let w = Detector.scan("i feel worthless and hopeless")
         XCTAssertEqual(KeyboardPolicy.strip(for: w, jokedPatterns: Set(w.hits.map(\.phrase)), checkInDue: false),
                        .softCheck)
+    }
+
+    /// M5: "I'm joking" on a soft strip hides it for the current text without recording; it was a
+    /// no-op before (phrases recorded, strip still shown). Strong strips keep showing.
+    func testJokeTapPerStrip() {
+        let w = Detector.scan("i feel worthless and hopeless")
+        XCTAssertEqual(KeyboardPolicy.jokeTap(strip: .softCheck, result: w), .hideForCurrentText)
+        let pills = Detector.scan("i have the pills saved up")
+        XCTAssertEqual(KeyboardPolicy.jokeTap(strip: .askBeforeSend, result: pills), .keepShowing)
+        let kms = Detector.scan("kms lol")
+        XCTAssertEqual(KeyboardPolicy.jokeTap(strip: .askBeforeSend, result: kms), .keepShowing)
+        for s in ["plan", "means", "goodbye"] {
+            XCTAssertEqual(KeyboardPolicy.jokeTap(strip: .softCheck, result: synthetic(level: 3, hits: ["x"], signals: [s])),
+                           .keepShowing, s)
+        }
+        XCTAssertEqual(KeyboardPolicy.jokeTap(strip: .checkIn, result: Detector.scan("kms this test 💀")), .record)
     }
 
     func testCheckInOnlyWhenOtherwiseHidden() {

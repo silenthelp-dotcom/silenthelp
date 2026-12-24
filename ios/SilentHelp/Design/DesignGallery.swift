@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 
 struct DesignGallery: View {
@@ -56,3 +57,4 @@ struct DesignGallery: View {
 }
 
 #Preview { DesignGallery() }
+#endif

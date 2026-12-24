@@ -44,8 +44,15 @@ struct SilentHelpApp: App {
             store.rollWeekIfNeeded()
             store.purgeExpired()
             store.senderHistory.sweep()
-            // Foreground only: background intent launches never reach .active.
-            Task { await Notifier.requestAuthorization() }
+            // Foreground only (background intent launches never reach .active). The first prompt
+            // comes from Setup's "Turn on alerts"; later foregrounds ask only if the user has been
+            // through Setup, never answered, and Setup isn't on screen.
+            let onSetup = router.path.last == .setup
+            Task { @MainActor in
+                guard UserDefaults.standard.bool(forKey: RootView.setupSeenKey), !onSetup,
+                      await Notifier.authorizationStatus() == .notDetermined else { return }
+                await Notifier.requestAuthorization()
+            }
         }
     }
 }

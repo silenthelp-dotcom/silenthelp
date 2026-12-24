@@ -15,7 +15,7 @@ struct SettingsView: View {
                         Text("Smarter checks").font(Theme.font(16, weight: .medium)).foregroundStyle(.white)
                     }
                     .tint(Theme.blue)
-                    Text("Sends the message to the SilentHelp server for a deeper check. Off = everything stays on this phone.")
+                    Text("Sends the message — plus up to 8 earlier messages from that friend, and your own Check text, Voice and coaching requests — to the SilentHelp server, which uses an AI provider for a deeper check. Off = everything stays on this phone.")
                         .font(Theme.font(13)).foregroundStyle(Theme.secondary)
                 }
             }.fadeUp(index: 0)
@@ -53,8 +53,13 @@ struct SettingsView: View {
             GlassButton(title: "Setup guide", systemImage: "bolt.horizontal.circle") { router.path.append(.setup) }
                 .fadeUp(index: 3)
 
-            GlassButton(title: "Delete everything", systemImage: "trash", tint: Theme.urgent) { confirmDelete = true }
-                .fadeUp(index: 4)
+            VStack(alignment: .leading, spacing: 8) {
+                GlassButton(title: "Delete everything", systemImage: "trash", tint: Theme.urgent) { confirmDelete = true }
+                Text("The SilentHelp keyboard keeps its own joke counter on this phone; remove the keyboard in Settings to erase it.")
+                    .font(Theme.font(12)).foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .fadeUp(index: 4)
         }
         .confirmationDialog("Delete everything?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) {

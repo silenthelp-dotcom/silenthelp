@@ -9,7 +9,8 @@ import Foundation
 /// (the server's own keyword layer). `_source == "fail_safe"` means the server's model call
 /// failed and it escalated blindly to "high" — that is not a judgment, so it maps to `nil`
 /// and the on-device rules decide. Any network/HTTP/decode error or the 6 s timeout → `nil`.
-/// The server currently ignores `history`; it is sent for forward compatibility.
+/// `history` (up to 8 earlier messages from the same sender, oldest first) is passed to the
+/// server's classifier as context (app.py validates at most 20 strings).
 struct ServerDeepCheck: DeepChecking {
     static let endpoint = URL(string: "https://silenthelp.onrender.com/classify")!
     static let timeout: TimeInterval = 6

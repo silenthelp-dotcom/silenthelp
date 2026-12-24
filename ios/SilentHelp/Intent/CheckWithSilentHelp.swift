@@ -25,6 +25,7 @@ struct CheckWithSilentHelp: AppIntent {
         let analyzer = await MainActor.run {
             let store = AppStore.shared
             store.reloadIfNeeded()
+            store.purgeExpired()  // background runs never reach the foreground purge
             store.settings.lastIntentRun = Date()
             store.save()
             return Analyzer.shared

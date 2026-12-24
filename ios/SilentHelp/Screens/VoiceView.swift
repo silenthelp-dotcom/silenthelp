@@ -45,7 +45,7 @@ struct VoiceView: View {
                 guidePills.fadeUp(index: 2)
 
                 if bubbles.isEmpty && !listening {
-                    Text("Hold the mic and talk, or type below. Speech is turned into text on your iPhone. Nothing is recorded or saved.")
+                    Text("Hold the mic and talk, or type below. Speech is turned into text on your iPhone. Nothing is saved. With Smarter checks off, nothing leaves this phone.")
                         .font(Theme.font(15)).foregroundStyle(Theme.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }

@@ -7,11 +7,11 @@ final class AppStoreTests: XCTestCase {
     var base: URL!
     var clock: Date!
 
-    override func setUp() {
+    override func setUp() async throws {
         base = FileManager.default.temporaryDirectory.appendingPathComponent("store-\(UUID().uuidString)")
         clock = Date(timeIntervalSince1970: 1_800_000_000)
     }
-    override func tearDown() { try? FileManager.default.removeItem(at: base) }
+    override func tearDown() async throws { try? FileManager.default.removeItem(at: base) }
 
     func makeStore() -> AppStore { AppStore(baseDirectory: base, now: { [unowned self] in self.clock }) }
 

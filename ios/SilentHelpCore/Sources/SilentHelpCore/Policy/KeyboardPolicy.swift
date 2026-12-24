@@ -48,6 +48,24 @@ public enum KeyboardPolicy {
         return checkInDue ? .checkIn : .hidden
     }
 
+    /// What tapping "I'm joking" does on `strip`.
+    public enum JokeTap: Equatable, Sendable {
+        /// Check-in strip: record the joke day (and phrases when `acceptsJoke`), then re-scan.
+        case record
+        /// Soft (level-3) strip: hide it for the text being typed; nothing is recorded.
+        case hideForCurrentText
+        /// Ask-before-send (tier 3 / plan / means / ...): the strip keeps showing.
+        case keepShowing
+    }
+
+    public static func jokeTap(strip: StripState, result r: ScanResult) -> JokeTap {
+        switch strip {
+        case .checkIn: return .record
+        case .softCheck: return acceptsJoke(r) ? .hideForCurrentText : .keepShowing
+        case .askBeforeSend, .hidden: return .keepShowing
+        }
+    }
+
     /// Whether "I'm joking" may record this result's phrases: never for tier 3
     /// or a strong (hard / "not joking") signal.
     public static func acceptsJoke(_ r: ScanResult) -> Bool {
