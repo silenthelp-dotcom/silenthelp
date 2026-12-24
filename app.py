@@ -690,7 +690,60 @@ def _edit_distance_at_most(a: str, b: str, budget: int) -> bool:
     return prev[lb] <= budget
 
 
-def _pipeline(message: str, record: bool = False, toggles: dict | None = None):
+import threading as _threading
+from collections import deque as _deque
+
+# ── Per-IP rate limiting (in-memory sliding window; per process) ──────────────
+_RL_LIMIT = 30
+_RL_WINDOW = 300.0  # seconds (5 min)
+_rl_hits: dict = {}
+_rl_lock = _threading.Lock()
+_rl_clock = time.monotonic
+
+
+def reset_rate_limits() -> None:
+    """Test hook: forget all recorded requests."""
+    with _rl_lock:
+        _rl_hits.clear()
+
+
+def set_rate_limit_clock(fn=None) -> None:
+    """Test hook: inject a clock returning seconds (None restores the default)."""
+    global _rl_clock
+    _rl_clock = fn or time.monotonic
+
+
+def _client_ip() -> str:
+    # First X-Forwarded-For hop. Caveat: Render's proxy sits in front, but if a
+    # client-supplied XFF is passed through/appended, a caller can spoof this
+    # value and dodge the limit by rotating it. Acceptable for abuse throttling,
+    # not a security boundary.
+    xff = request.headers.get("X-Forwarded-For", request.remote_addr or "")
+    return (xff.split(",")[0].strip() or request.remote_addr or "unknown")
+
+
+def _rate_limited(endpoint: str) -> bool:
+    """Record a hit for this IP+endpoint; True if over 30 requests / 5 min."""
+    now = _rl_clock()
+    key = (endpoint, _client_ip())
+    with _rl_lock:
+        q = _rl_hits.setdefault(key, _deque())
+        while q and now - q[0] >= _RL_WINDOW:
+            q.popleft()
+        if len(q) >= _RL_LIMIT:
+            return True
+        q.append(now)
+        if len(_rl_hits) > 10000:  # bound memory: drop idle keys
+            for k in [k for k, v in _rl_hits.items() if not v or now - v[-1] >= _RL_WINDOW]:
+                del _rl_hits[k]
+        return False
+
+
+def _rate_limit_response():
+    return jsonify({"error": "rate_limited"}), 429
+
+
+def _pipeline(message: str, record: bool = False, toggles: dict | None = None, history: list | None = None):
     """
     Graded layered detection. Honors the Settings toggles.
 
@@ -718,7 +771,7 @@ def _pipeline(message: str, record: bool = False, toggles: dict | None = None):
     keyword_on = tog.get("keyword", True)
     semantic_on = tog.get("semantic", True)
 
-    l1 = layer1.scan(message) if keyword_on else {"tier3": False, "matched": False, "categories": [], "hits": [], "level": 0, "level_name": "none"}
+    l1 = layer1.scan(message, history=history) if keyword_on else {"tier3": False, "matched": False, "categories": [], "hits": [], "level": 0, "level_name": "none"}
     # Use the database's graded 1–4 severity (burnout→1, stress→2, isolation→3, crisis→4).
     l1_level = l1.get("level_name", "none")
 
@@ -1549,6 +1602,8 @@ def api_helper():
     Body: {"messages": [{"role":"friend"|"user","content":...}, ...]}
     Returns: {reply, guidance, danger, escalation_reason}
     """
+    if _rate_limited("helper"):
+        return _rate_limit_response()
     data = request.get_json(silent=True) or {}
     messages = data.get("messages") or []
     if not messages:
@@ -1573,12 +1628,20 @@ def classify():
     call fails, detection.classify_message() already fails SAFE to 'high', so the
     action returned here will still route to a human.
     """
+    if _rate_limited("classify"):
+        return _rate_limit_response()
     data = request.get_json(silent=True) or {}
     message = (data.get("message") or "").strip()
     if not message:
         return jsonify({"error": "empty message"}), 400
 
-    l1, judgment, action = _pipeline(message)
+    history = data.get("history")
+    if history is not None:
+        if (not isinstance(history, list) or len(history) > 20
+                or any(not isinstance(h, str) or len(h) > 4000 for h in history)):
+            return jsonify({"error": "history must be a list of at most 20 strings, each at most 4000 chars"}), 400
+
+    l1, judgment, action = _pipeline(message, history=history)
     return jsonify({"judgment": judgment, "action": action, "l1": l1})
 
 
