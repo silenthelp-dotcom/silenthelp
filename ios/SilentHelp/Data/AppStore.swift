@@ -151,6 +151,9 @@ final class AppStore {
     /// Encoded settings/weekly at the moment a read failed, to detect in-memory changes during the outage.
     @ObservationIgnored private var outageBaseline: (settings: Data, weekly: Data)?
     @ObservationIgnored private var loadErrorIsQuarantine = false
+    /// Bumped by `wipeEverything`. Analyzer captures it before checking a message and writes
+    /// nothing if it changed meanwhile (Delete everything must not be undone by an in-flight check).
+    @ObservationIgnored private(set) var wipeGeneration = 0
 
     private struct Snapshot: Codable {
         var settings: Settings
@@ -319,6 +322,7 @@ final class AppStore {
 
     /// Deletes everything on device: this store, sender history, joke trend.
     func wipeEverything() {
+        wipeGeneration += 1
         settings = Settings(); events = []; weekly = .empty(now: now()); pendingIncoming = [:]; wearables = []
         try? FileManager.default.removeItem(at: storeURL)
         let dir = storeURL.deletingLastPathComponent()

@@ -200,6 +200,28 @@ final class AnalyzerTests: XCTestCase {
         XCTAssertEqual(notifier.posts.map(\.alert), [.urgent])
     }
 
+    // M8: Delete everything while a message is being checked: the check writes nothing.
+    func testWipeDuringCheckWritesNothing() async {
+        final class WipingDeep: DeepChecking {
+            let store: AppStore
+            init(_ s: AppStore) { store = s }
+            func level(text: String, history: [String]) async -> Int? {
+                await MainActor.run { store.wipeEverything() }
+                return 3
+            }
+        }
+        let a = makeAnalyzer(WipingDeep(store))
+        let alert = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        XCTAssertEqual(alert, .none)
+        XCTAssertTrue(store.pendingIncoming.isEmpty)
+        XCTAssertTrue(store.events.isEmpty)
+        XCTAssertTrue(store.senderHistory.recent("Sam").isEmpty)
+        XCTAssertTrue(notifier.posts.isEmpty)
+        let selfResult = await a.analyzeSelf(text: "i am so stressed", source: .checkText)
+        XCTAssertGreaterThanOrEqual(selfResult.1, 1, "the result is still returned to the screen")
+        XCTAssertTrue(store.events.isEmpty)
+    }
+
     func testAlertCreatesItemMatchingNotification() async {
         let a = makeAnalyzer(nil)
         _ = await a.analyzeIncoming(text: "i want to kms", sender: "Sam")
