@@ -23,7 +23,7 @@ struct DashboardView: View {
         let checkIns = week.filter { $0.source != .friend }.count
         let friendAlerts = week.filter { $0.source == .friend }.count
         let days = Set(week.map { Calendar.current.startOfDay(for: $0.date) }).count
-        let battery = Battery.compute(events: store.events, weeklyRatio: store.weekly.completionRatio, sleepAvgHours: nil, now: now)
+        let battery = Battery.compute(events: store.events, weeklyRatio: store.weekly.completionRatio, sleepAvgHours: averageSleep(store.wearables.filter { $0.date >= now.addingTimeInterval(-8 * 86400) }), now: now)
         let lastRun = store.settings.lastIntentRun
         let stale = lastRun == nil || now.timeIntervalSince(lastRun!) > 7 * 86400
 

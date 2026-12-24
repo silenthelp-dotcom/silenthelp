@@ -87,6 +87,8 @@ final class AppStore {
     var events: [MomentEvent] = []
     var weekly: WeeklyPlan
     var pendingIncoming: [UUID: IncomingItem] = [:]
+    /// Last 7 imported wearable days (numbers only), oldest first.
+    var wearables: [DaySummary] = []
 
     @ObservationIgnored let senderHistory: SenderHistory
     @ObservationIgnored let jokeTrend: JokeTrend
@@ -107,6 +109,20 @@ final class AppStore {
         var events: [MomentEvent]
         var weekly: WeeklyPlan
         var pendingIncoming: [IncomingItem]
+        var wearables: [DaySummary]
+
+        init(settings: Settings, events: [MomentEvent], weekly: WeeklyPlan, pendingIncoming: [IncomingItem], wearables: [DaySummary]) {
+            self.settings = settings; self.events = events; self.weekly = weekly
+            self.pendingIncoming = pendingIncoming; self.wearables = wearables
+        }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: CodingKeys.self)
+            settings = try c.decode(Settings.self, forKey: .settings)
+            events = try c.decode([MomentEvent].self, forKey: .events)
+            weekly = try c.decode(WeeklyPlan.self, forKey: .weekly)
+            pendingIncoming = try c.decode([IncomingItem].self, forKey: .pendingIncoming)
+            wearables = try c.decodeIfPresent([DaySummary].self, forKey: .wearables) ?? []
+        }
     }
 
     init(baseDirectory: URL, now: @escaping () -> Date = Date.init) {
@@ -141,10 +157,11 @@ final class AppStore {
                 if let b = outageBaseline {
                     if enc(settings) == b.settings { settings = s.settings }
                     if enc(weekly) == b.weekly { weekly = s.weekly }
-                } else { settings = s.settings; weekly = s.weekly }
+                    if wearables.isEmpty { wearables = s.wearables }
+                } else { settings = s.settings; weekly = s.weekly; if wearables.isEmpty { wearables = s.wearables } }
                 outageBaseline = nil
             } else {
-                settings = s.settings; events = s.events; weekly = s.weekly
+                settings = s.settings; events = s.events; weekly = s.weekly; wearables = s.wearables
                 pendingIncoming = disk
             }
             weekly.normalize()
@@ -200,7 +217,7 @@ final class AppStore {
         if readFailed { load() }
         guard !readFailed else { return }
         let snap = Snapshot(settings: settings, events: events, weekly: weekly,
-                            pendingIncoming: Array(pendingIncoming.values))
+                            pendingIncoming: Array(pendingIncoming.values), wearables: wearables)
         guard let data = try? JSONEncoder().encode(snap) else { loadError = "Could not save."; return }
         try? FileManager.default.createDirectory(at: storeURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         #if os(iOS)
@@ -250,7 +267,7 @@ final class AppStore {
 
     /// Deletes everything on device: this store, sender history, joke trend.
     func wipeEverything() {
-        settings = Settings(); events = []; weekly = .empty(now: now()); pendingIncoming = [:]
+        settings = Settings(); events = []; weekly = .empty(now: now()); pendingIncoming = [:]; wearables = []
         try? FileManager.default.removeItem(at: storeURL)
         let dir = storeURL.deletingLastPathComponent()
         for u in (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []

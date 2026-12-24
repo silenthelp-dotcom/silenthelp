@@ -117,7 +117,7 @@ struct RootView: View {
         case .voice: VoiceView()
         case .care: CareView()
         case .weekly: WeeklyView()
-        case .wearables: PlaceholderView(title: "Wearables") // Task 17
+        case .wearables: WearablesView()
         }
     }
 }
@@ -150,6 +150,13 @@ enum DebugRoute {
                 s.weekly = w; s.save()
             }
             router.path = [.weekly]
+        case "wearables":
+            if d.bool(forKey: "seedWearables"),
+               let days = try? CSVImport.parse(WearablesView.debugCSV) {
+                let s = AppStore.shared
+                s.wearables = days; s.save()
+            }
+            router.path = [.wearables]
         case "incoming":
             if let i = AppStore.shared.pendingIncoming.values.max(by: { $0.created < $1.created }) {
                 router.path = [.incoming(i.id)]

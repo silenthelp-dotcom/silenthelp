@@ -25,6 +25,7 @@ targets:
       - SilentHelp/Notify
       - SilentHelp/Screens
       - SilentHelp/Voice
+      - SilentHelp/Wearables
       # keyboard UI for the DEBUG -keyboardPreview screen (files are #if DEBUG in the app)
       - SilentHelpKeyboard/KeyboardModel.swift
       - SilentHelpKeyboard/KeyboardView.swift
@@ -42,12 +43,19 @@ targets:
         UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSMicrophoneUsageDescription: SilentHelp uses the microphone only while you hold the mic button, so you can talk instead of type.
+        NSHealthShareUsageDescription: SilentHelp reads sleep, steps and resting heart rate for the last 7 days to show them to you. They stay on this phone.
         NSSpeechRecognitionUsageDescription: SilentHelp turns what you say into text on your iPhone. Speech recognition runs on-device; your audio is not sent anywhere or saved.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
+        # Apple Health. Set to NO if free (personal team) signing rejects the HealthKit
+        # capability: the entitlement file and the HEALTHKIT_* Swift flag follow it, the
+        # Connect Apple Health button disappears and CSV import stays. Then re-run xcodegen.
+        SILENTHELP_HEALTHKIT: YES
+        CODE_SIGN_ENTITLEMENTS: Entitlements/HealthKit-$(SILENTHELP_HEALTHKIT).entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) HEALTHKIT_$(SILENTHELP_HEALTHKIT)"
   SilentHelpTests:
     type: bundle.unit-test
     platform: iOS
