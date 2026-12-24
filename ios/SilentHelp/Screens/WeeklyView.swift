@@ -11,7 +11,6 @@ struct WeeklyView: View {
     @State private var editText = ""
     @State private var renameError = false
     @State private var showShareChoice = false
-    @State private var composing = false
     @State private var sharing = false
     @FocusState private var focused: Bool
 
@@ -62,18 +61,13 @@ struct WeeklyView: View {
         .onChange(of: scenePhase) { _, p in if p == .active { rollOver() } }
         .confirmationDialog("Share this week", isPresented: $showShareChoice, titleVisibility: .visible) {
             Button("Messages draft") {
-                if MFMessageComposeViewController.canSendText() {
-                    composing = true
-                } else if let url = DraftCopy.smsURL(to: nil, body: plan.shareBody()) {
+                if !MessageComposer.shared.present(recipients: [], body: plan.shareBody()),
+                   let url = DraftCopy.smsURL(to: nil, body: plan.shareBody()) {
                     openURL(url)
                 }
             }
             Button("Share sheet") { sharing = true }
             Button("Cancel", role: .cancel) {}
-        }
-        .sheet(isPresented: $composing) {
-            MessageComposeView(recipients: [], body: plan.shareBody()) { composing = false }
-                .ignoresSafeArea()
         }
         .sheet(isPresented: $sharing) {
             ShareSheet(text: plan.shareBody()).presentationDetents([.medium, .large])

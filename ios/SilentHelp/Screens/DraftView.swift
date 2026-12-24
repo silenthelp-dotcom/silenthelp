@@ -40,56 +40,46 @@ enum DraftCopy {
     }
 }
 
-/// MFMessageComposeViewController: the user reviews and sends (or cancels) themselves.
-struct MessageComposeView: UIViewControllerRepresentable {
-    let recipients: [String]
-    let body: String
-    let onFinish: () -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(onFinish: onFinish) }
-
-    func makeUIViewController(context: Context) -> MFMessageComposeViewController {
-        let vc = MFMessageComposeViewController()
-        vc.recipients = recipients
-        vc.body = body
-        vc.messageComposeDelegate = context.coordinator
-        return vc
-    }
-
-    func updateUIViewController(_ vc: MFMessageComposeViewController, context: Context) {}
-
-    final class Coordinator: NSObject, MFMessageComposeViewControllerDelegate {
-        let onFinish: () -> Void
-        init(onFinish: @escaping () -> Void) { self.onFinish = onFinish }
-        func messageComposeViewController(_ controller: MFMessageComposeViewController,
-                                          didFinishWith result: MessageComposeResult) {
-            onFinish()
-        }
-    }
-}
-
-/// Blue "Draft in Messages": compose sheet when available, else the `sms:&body=` URL.
+/// Blue "Draft in Messages": Messages compose when available, else the `sms:&body=` URL.
 struct DraftInMessagesButton: View {
     let recipient: String?
     let message: String
     var title = "Draft in Messages"
-    @State private var composing = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         PrimaryButton(title: title) {
-            if MFMessageComposeViewController.canSendText() {
-                composing = true
-            } else if let url = DraftCopy.smsURL(to: recipient, body: message) {
+            let recipients = DraftCopy.phone(recipient).map { [$0] } ?? []
+            if !MessageComposer.shared.present(recipients: recipients, body: message),
+               let url = DraftCopy.smsURL(to: recipient, body: message) {
                 openURL(url)
             }
         }
-        .sheet(isPresented: $composing) {
-            MessageComposeView(recipients: DraftCopy.phone(recipient).map { [$0] } ?? [], body: message) {
-                composing = false
-            }
-            .ignoresSafeArea()
-        }
+    }
+}
+
+/// Presents MFMessageComposeViewController directly from the top view controller. Embedding it in a
+/// SwiftUI sheet (UIViewControllerRepresentable) fails on device: it must be presented modally itself.
+/// The user reviews and sends (or cancels); nothing is ever sent automatically.
+@MainActor
+final class MessageComposer: NSObject, MFMessageComposeViewControllerDelegate {
+    static let shared = MessageComposer()
+
+    /// False when this device can't send texts (caller falls back to the sms: URL).
+    @discardableResult
+    func present(recipients: [String], body: String) -> Bool {
+        guard MFMessageComposeViewController.canSendText(), let top = ContactPicker.topViewController() else { return false }
+        let vc = MFMessageComposeViewController()
+        vc.recipients = recipients
+        vc.body = body
+        vc.messageComposeDelegate = self
+        top.present(vc, animated: true)
+        return true
+    }
+
+    nonisolated func messageComposeViewController(_ controller: MFMessageComposeViewController,
+                                                  didFinishWith result: MessageComposeResult) {
+        MainActor.assumeIsolated { controller.dismiss(animated: true) }
     }
 }
 
@@ -122,7 +112,7 @@ final class ContactPicker: NSObject, CNContactPickerDelegate {
         MainActor.assumeIsolated { onPick = nil }
     }
 
-    private static func topViewController() -> UIViewController? {
+    static func topViewController() -> UIViewController? {
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive } ?? UIApplication.shared.connectedScenes.first as? UIWindowScene
         var vc = scene?.windows.first { $0.isKeyWindow }?.rootViewController ?? scene?.windows.first?.rootViewController
