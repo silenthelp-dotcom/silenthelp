@@ -20,6 +20,8 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>SilentHelp reads sleep, steps and resting heart rate for the last 7 days to show them to you. They stay on this phone.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>SilentHelp uses the microphone only while you hold the mic button, so you can talk instead of type.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
