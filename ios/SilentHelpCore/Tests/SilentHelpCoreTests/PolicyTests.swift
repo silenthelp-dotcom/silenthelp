@@ -1,0 +1,99 @@
+import XCTest
+@testable import SilentHelpCore
+
+final class PolicyTests: XCTestCase {
+    var dir: URL!
+    var clock = Clock()
+
+    final class Clock: @unchecked Sendable {
+        var t = Date(timeIntervalSince1970: 1_800_000_000)
+    }
+
+    override func setUp() {
+        dir = FileManager.default.temporaryDirectory.appendingPathComponent("policy-\(UUID().uuidString)")
+        clock = Clock()
+    }
+    override func tearDown() { try? FileManager.default.removeItem(at: dir) }
+
+    func scan(level: Int, tier3: Bool = false, real: Bool = false) -> ScanResult {
+        ScanResult(level: level, tier3: tier3, matched: level > 0, categories: [], hits: [],
+                   isJoke: false, realRiskSignal: real)
+    }
+
+    func testModelCannotLowerRealRisk() {
+        XCTAssertEqual(Decision.combine(rules: scan(level: 3, real: true), model: 0), 3)
+        XCTAssertEqual(Decision.combine(rules: scan(level: 4, tier3: true), model: 1), 4)
+        XCTAssertEqual(Decision.combine(rules: scan(level: 3), model: 1), 1)
+    }
+    func testModelRefusalUsesRules() {
+        XCTAssertEqual(Decision.combine(rules: scan(level: 2), model: nil), 2)
+    }
+    func testModelCanRaise() {
+        XCTAssertEqual(Decision.combine(rules: scan(level: 1), model: 3), 3)
+        XCTAssertEqual(Decision.combine(rules: scan(level: 1), model: 9), 4)
+    }
+    func testAlertMapping() {
+        XCTAssertEqual(Decision.alert(level: 0, tier3: false), .none)
+        XCTAssertEqual(Decision.alert(level: 1, tier3: false), .none)
+        XCTAssertEqual(Decision.alert(level: 2, tier3: false), .gentle)
+        XCTAssertEqual(Decision.alert(level: 3, tier3: false), .gentle)
+        XCTAssertEqual(Decision.alert(level: 4, tier3: false), .urgent)
+        XCTAssertEqual(Decision.alert(level: 2, tier3: true), .urgent)
+    }
+    func testHistoryExpiresAfter24h() {
+        let h = SenderHistory(directory: dir, now: { self.clock.t })
+        h.append("amy", text: "one")
+        clock.t += 23 * 3600
+        h.append("amy", text: "two")
+        XCTAssertEqual(h.recent("amy"), ["one", "two"])
+        clock.t += 2 * 3600
+        XCTAssertEqual(h.recent("amy"), ["two"])
+        XCTAssertEqual(h.recent("bob"), [])
+    }
+    func testHistoryCapsAndTruncates() {
+        let h = SenderHistory(directory: dir, now: { self.clock.t })
+        for i in 0..<25 { h.append("amy", text: "m\(i)") }
+        let r = h.recent("amy")
+        XCTAssertEqual(r.count, 8)
+        XCTAssertEqual(r.last, "m24")
+        h.append("amy", text: String(repeating: "x", count: 900))
+        XCTAssertEqual(h.recent("amy").last?.count, 500)
+    }
+    func testCooldown90s() {
+        let h = SenderHistory(directory: dir, now: { self.clock.t })
+        XCTAssertTrue(h.shouldNotify("amy", level: 2))
+        clock.t += 30
+        XCTAssertFalse(h.shouldNotify("amy", level: 2))
+        XCTAssertTrue(h.shouldNotify("amy", level: 4))
+        clock.t += 100
+        XCTAssertTrue(h.shouldNotify("amy", level: 2))
+    }
+    func testJokeTrendFiveOfSeven() {
+        let store = dir.appendingPathComponent("jt.json")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let j = JokeTrend(store: store, now: { self.clock.t })
+        for _ in 0..<4 { j.record(subject: "self"); clock.t += 86400 }
+        XCTAssertFalse(j.shouldCheckIn(subject: "self"))
+        j.record(subject: "self")
+        XCTAssertTrue(j.shouldCheckIn(subject: "self"))
+        j.markCheckedIn(subject: "self")
+        XCTAssertFalse(j.shouldCheckIn(subject: "self"))
+        clock.t += 6 * 86400
+        XCTAssertFalse(j.shouldCheckIn(subject: "self"))
+    }
+    func testPurgeAllRemovesFiles() {
+        let h = SenderHistory(directory: dir, now: { self.clock.t })
+        h.append("amy", text: "x"); h.append("bob", text: "y")
+        XCTAssertEqual((try? FileManager.default.contentsOfDirectory(atPath: dir.path))?.count, 2)
+        h.purgeAll()
+        XCTAssertEqual(h.recent("amy"), [])
+        XCTAssertEqual((try? FileManager.default.contentsOfDirectory(atPath: dir.path))?.count ?? 0, 0)
+        let store = dir.appendingPathComponent("jt.json")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let j = JokeTrend(store: store, now: { self.clock.t })
+        j.record(subject: "self")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: store.path))
+        j.purgeAll()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.path))
+    }
+}
