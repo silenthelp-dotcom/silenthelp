@@ -68,6 +68,8 @@ public struct Layer1Bundle: Decodable, Sendable {
     public let patternReplacements: [String: [String: String]]
     /// Non-regex module-level tables (sets as sorted lists, dicts, scalars).
     public let tables: [String: JSONValue]
+    /// Insertion order of each dict table (the bundle is written with sorted keys).
+    public let tableKeyOrder: [String: [String]]
 
     private let cache = RegexCache()
 
@@ -76,6 +78,7 @@ public struct Layer1Bundle: Decodable, Sendable {
         case dbPhrases = "db_phrases", commonWords = "common_words"
         case typoGuardWords = "typo_guard_words", systemWords = "system_words"
         case patternReplacements = "pattern_replacements"
+        case tableKeyOrder = "table_key_order"
     }
 
     public init(from decoder: Decoder) throws {
@@ -89,6 +92,7 @@ public struct Layer1Bundle: Decodable, Sendable {
         patterns = try c.decode([String: String].self, forKey: .patterns)
         patternReplacements = try c.decode([String: [String: String]].self, forKey: .patternReplacements)
         tables = try c.decode([String: JSONValue].self, forKey: .tables)
+        tableKeyOrder = try c.decodeIfPresent([String: [String]].self, forKey: .tableKeyOrder) ?? [:]
     }
 
     public static let shared: Layer1Bundle = {
@@ -148,6 +152,18 @@ public struct Layer1Bundle: Decodable, Sendable {
     }
 
     public func int(_ name: String) -> Int { table(name).int! }
+
+    /// Python dict iteration order of table `name`.
+    public func keyOrder(_ name: String) -> [String] {
+        guard let k = tableKeyOrder[name] else { fatalError("no key order for table \(name)") }
+        return k
+    }
+
+    /// `list(NAME.items())` of a str -> int dict, in Python insertion order.
+    public func orderedIntPairs(_ name: String) -> [(String, Int)] {
+        let m = intMap(name)
+        return keyOrder(name).map { ($0, m[$0]!) }
+    }
 
     /// Set of string tuples (Python `set[tuple[str, ...]]`), as `[[String]]`.
     public func tupleList(_ name: String) -> [[String]] {

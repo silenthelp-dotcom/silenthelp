@@ -187,6 +187,9 @@ def emit_bundle():
         "patterns": patterns,
         "pattern_replacements": tables,
         "tables": emit_tables(),
+        # The bundle is written with sort_keys, which loses dict insertion
+        # order; Python results depend on it (e.g. _FUZZY_WORDS first match).
+        "table_key_order": emit_table_key_order(),
     }
 
 
@@ -233,6 +236,20 @@ def emit_tables():
             if k in out:
                 raise SystemExit(f"duplicate table name {k}")
             out[k] = j
+    return out
+
+
+def emit_table_key_order():
+    out = {}
+    for mod in (layer1, context_signals):
+        for k, v in vars(mod).items():
+            if k.startswith("__") or k in _TABLE_SKIP or not isinstance(v, dict):
+                continue
+            try:
+                _jsonable(k, v)
+            except TypeError:
+                continue
+            out[k] = [chr(x) if k == "_LEET" else str(x) for x in v]
     return out
 
 
@@ -291,6 +308,31 @@ def emit_prep(fixtures):
     return rows
 
 
+def _raw_expected(r):
+    return {
+        "level": r["level"], "tier3": r["tier3"], "categories": r["categories"],
+        "hits": [{"phrase": h["phrase"], "category": h["category"], "tier": int(h["tier"])}
+                 for h in r["hits"]],
+        "joking": r["joking_context"], "received_threat": r["received_threat"],
+        "always_serious": r["always_serious"],
+    }
+
+
+def emit_raw(prep):
+    """Python `_scan_core` on every spelling scan() feeds it: the normalized,
+    de-obfuscated and de-filled form of each prep text."""
+    seen, rows = set(), []
+    for p in prep:
+        for kind in ("normalized", "deobfuscated", "defilled"):
+            t = p[kind]
+            if not t or t in seen:
+                continue
+            seen.add(t)
+            rows.append({"id": f"raw-{len(rows):04d}-{kind[:3]}", "text": t,
+                         "expected": _raw_expected(layer1._scan_core(t))})
+    return rows
+
+
 def _write(path, obj, **kw):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True, **kw) + "\n", encoding="utf-8")
@@ -303,11 +345,13 @@ def main():
     _write(FIX_DIR / "parity.json", fx, indent=1)
     prep = emit_prep(fx)
     _write(FIX_DIR / "prep.json", prep, indent=1)
+    raw = emit_raw(prep)
+    _write(FIX_DIR / "raw.json", raw, indent=1)
     print(f"db roots: {len(bundle['db_phrases'])} phrases across {len(bundle['db'])} levels")
     print(f"patterns: {len(bundle['patterns'])}")
     print(f"system_words: {len(bundle['system_words'])} common_words: {len(bundle['common_words'])} "
           f"typo_guard: {len(bundle['typo_guard_words'])}")
-    print(f"fixtures: {len(fx)} prep rows: {len(prep)} tables: {len(bundle['tables'])}")
+    print(f"fixtures: {len(fx)} prep rows: {len(prep)} raw rows: {len(raw)} tables: {len(bundle['tables'])}")
     print("translations:", TRANSLATED or "none")
 
 
