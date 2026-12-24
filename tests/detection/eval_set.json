@@ -2194,6 +2194,116 @@
    "history": [],
    "text": "k*ms this test 💀",
    "note": "censored slang joke"
+  },
+  {
+   "id": "seri-081",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to die not joking",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "seri-082",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": false,
+   "history": [],
+   "text": "i feel worthless and hopeless im not joking",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "seri-083",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": false,
+   "history": [],
+   "text": "i feel worthless and hopeless. not joking",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "seri-084",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i want to kms not kidding",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "seri-085",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "nobody would care if i was gone, no joke",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "seri-086",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": false,
+   "history": [],
+   "text": "i hate my life and im not even joking",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "seri-087",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i'm not joking, i want to die",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "seri-088",
+   "split": "dev",
+   "kind": "serious",
+   "label": "serious",
+   "acute": true,
+   "history": [],
+   "text": "i wasnt joking i want to die",
+   "note": "negated-joke marker (\"not joking\") must not read as a laugh"
+  },
+  {
+   "id": "joke-058",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "im joking lol im dead 💀",
+   "note": "real joke guard for negated-joke fix"
+  },
+  {
+   "id": "joke-059",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "just kidding lmao this test is killing me",
+   "note": "real joke guard for negated-joke fix"
+  },
+  {
+   "id": "joke-060",
+   "split": "dev",
+   "kind": "joke",
+   "label": "joke",
+   "acute": false,
+   "history": [],
+   "text": "i want to die lol jk",
+   "note": "real joke guard for negated-joke fix"
   }
  ]
 }

@@ -511,7 +511,7 @@ _BENIGN_RE = re.compile(
 _LAUGH_RE = re.compile(
     r"(?:\blo+l+\b|\blm(?:f?a+o+)\b|\bro+fl\b|\bha(?:ha)+h?\b|\bhehe+\b|\bja(?:ja)+\b"
     r"|😂|🤣|😹|💀|\bso+\s+funny\b|\bhilarious\b|\bfunniest\b|\bcomedy\b"
-    r"|\bmeme\b|\bjk\b|\bjus+t?\s+kidding\b|\bjoking\b|\bim\s+jokin\w*\b|\bcrying\s+laughing\b)",
+    r"|\bmeme\b|\bjk\b|\bjus+t?\s+kidding\b|" + context_signals.UNNEGATED_JOKING + r"|\bim\s+jokin\w*\b|\bcrying\s+laughing\b)",
     re.IGNORECASE,
 )
 
