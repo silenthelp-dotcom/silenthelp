@@ -24,9 +24,22 @@ helper.coach = lambda messages: {"reply": "ok", "guidance": "", "danger": False,
                                  "escalation_reason": ""}
 
 
-def _client():
+class _AddrClient:
+    """Test client whose requests come from a chosen REMOTE_ADDR."""
+
+    def __init__(self, addr):
+        self._c = appmod.app.test_client()
+        self._addr = addr
+
+    def post(self, *a, **k):
+        k.setdefault("environ_overrides", {"REMOTE_ADDR": self._addr})
+        return self._c.post(*a, **k)
+
+
+def _client(addr="203.0.113.9"):
+    """Default client looks like an anonymous REMOTE caller (not local)."""
     appmod.reset_rate_limits()
-    return appmod.app.test_client()
+    return _AddrClient(addr)
 
 
 def test_classify_accepts_history():
@@ -70,15 +83,36 @@ def test_helper_rate_limited():
 
 def test_classify_rate_limited_per_ip_and_endpoint():
     c = _client()
-    h = {"X-Forwarded-For": "1.2.3.4, 10.0.0.1"}
     for i in range(30):
-        assert c.post("/classify", json={"message": "hi"}, headers=h).status_code == 200
-    assert c.post("/classify", json={"message": "hi"}, headers=h).status_code == 429
-    # other IP unaffected; other endpoint unaffected
-    h2 = {"X-Forwarded-For": "5.6.7.8"}
-    assert c.post("/classify", json={"message": "hi"}, headers=h2).status_code == 200
+        assert c.post("/classify", json={"message": "hi"}).status_code == 200
+    assert c.post("/classify", json={"message": "hi"}).status_code == 429
+    # other IP and other endpoint unaffected
+    c2 = _AddrClient("198.51.100.7")
+    assert c2.post("/classify", json={"message": "hi"}).status_code == 200
     body = {"messages": [{"role": "friend", "content": "hi"}]}
-    assert c.post("/api/helper", json=body, headers=h).status_code == 200
+    assert c.post("/api/helper", json=body).status_code == 200
+
+
+def test_local_request_never_limited():
+    c = _client("127.0.0.1")
+    for i in range(40):
+        assert c.post("/classify", json={"message": "hi"}).status_code == 200, i
+
+
+def test_valid_device_token_never_limited():
+    c = _client()
+    orig = appmod.auth.uid_for_device_token
+    appmod.auth.uid_for_device_token = lambda tok: "u1" if tok == "good" else None
+    try:
+        h = {"X-Device-Token": "good"}
+        for i in range(40):
+            assert c.post("/classify", json={"message": "hi"}, headers=h).status_code == 200, i
+        # invalid token is still limited
+        bad = {"X-Device-Token": "bad"}
+        codes = [c.post("/classify", json={"message": "hi"}, headers=bad).status_code for _ in range(31)]
+        assert codes[-1] == 429 and codes[0] == 200
+    finally:
+        appmod.auth.uid_for_device_token = orig
 
 
 def test_rate_limit_window_slides():

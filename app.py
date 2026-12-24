@@ -714,16 +714,25 @@ def set_rate_limit_clock(fn=None) -> None:
 
 
 def _client_ip() -> str:
-    # First X-Forwarded-For hop. Caveat: Render's proxy sits in front, but if a
-    # client-supplied XFF is passed through/appended, a caller can spoof this
-    # value and dodge the limit by rotating it. Acceptable for abuse throttling,
-    # not a security boundary.
-    xff = request.headers.get("X-Forwarded-For", request.remote_addr or "")
-    return (xff.split(",")[0].strip() or request.remote_addr or "unknown")
+    # ProxyFix (x_for=1) already resolves the real client IP into remote_addr,
+    # so we don't parse X-Forwarded-For ourselves (a client-supplied header
+    # would be spoofable). NOTE: state is per-process; with N workers the
+    # effective limit is up to N x 30.
+    return request.remote_addr or "unknown"
+
+
+def _rate_limit_exempt() -> bool:
+    """Local traffic (Mac agent / local browser) and paired devices never limited."""
+    if _is_local_request():
+        return True
+    token = request.headers.get("X-Device-Token", "")
+    return bool(token and auth.uid_for_device_token(token))
 
 
 def _rate_limited(endpoint: str) -> bool:
     """Record a hit for this IP+endpoint; True if over 30 requests / 5 min."""
+    if _rate_limit_exempt():
+        return False
     now = _rl_clock()
     key = (endpoint, _client_ip())
     with _rl_lock:
