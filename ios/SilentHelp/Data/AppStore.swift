@@ -228,6 +228,15 @@ final class AppStore {
         save()
     }
 
+    /// The urgent popup was dismissed: persisted on the item so it stays dismissed after relaunch.
+    /// The message text stays readable until `closeIncoming`.
+    func dismissPopup(_ id: UUID) {
+        guard var i = pendingIncoming[id], !i.dismissed else { return }
+        i.dismissed = true
+        pendingIncoming[id] = i
+        save()
+    }
+
     /// Deletes everything on device: this store, sender history, joke trend.
     func wipeEverything() {
         settings = Settings(); events = []; weekly = .empty(now: now()); pendingIncoming = [:]

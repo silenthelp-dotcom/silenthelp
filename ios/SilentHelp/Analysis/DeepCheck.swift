@@ -105,7 +105,8 @@ struct FoundationDeepCheck: DeepChecking {
                 let session = LanguageModelSession(instructions: DeepCheckPrompt.system)
                 let response = try await session.respond(
                     to: DeepCheckPrompt.user(text: text, history: history),
-                    options: GenerationOptions(temperature: 0, maximumResponseTokens: 4))
+                    // Greedy: deterministic, same message → same digit.
+                    options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 4))
                 return DeepCheckPrompt.parse(response.content)
             } catch {
                 // Guardrail violation, refusal, context overflow, anything: rules decide.

@@ -11,9 +11,8 @@ final class Analyzer: Sendable {
                         deep: AutoDeepCheck(store: store), notifier: Notifier(store: store))
     }()
 
-    /// Cooldown key for messages with no sender. History and joke trend are skipped for
-    /// them: unrelated unknown senders must not share context.
-    static let anonymousKey = "\u{0}anonymous"
+    // Messages with no sender skip history, joke trend and cooldown: unrelated unknown
+    // senders must not share context or suppress each other.
 
     private let store: AppStore
     private let history: SenderHistory
@@ -58,8 +57,12 @@ final class Analyzer: Sendable {
         var alert = base
         if alert == .none, let sender, trend.shouldCheckIn(subject: sender) { alert = .checkIn }
 
-        // Claim once per message, only when there is something to say.
-        let notify = alert != .none && history.claimNotification(sender ?? Self.anonymousKey, level: level)
+        // Claim once per message, only when there is something to say. Anonymous messages
+        // always notify: unrelated unknown senders must not suppress each other.
+        let notify: Bool
+        if alert == .none { notify = false }
+        else if let sender { notify = history.claimNotification(sender, level: level) }
+        else { notify = true }
         if notify, alert == .checkIn, let sender { trend.markCheckedIn(subject: sender) }
 
         let event = MomentEvent(id: UUID(), date: Date(), source: .friend, subject: sender, level: level,
@@ -69,7 +72,15 @@ final class Analyzer: Sendable {
             store.record(event)
             guard finalAlert != .none else { return }
             // Kept 24 h (purgeExpired) for the coaching screen the notification opens.
-            let item = IncomingItem(id: UUID(), sender: sender, text: text, result: rules, level: level, created: Date())
+            // One pending item per sender: the previous one (and its text) is replaced. Its id is
+            // reused so a notification already delivered for this sender opens the live item, and
+            // a re-post replaces that notification instead of stacking. Anonymous: always new.
+            let previous = sender.flatMap { s in store.pendingIncoming.values.first { $0.sender == s }?.id }
+            if let sender {
+                for (id, i) in store.pendingIncoming where i.sender == sender { store.pendingIncoming[id] = nil }
+            }
+            let item = IncomingItem(id: previous ?? UUID(), sender: sender, text: text, result: rules,
+                                    level: level, created: Date())
             store.pendingIncoming[item.id] = item
             store.save()
             if notify { notifier.post(finalAlert, sender: sender, itemID: item.id) }

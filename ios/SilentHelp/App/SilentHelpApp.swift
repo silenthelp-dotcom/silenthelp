@@ -75,8 +75,52 @@ struct RootView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: Route.self) { _ in Color.clear }
+            .navigationDestination(for: Route.self) { route in destination(route) }
         }
         .preferredColorScheme(.dark)
+        #if DEBUG
+        .onAppear { DebugRoute.openIfRequested(router) }
+        #endif
+    }
+
+    @ViewBuilder
+    private func destination(_ route: Route) -> some View {
+        switch route {
+        case .check:
+            #if DEBUG
+            CheckTextView(initialText: UserDefaults.standard.string(forKey: "checkText") ?? "",
+                          autoRun: UserDefaults.standard.string(forKey: "checkText") != nil)
+            #else
+            CheckTextView()
+            #endif
+        case .incoming(let id): IncomingView(itemID: id)
+        case .helper: HelperView()
+        case .draft: DraftView(kind: .myself)
+        case .resources: ResourcesView()
+        default: Color.clear  // later tasks
+        }
     }
 }
+
+#if DEBUG
+/// Simulator check only: `-openRoute check|helper|draft|resources|incoming`.
+/// `incoming` opens the most recent pending item; `-checkText "<text>"` prefills and runs Check text.
+enum DebugRoute {
+    @MainActor
+    static func openIfRequested(_ router: AppRouter) {
+        let d = UserDefaults.standard
+        guard router.path.isEmpty, let r = d.string(forKey: "openRoute") else { return }
+        switch r {
+        case "check": router.path = [.check]
+        case "helper": router.path = [.helper]
+        case "draft": router.path = [.draft]
+        case "resources": router.path = [.resources]
+        case "incoming":
+            if let i = AppStore.shared.pendingIncoming.values.max(by: { $0.created < $1.created }) {
+                router.path = [.incoming(i.id)]
+            }
+        default: break
+        }
+    }
+}
+#endif

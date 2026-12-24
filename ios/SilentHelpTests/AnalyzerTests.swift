@@ -141,3 +141,92 @@ final class AnalyzerTests: XCTestCase {
         XCTAssertEqual(store.events.first?.source, .friend)
     }
 }
+
+final class TestClock: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _now: Date
+    init(_ d: Date) { _now = d }
+    var now: Date { get { lock.withLock { _now } } set { lock.withLock { _now = newValue } } }
+}
+
+@MainActor
+final class AnalyzerFollowUpTests: XCTestCase {
+    var base: URL!
+    var store: AppStore!
+    var notifier: FakeNotifier!
+
+    override func setUp() async throws {
+        base = FileManager.default.temporaryDirectory.appendingPathComponent("analyzer2-\(UUID().uuidString)")
+        store = AppStore(baseDirectory: base)
+        notifier = FakeNotifier()
+    }
+    override func tearDown() async throws { try? FileManager.default.removeItem(at: base) }
+
+    func makeAnalyzer(_ deep: DeepChecking?, trend: JokeTrend? = nil) -> Analyzer {
+        Analyzer(store: store, history: store.senderHistory, trend: trend ?? store.jokeTrend, deep: deep, notifier: notifier)
+    }
+
+    func testAnonymousSendersDoNotSuppressEachOther() async {
+        let a = makeAnalyzer(nil)
+        let first = await a.analyzeIncoming(text: "i want to kms", sender: nil)
+        let second = await a.analyzeIncoming(text: "i want to kms", sender: "  ")
+        XCTAssertEqual([first, second], [.urgent, .urgent])
+        XCTAssertEqual(notifier.posts.count, 2)
+        XCTAssertEqual(store.pendingIncoming.count, 2, "anonymous messages always get their own item")
+        XCTAssertNotEqual(notifier.posts[0].itemID, notifier.posts[1].itemID)
+    }
+
+    func testOnePendingItemPerSender() async {
+        let a = makeAnalyzer(nil)
+        _ = await a.analyzeIncoming(text: "i want to kms", sender: "Sam")
+        _ = await a.analyzeIncoming(text: "i want to kms", sender: "Alex")
+        _ = await a.analyzeIncoming(text: "i want to die tonight", sender: "Sam")
+        let sam = store.pendingIncoming.values.filter { $0.sender == "Sam" }
+        XCTAssertEqual(sam.count, 1)
+        XCTAssertEqual(sam.first?.text, "i want to die tonight")
+        XCTAssertFalse(store.pendingIncoming.values.contains { $0.text == "i want to kms" && $0.sender == "Sam" },
+                       "previous text is purged")
+        XCTAssertEqual(store.pendingIncoming.values.filter { $0.sender == "Alex" }.count, 1)
+        XCTAssertEqual(store.pendingIncoming.count, 2)
+        // Every notification posted for Sam opens the live item.
+        for p in notifier.posts where p.sender == "Sam" {
+            XCTAssertNotNil(store.pendingIncoming[p.itemID])
+        }
+    }
+
+    func testModelZeroOnJokeStillRecordsTrend() async {
+        let clock = TestClock(Date(timeIntervalSince1970: 1_800_000_000))
+        let trend = JokeTrend(store: base.appendingPathComponent("jokes-test.json"), now: { clock.now })
+        let deep = FakeDeep(0)
+        let a = makeAnalyzer(deep, trend: trend)
+        XCTAssertTrue(Detector.scan("kms this test 💀").isJoke)
+        for day in 0..<5 {
+            clock.now = Date(timeIntervalSince1970: 1_800_000_000 + Double(day) * 86400)
+            _ = await a.analyzeIncoming(text: "kms this test 💀", sender: "Sam")
+        }
+        XCTAssertGreaterThan(deep.calls, 0, "deep check consulted and answered 0")
+        XCTAssertTrue(store.events.allSatisfy { $0.level == 0 })
+        // 5 joke days were recorded even though the model said 0 → check-in now due.
+        XCTAssertEqual(notifier.posts.last?.alert, .checkIn)
+    }
+
+    func testCooldownSameLevelBlockedHigherBreaksThrough() async {
+        let a = makeAnalyzer(FakeDeep(2))
+        let g1 = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        let g2 = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        let u = await a.analyzeIncoming(text: "i want to kms", sender: "Sam")
+        XCTAssertEqual([g1, g2, u], [.gentle, .gentle, .urgent])
+        XCTAssertEqual(notifier.posts.map(\.alert), [.gentle, .urgent], "repeat at same level is held back")
+    }
+
+    func testNoClaimForNoneAlert() async {
+        // Rules say 2 (no real-risk signal); the model lowers it to 1 → alert .none.
+        let a = makeAnalyzer(FakeDeep(1))
+        let alert = await a.analyzeIncoming(text: "i am so stressed", sender: "Sam")
+        XCTAssertEqual(alert, .none)
+        XCTAssertEqual(store.events.last?.level, 1)
+        XCTAssertTrue(notifier.posts.isEmpty)
+        // Had the .none message claimed (at level 1), a level-0 claim would be refused.
+        XCTAssertTrue(store.senderHistory.claimNotification("Sam", level: 0))
+    }
+}

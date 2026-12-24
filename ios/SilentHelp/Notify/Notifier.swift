@@ -72,9 +72,16 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, Se
         [.banner, .list, .sound]
     }
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        guard let s = response.notification.request.content.userInfo[NotificationKeys.itemID] as? String,
-              let id = UUID(uuidString: s) else { return }
-        await MainActor.run { AppRouter.shared.path = [.incoming(id)] }
+    /// Completion-handler form on purpose: the `async` form completes off the main thread, and
+    /// UIKit then asserts in its state-restoration snapshot (crashed on a real banner tap).
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let id = (response.notification.request.content.userInfo[NotificationKeys.itemID] as? String)
+            .flatMap(UUID.init(uuidString:))
+        nonisolated(unsafe) let done = completionHandler
+        Task { @MainActor in
+            if let id { AppRouter.shared.path = [.incoming(id)] }
+            done()
+        }
     }
 }

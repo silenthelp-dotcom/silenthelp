@@ -14,7 +14,7 @@ targets:
   SilentHelp:
     type: application
     platform: iOS
-    sources: [SilentHelp/App, SilentHelp/Data, SilentHelp/Design, SilentHelp/Resources, SilentHelp/Analysis, SilentHelp/Intent, SilentHelp/Notify]
+    sources: [SilentHelp/App, SilentHelp/Data, SilentHelp/Design, SilentHelp/Resources, SilentHelp/Analysis, SilentHelp/Intent, SilentHelp/Notify, SilentHelp/Screens]
     dependencies:
       - package: SilentHelpCore
       - target: SilentHelpKeyboard

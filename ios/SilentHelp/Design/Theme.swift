@@ -4,6 +4,8 @@ enum Theme {
     static let black = Color(red: 0, green: 0, blue: 0)
     static let blue = Color(red: 0, green: 122 / 255, blue: 1)
     static let kicker = Color(red: 0x7a / 255, green: 0x93 / 255, blue: 0xad / 255)
+    /// Readable blue for text on blue-tinted glass (#007aff itself is too dark there).
+    static let blueText = Color(red: 0x7f / 255, green: 0xbf / 255, blue: 1)
     static let urgent = Color(red: 1, green: 0x6b / 255, blue: 0x6b / 255)
     static let secondary = Color.white.opacity(0.6)
 
