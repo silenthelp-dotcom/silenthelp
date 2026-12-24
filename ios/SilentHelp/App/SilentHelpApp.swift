@@ -41,6 +41,7 @@ struct SilentHelpApp: App {
             guard phase == .active else { return }
             let store = AppStore.shared
             store.reloadIfNeeded()
+            store.rollWeekIfNeeded()
             store.purgeExpired()
             store.senderHistory.sweep()
             // Foreground only: background intent launches never reach .active.

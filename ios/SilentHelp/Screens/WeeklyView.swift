@@ -9,6 +9,7 @@ struct WeeklyView: View {
     @State private var newGoal = ""
     @State private var editing: String?
     @State private var editText = ""
+    @State private var renameError = false
     @State private var showShareChoice = false
     @State private var composing = false
     @State private var sharing = false
@@ -94,6 +95,7 @@ struct WeeklyView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Goals (up to 3)").kickerStyle()
                 ForEach(plan.goals, id: \.self) { g in
+                  VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 10) {
                         if editing == g {
                             TextField("", text: $editText)
@@ -106,7 +108,10 @@ struct WeeklyView: View {
                         } else {
                             Text(g).font(Theme.font(16)).foregroundStyle(.white)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            Button { editing = g; editText = g; focused = true } label: {
+                            Button {
+                                editing = g; editText = g; renameError = false
+                                DispatchQueue.main.async { focused = true }
+                            } label: {
                                 Image(systemName: "pencil").frame(width: 44, height: 44)
                             }
                             .accessibilityLabel("Rename \(g)")
@@ -118,6 +123,11 @@ struct WeeklyView: View {
                     }
                     .foregroundStyle(Theme.secondary)
                     .frame(minHeight: 44)
+                    if editing == g && renameError {
+                        Text("That name is empty or already used.")
+                            .font(Theme.font(13)).foregroundStyle(Theme.urgent)
+                    }
+                  }
                 }
                 HStack(spacing: 10) {
                     TextField("", text: $newGoal,
@@ -146,7 +156,8 @@ struct WeeklyView: View {
     }
 
     private func commitRename(_ old: String) {
-        _ = store.weekly.renameGoal(old, to: editText)
+        guard store.weekly.renameGoal(old, to: editText) else { renameError = true; return }
+        renameError = false
         editing = nil
         focused = false
         store.save()

@@ -147,6 +147,7 @@ final class AppStore {
                 settings = s.settings; events = s.events; weekly = s.weekly
                 pendingIncoming = disk
             }
+            weekly.normalize()
             loadError = nil; loadErrorIsQuarantine = false
         } catch {
             quarantineCorrupt()
@@ -184,6 +185,15 @@ final class AppStore {
     func reloadIfNeeded() {
         guard readFailed else { return }
         load()
+    }
+
+    /// Starts a new care week when `now` is past the stored week (goals kept, marks and note reset)
+    /// and persists it. Called at launch and on foreground so every reader sees the current week.
+    func rollWeekIfNeeded() {
+        let next = weekly.rolledOver(now: now())
+        guard next.weekStart != weekly.weekStart else { return }
+        weekly = next
+        save()
     }
 
     func save() {

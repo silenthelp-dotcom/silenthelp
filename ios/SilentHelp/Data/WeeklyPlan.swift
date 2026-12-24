@@ -62,6 +62,8 @@ struct WeeklyPlan: Codable {
         return (0..<Self.days).contains(d) ? d : nil
     }
 
+    /// Note: a legacy store whose weekStart was a Sunday (older locale-based `empty`) is simply treated
+    /// as the week it falls in; no migration (no real data yet).
     /// A fresh week when `now` is in a later week than `weekStart`; otherwise self.
     /// The old week's marks and note are discarded; the goals are carried over because
     /// they are the standing care plan, not that week's results.
@@ -82,7 +84,11 @@ struct WeeklyPlan: Codable {
         return m
     }
 
+    /// Drops duplicate/blank goals and any beyond the cap, and rebuilds marks (7 per goal).
     mutating func normalize() {
+        var seen = Set<String>()
+        goals = goals.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty && seen.insert($0).inserted }
+        goals = Array(goals.prefix(Self.maxGoals))
         var out: [String: [DayMark]] = [:]
         for g in goals { out[g] = marksFor(g) }
         marks = out

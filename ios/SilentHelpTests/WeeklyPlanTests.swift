@@ -113,4 +113,26 @@ final class WeeklyPlanTests: XCTestCase {
         Proud of Monday.
         """)
     }
+
+    func testDSTSpringForwardSundayToMonday() {
+        var ny = Calendar(identifier: .gregorian)
+        ny.timeZone = TimeZone(identifier: "America/New_York")!
+        ny.firstWeekday = 2
+        func d(_ m: Int, _ day: Int, _ h: Int) -> Date { ny.date(from: DateComponents(year: 2026, month: m, day: day, hour: h))! }
+        // DST starts Sun 2026-03-08; week of Mon 03-02.
+        let p = WeeklyPlan.empty(now: d(3, 4, 12), calendar: ny)
+        XCTAssertEqual(p.weekStart, ny.startOfDay(for: d(3, 2, 12)))
+        XCTAssertEqual(p.todayIndex(now: d(3, 8, 23), calendar: ny), 6)
+        XCTAssertEqual(p.rolledOver(now: d(3, 8, 23), calendar: ny).weekStart, p.weekStart)
+        let n = p.rolledOver(now: d(3, 9, 0), calendar: ny)
+        XCTAssertEqual(n.weekStart, ny.startOfDay(for: d(3, 9, 12)))
+        XCTAssertEqual(n.todayIndex(now: d(3, 9, 0), calendar: ny), 0)
+    }
+
+    func testNormalizeDedupesAndCaps() {
+        var p = WeeklyPlan(goals: ["a", "a", "b", "c", "d"], marks: [:], note: "", weekStart: wed)
+        p.normalize()
+        XCTAssertEqual(p.goals, ["a", "b", "c"])
+        XCTAssertEqual(p.marks.count, 3)
+    }
 }
