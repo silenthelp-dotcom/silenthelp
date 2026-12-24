@@ -23,6 +23,7 @@ enum CareKind: CaseIterable {
 
 /// Builds external directory-search links only. Nothing here touches the network.
 enum CareSearch {
+    static let maxPlaceLength = 100
     static let disclaimer = "This builds a search. It doesn't verify therapists or openings."
 
     static let questionsToAsk = [
@@ -34,14 +35,15 @@ enum CareSearch {
         "What does a first session look like?",
     ]
 
-    static func links(place: String, kind: CareKind) -> [(title: String, url: URL)] {
-        let trimmed = place.trimmingCharacters(in: .whitespacesAndNewlines)
+    static func links(place: String, kind: CareKind) -> [(title: String, note: String, url: URL)] {
+        let trimmed = String(place.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maxPlaceLength))
         guard !trimmed.isEmpty else { return [] }
         let q = encode(trimmed)
 
-        var out: [(title: String, url: URL)] = []
-        if let u = URL(string: "https://findtreatment.gov/locator?sAddr=\(q)") {
-            out.append(("FindTreatment.gov", u))
+        var out: [(title: String, note: String, url: URL)] = []
+        // The locator ignores an sAddr query, so link to it plainly and say so.
+        if let u = URL(string: "https://findtreatment.gov/locator") {
+            out.append(("FindTreatment.gov", "National locator \u{2014} enter your location there", u))
         }
 
         let pt: String
@@ -52,10 +54,10 @@ enum CareSearch {
         }
         // No adolescent filter: the one tried (?category=teen) 404s on the ZIP path form and no other
         // filter parameter could be confirmed. The kind steers the Apple Maps query instead.
-        if let u = URL(string: pt) { out.append(("Psychology Today", u)) }
+        if let u = URL(string: pt) { out.append(("Psychology Today", "US listings near \(trimmed)", u)) }
 
         if let u = URL(string: "maps://?q=\(encode(kind.mapsQuery))&near=\(q)") {
-            out.append(("Apple Maps", u))
+            out.append(("Apple Maps", "Nearby on Apple Maps", u))
         }
         return out
     }

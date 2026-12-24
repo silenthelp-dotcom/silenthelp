@@ -7,7 +7,7 @@ struct CareView: View {
     @State private var kind: CareKind = .adolescents
     @FocusState private var focused: Bool
 
-    private var links: [(title: String, url: URL)] { CareSearch.links(place: place, kind: kind) }
+    private var links: [(title: String, note: String, url: URL)] { CareSearch.links(place: place, kind: kind) }
 
     var body: some View {
         ScreenScaffold(title: "Find care") {
@@ -35,15 +35,20 @@ struct CareView: View {
             }
             .fadeUp(index: 2)
 
+            if kind == .adolescents {
+                Text("Teen focus applies to the Apple Maps search.")
+                    .font(Theme.font(13)).foregroundStyle(Theme.secondary)
+            }
+
             GlassCard {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("City, state or ZIP code").kickerStyle()
                     TextField("", text: $place, prompt: Text("Aurora, Illinois").foregroundStyle(Theme.secondary))
                         .font(Theme.font(17)).foregroundStyle(.white)
-                        .textContentType(.postalCode)
                         .submitLabel(.done)
                         .focused($focused)
                         .onSubmit { focused = false }
+                        .onChange(of: place) { _, v in if v.count > CareSearch.maxPlaceLength { place = String(v.prefix(CareSearch.maxPlaceLength)) } }
                         .frame(minHeight: 36)
                     Text("Your place stays on this phone until you open a search.")
                         .font(Theme.font(13)).foregroundStyle(Theme.secondary)
@@ -53,13 +58,13 @@ struct CareView: View {
 
             if !links.isEmpty {
                 VStack(spacing: 10) {
-                    ForEach(links, id: \.title) { link in
+                    ForEach(links, id: \.url) { link in
                         Button { openURL(link.url) } label: {
                             GlassCard(radius: 24) {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(link.title).font(Theme.font(17, weight: .medium)).foregroundStyle(.white)
-                                        Text(link.url.host ?? "Apple Maps").font(Theme.font(13)).foregroundStyle(Theme.secondary)
+                                        Text(link.note).font(Theme.font(13)).foregroundStyle(Theme.secondary)
                                     }
                                     Spacer()
                                     Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold))
@@ -73,7 +78,7 @@ struct CareView: View {
             }
 
             Text(CareSearch.disclaimer).font(Theme.font(14, weight: .medium)).foregroundStyle(.white)
-            Text("Listings and openings can be outdated. Insurance and age eligibility vary. Search providers receive location queries.")
+            Text("Listings and openings can be outdated. Insurance and age eligibility vary. Search providers receive location queries. Listings are US-only.")
                 .font(Theme.font(13)).foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -89,9 +94,15 @@ struct CareView: View {
                 }
             }
 
-            Text("In a crisis? Call or text 988.")
-                .font(Theme.font(14, weight: .medium)).foregroundStyle(Theme.urgent)
-                .frame(maxWidth: .infinity, alignment: .center).padding(.top, 4)
+            VStack(spacing: 10) {
+                Text("In a crisis? Call or text 988.")
+                    .font(Theme.font(14, weight: .medium)).foregroundStyle(Theme.urgent)
+                HStack(spacing: 10) {
+                    GlassButton(title: "Call 988", systemImage: "phone.fill") { openURL(Links.call988) }
+                    GlassButton(title: "Text 988", systemImage: "message.fill") { openURL(Links.text988) }
+                }
+            }
+            .frame(maxWidth: .infinity).padding(.top, 4)
         }
     }
 }
