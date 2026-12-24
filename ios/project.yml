@@ -14,7 +14,7 @@ targets:
   SilentHelp:
     type: application
     platform: iOS
-    sources: [SilentHelp/App, SilentHelp/Design, SilentHelp/Resources]
+    sources: [SilentHelp/App, SilentHelp/Data, SilentHelp/Design, SilentHelp/Resources]
     dependencies:
       - package: SilentHelpCore
       - target: SilentHelpKeyboard
@@ -31,6 +31,17 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
+  SilentHelpTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [SilentHelpTests]
+    dependencies:
+      - target: SilentHelp
+      - package: SilentHelpCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app.tests
+        GENERATE_INFOPLIST_FILE: YES
   SilentHelpKeyboard:
     type: app-extension
     platform: iOS
@@ -58,3 +69,5 @@ schemes:
     build:
       targets:
         SilentHelp: all
+    test:
+      targets: [SilentHelpTests]
