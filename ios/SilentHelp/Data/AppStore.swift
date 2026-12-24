@@ -28,7 +28,7 @@ struct Settings: Codable {
     init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         smarterChecks = try c.decodeIfPresent(Bool.self, forKey: .smarterChecks) ?? false
-        notifyStyle = try c.decodeIfPresent(NotifyStyle.self, forKey: .notifyStyle) ?? .gentle
+        notifyStyle = (try? c.decodeIfPresent(NotifyStyle.self, forKey: .notifyStyle)) ?? .gentle
         trustedContact = try c.decodeIfPresent(String.self, forKey: .trustedContact)
         lastIntentRun = try c.decodeIfPresent(Date.self, forKey: .lastIntentRun)
         userName = try c.decodeIfPresent(String.self, forKey: .userName)
@@ -97,6 +97,9 @@ final class AppStore {
     /// Short reason, no content. Non-nil while the store is unreadable, was reset after
     /// corruption, or a write failed.
     private(set) var loadError: String?
+    /// Encoded settings/weekly at the moment a read failed, to detect in-memory changes during the outage.
+    @ObservationIgnored private var outageBaseline: (settings: Data, weekly: Data)?
+    @ObservationIgnored private var loadErrorIsQuarantine = false
 
     private struct Snapshot: Codable {
         var settings: Settings
@@ -120,14 +123,30 @@ final class AppStore {
         guard FileManager.default.fileExists(atPath: storeURL.path) else { readFailed = false; return }
         let data: Data
         do { data = try Data(contentsOf: storeURL) } catch {
-            readFailed = true; loadError = "Could not read saved data (it may be locked)."; return
+            if !readFailed { outageBaseline = (enc(settings), enc(weekly)) }
+            readFailed = true; loadErrorIsQuarantine = false; loadError = "Could not read saved data (it may be locked)."; return
         }
+        let recovering = readFailed
         readFailed = false
         do {
             let s = try JSONDecoder().decode(Snapshot.self, from: data)
-            settings = s.settings; events = s.events; weekly = s.weekly
-            pendingIncoming = Dictionary(uniqueKeysWithValues: s.pendingIncoming.map { ($0.id, $0) })
-            loadError = nil
+            let disk = Dictionary(s.pendingIncoming.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+            if recovering {
+                // Merge what was recorded in memory during the outage with what is on disk.
+                var byId = Dictionary(s.events.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+                for e in events { byId[e.id] = e }
+                events = byId.values.sorted { $0.date < $1.date }
+                pendingIncoming = disk.merging(pendingIncoming) { _, mem in mem }
+                if let b = outageBaseline {
+                    if enc(settings) == b.settings { settings = s.settings }
+                    if enc(weekly) == b.weekly { weekly = s.weekly }
+                } else { settings = s.settings; weekly = s.weekly }
+                outageBaseline = nil
+            } else {
+                settings = s.settings; events = s.events; weekly = s.weekly
+                pendingIncoming = disk
+            }
+            loadError = nil; loadErrorIsQuarantine = false
         } catch {
             quarantineCorrupt()
         }
@@ -136,18 +155,19 @@ final class AppStore {
     /// Renames an undecodable store aside (still protected, excluded from backup) and starts fresh.
     private func quarantineCorrupt() {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyyMMdd-HHmmss"
+        f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyyMMdd-HHmmss-SSS"
         let dest = storeURL.deletingLastPathComponent()
-            .appendingPathComponent("store.corrupt-\(f.string(from: now())).json")
-        try? FileManager.default.removeItem(at: dest)
+            .appendingPathComponent("store.corrupt-\(f.string(from: now()))-\(UUID().uuidString.prefix(6)).json")
         if (try? FileManager.default.moveItem(at: storeURL, to: dest)) != nil {
             applyFileAttributes(dest)
-            loadError = "Saved data was damaged and was set aside; starting fresh."
+            loadError = "Saved data was damaged and was set aside; starting fresh."; loadErrorIsQuarantine = true
         } else {
             readFailed = true  // cannot safely replace it
             loadError = "Saved data is damaged and could not be set aside."
         }
     }
+
+    private func enc<T: Encodable>(_ v: T) -> Data { (try? { let e = JSONEncoder(); e.outputFormatting = .sortedKeys; return try e.encode(v) }()) ?? Data() }
 
     private func applyFileAttributes(_ url: URL) {
         var u = url
@@ -180,6 +200,7 @@ final class AppStore {
         #endif
         do { try data.write(to: storeURL, options: opts) } catch { loadError = "Could not save."; return }
         applyFileAttributes(storeURL)
+        if !loadErrorIsQuarantine { loadError = nil }
     }
 
     func record(_ e: MomentEvent) {

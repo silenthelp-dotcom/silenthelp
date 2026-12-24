@@ -66,16 +66,24 @@ final class AppStoreTests: XCTestCase {
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         let s = makeStore()
         XCTAssertNotNil(s.loadError)
-        s.record(MomentEvent(id: UUID(), date: clock, source: .voice, subject: nil, level: 1, category: nil, isJoke: false))
+        let memEvent = MomentEvent(id: UUID(), date: clock, source: .voice, subject: nil, level: 1, category: nil, isJoke: false)
+        s.record(memEvent)
+        s.settings.userName = "Mem"
         var isDir: ObjCBool = false
         XCTAssertTrue(FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir))
         XCTAssertTrue(isDir.boolValue)
-        // Recovery: file becomes readable (valid store), reloadIfNeeded picks it up.
+        // Recovery: file becomes readable with its own event + weekly note.
         try FileManager.default.removeItem(at: url)
-        let other = makeStore(); other.settings.userName = "Z"; other.save()
+        let diskEvent = MomentEvent(id: UUID(), date: clock.addingTimeInterval(-60), source: .friend, subject: "Sam", level: 2, category: nil, isJoke: false)
+        let other = makeStore(); other.record(diskEvent); other.settings.userName = "Disk"; other.weekly.note = "disk note"; other.save()
         s.reloadIfNeeded()
         XCTAssertNil(s.loadError)
-        XCTAssertEqual(s.settings.userName, "Z")
+        XCTAssertEqual(Set(s.events.map(\.id)), [memEvent.id, diskEvent.id])
+        XCTAssertEqual(s.events.first?.id, diskEvent.id)
+        XCTAssertEqual(s.settings.userName, "Mem")
+        XCTAssertEqual(s.weekly.note, "disk note")
+        s.save()
+        XCTAssertEqual(makeStore().events.count, 2)
     }
 
     func testCorruptStoreIsQuarantinedAndWiped() throws {
@@ -89,6 +97,18 @@ final class AppStoreTests: XCTestCase {
         XCTAssertEqual(makeStore().events.count, 1)
         s.wipeEverything()
         XCTAssertFalse(try FileManager.default.contentsOfDirectory(atPath: base.path).contains { $0.hasPrefix("store.corrupt-") })
+    }
+
+    func testStoredSilentStyleDoesNotQuarantine() throws {
+        let s = makeStore(); s.settings.userName = "A"; s.save()
+        let url = base.appendingPathComponent("store.json")
+        let raw = try String(contentsOf: url, encoding: .utf8).replacingOccurrences(of: "\"gentle\"", with: "\"silent\"")
+        XCTAssertTrue(raw.contains("silent"))
+        try raw.write(to: url, atomically: true, encoding: .utf8)
+        let s2 = makeStore()
+        XCTAssertNil(s2.loadError)
+        XCTAssertEqual(s2.settings.userName, "A")
+        XCTAssertEqual(s2.settings.notifyStyle, .gentle)
     }
 
     func testCloseIncomingStripsHits() {
