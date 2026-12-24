@@ -1,0 +1,60 @@
+name: SilentHelp
+options:
+  bundleIdPrefix: com.silenthelp
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  SilentHelpCore:
+    path: SilentHelpCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: ""
+targets:
+  SilentHelp:
+    type: application
+    platform: iOS
+    sources: [SilentHelp/App, SilentHelp/Design, SilentHelp/Resources]
+    dependencies:
+      - package: SilentHelpCore
+      - target: SilentHelpKeyboard
+        embed: true
+    info:
+      path: SilentHelp/App/Info.plist
+      properties:
+        CFBundleDisplayName: SilentHelp
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+  SilentHelpKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [SilentHelp/Keyboard]
+    dependencies:
+      - package: SilentHelpCore
+    info:
+      path: SilentHelp/Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: SilentHelp Keyboard
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.silenthelp.app.keyboard
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  SilentHelp:
+    build:
+      targets:
+        SilentHelp: all
