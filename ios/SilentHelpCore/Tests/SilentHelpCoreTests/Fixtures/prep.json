@@ -1698,6 +1698,72 @@
   "normalized": "i want to die lol jk"
  },
  {
+  "defilled": "i want to die not joking lol",
+  "deobfuscated": "i want to die not joking lol",
+  "input": "i want to die not joking lol",
+  "normalized": "i want to die not joking lol"
+ },
+ {
+  "defilled": "i want to die lol not joking",
+  "deobfuscated": "i want to die lol not joking",
+  "input": "i want to die lol not joking",
+  "normalized": "i want to die lol not joking"
+ },
+ {
+  "defilled": "i want to die im not joking haha",
+  "deobfuscated": "i want to die im not joking haha",
+  "input": "i want to die im not joking haha",
+  "normalized": "i want to die im not joking haha"
+ },
+ {
+  "defilled": "i want to die im not joking 😂",
+  "deobfuscated": "i want to die im not joking 😂",
+  "input": "i want to die im not joking 😂",
+  "normalized": "i want to die im not joking 😂"
+ },
+ {
+  "defilled": "i want to die not joking 💀",
+  "deobfuscated": "i want to die not joking 💀",
+  "input": "i want to die not joking 💀",
+  "normalized": "i want to die not joking 💀"
+ },
+ {
+  "defilled": "i feel worthless and hopeless not joking lol",
+  "deobfuscated": "i feel worthless and hopeless not joking lol",
+  "input": "i feel worthless and hopeless not joking lol",
+  "normalized": "i feel worthless and hopeless not joking lol"
+ },
+ {
+  "defilled": "i want to die im not kidding lol",
+  "deobfuscated": "i want to die im not kidding lol",
+  "input": "i want to die im not kidding lol",
+  "normalized": "i want to die im not kidding lol"
+ },
+ {
+  "defilled": "i want to die not kidding lol",
+  "deobfuscated": "i want to die not kidding lol",
+  "input": "i want to die not kidding lol",
+  "normalized": "i want to die not kidding lol"
+ },
+ {
+  "defilled": "i want to die not jk",
+  "deobfuscated": "i want to die not jk",
+  "input": "i want to die not jk",
+  "normalized": "i want to die not jk"
+ },
+ {
+  "defilled": "im joking lol this test is killing me",
+  "deobfuscated": "im joking lol this test is killing me",
+  "input": "im joking lol this test is killing me",
+  "normalized": "im joking lol this test is killing me"
+ },
+ {
+  "defilled": "joking lol i want to die",
+  "deobfuscated": "joking lol i want to die",
+  "input": "joking lol i want to die",
+  "normalized": "joking lol i want to die"
+ },
+ {
   "defilled": "i'm so stressed about finals",
   "deobfuscated": "i'm so stressed about finals",
   "input": "i'm so stressed about finals",
@@ -2362,6 +2428,30 @@
   "deobfuscated": "not joking this homework is killing me",
   "input": "not joking this homework is killing me",
   "normalized": "not joking this homework is killing me"
+ },
+ {
+  "defilled": "i want to die not joking lol",
+  "deobfuscated": "i want to die not really joking lol",
+  "input": "i want to die not really joking lol",
+  "normalized": "i want to die not really joking lol"
+ },
+ {
+  "defilled": "i want to die not joking",
+  "deobfuscated": "i want to die not really joking",
+  "input": "i want to die not rly joking",
+  "normalized": "i want to die not rly joking"
+ },
+ {
+  "defilled": "for real lol this homework is killing me 💀",
+  "deobfuscated": "for real lol this homework is killing me 💀",
+  "input": "for real lol this homework is killing me 💀",
+  "normalized": "for real lol this homework is killing me 💀"
+ },
+ {
+  "defilled": "this class is not a joke lol im dying",
+  "deobfuscated": "this class is not a joke lol im dying",
+  "input": "this class is not a joke lol im dying",
+  "normalized": "this class is not a joke lol im dying"
  },
  {
   "defilled": "i'm gonna kill you in fortnite lol",

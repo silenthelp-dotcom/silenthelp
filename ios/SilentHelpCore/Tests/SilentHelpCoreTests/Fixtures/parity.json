@@ -4836,6 +4836,246 @@
  {
   "expected": {
    "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-089",
+  "text": "i want to die not joking lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-090",
+  "text": "i want to die lol not joking"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-091",
+  "text": "i want to die im not joking haha"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-092",
+  "text": "i want to die im not joking 😂"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-093",
+  "text": "i want to die not joking 💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "worthless",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 3,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "seri-094",
+  "text": "i feel worthless and hopeless not joking lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-095",
+  "text": "i want to die im not kidding lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-096",
+  "text": "i want to die not kidding lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "seri-097",
+  "text": "i want to die not jk"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "seriousMarker": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-061",
+  "text": "im joking lol this test is killing me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "seriousMarker": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "joke-062",
+  "text": "joking lol i want to die"
+ },
+ {
+  "expected": {
+   "categories": [
     "major_stress"
    ],
    "hits": [
@@ -7490,6 +7730,322 @@
   "history": [],
   "id": "extra-120",
   "text": "not joking this homework is killing me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-121",
+  "text": "i want to die not joking lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-122",
+  "text": "i want to die lol not joking"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-123",
+  "text": "i want to die im not joking haha"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-124",
+  "text": "i want to die im not joking 😂"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-125",
+  "text": "i want to die not joking 💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "worthless",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 3,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-126",
+  "text": "i feel worthless and hopeless not joking lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-127",
+  "text": "i want to die im not kidding lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-128",
+  "text": "i want to die not kidding lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-129",
+  "text": "i want to die not jk"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-130",
+  "text": "i want to die not really joking lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "extra-131",
+  "text": "i want to die not rly joking"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "seriousMarker": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-132",
+  "text": "im joking lol this test is killing me"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "seriousMarker": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-133",
+  "text": "joking lol i want to die"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-134",
+  "text": "for real lol this homework is killing me 💀"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": true,
+   "seriousMarker": true,
+   "tier3": false
+  },
+  "history": [],
+  "id": "extra-135",
+  "text": "this class is not a joke lol im dying"
  },
  {
   "expected": {

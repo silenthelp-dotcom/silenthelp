@@ -58,7 +58,10 @@ public enum KeywordScan {
         let t = PyText(text)
 
         let benign = t.spans(d.benign)
-        let laughSpans = t.spans(d.laugh)
+        // An explicit "not joking / for real" marker anywhere wins over every
+        // laugh marker: no hyperbole drop, no fuzzy skip, not joking.
+        let seriousMarker = Py.matches(d.seriousMarker, text)
+        let laughSpans = seriousMarker ? [] : t.spans(d.laugh)
         let alwaysSeriousText = Py.matches(d.alwaysSerious, text)
 
         let threatM = d.receivedThreat.firstMatch(in: text, range: t.full)
@@ -335,7 +338,7 @@ final class ScanData: @unchecked Sendable {
     }
 
     let levels: [Level]
-    let benign, laugh, receivedThreat, alwaysSerious, selfAttrib, mundane, innocentCompletion, wordRe: NSRegularExpression
+    let benign, laugh, seriousMarker, receivedThreat, alwaysSerious, selfAttrib, mundane, innocentCompletion, wordRe: NSRegularExpression
     let jokeRadius: Int
     let attribWindow: Int
     let hyperbole: Set<String>
@@ -370,6 +373,7 @@ final class ScanData: @unchecked Sendable {
         }
         benign = b.pattern("_BENIGN_RE")
         laugh = b.pattern("_LAUGH_RE")
+        seriousMarker = b.pattern("_SERIOUS_MARKER")
         receivedThreat = b.pattern("_RECEIVED_THREAT_RE")
         alwaysSerious = b.pattern("_ALWAYS_SERIOUS_RE")
         selfAttrib = b.pattern("_SELF_ATTRIB_RE")
