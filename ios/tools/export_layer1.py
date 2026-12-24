@@ -37,6 +37,59 @@ def _bump(k):
     TRANSLATED[k] = TRANSLATED.get(k, 0) + 1
 
 
+# Python's str-regex \w is exactly [\p{L}\p{N}_] (checked over all code points).
+# ICU's \w also takes marks (U+FE0F after an emoji is one), so ICU's \b sees no
+# boundary in "\u2764\ufe0fkms" where Python does. Spell the Python meaning out.
+_PYW = r"\p{L}\p{N}_"
+_OUTSIDE = {
+    "b": f"(?:(?<=[{_PYW}])(?![{_PYW}])|(?<![{_PYW}])(?=[{_PYW}]))",
+    "B": f"(?:(?<=[{_PYW}])(?=[{_PYW}])|(?<![{_PYW}])(?![{_PYW}]))",
+    "w": f"[{_PYW}]",
+    "W": f"[^{_PYW}]",
+}
+_INSIDE = {"w": _PYW, "W": f"[^{_PYW}]", "b": r"\x08"}
+
+
+def python_word_semantics(src: str) -> str:
+    r"""Rewrite \b \B \w \W to Python's meaning, and escape '[' / '&' inside a
+    class (ICU reads them as nested-set / intersection syntax, Python as literals)."""
+    out, i, in_cls, n = [], 0, False, len(src)
+    while i < n:
+        c = src[i]
+        if c == "\\" and i + 1 < n:
+            e = src[i + 1]
+            table = _INSIDE if in_cls else _OUTSIDE
+            if e in table:
+                out.append(table[e])
+                _bump(f"\\{e} -> Python word class")
+            else:
+                out.append(src[i:i + 2])
+            i += 2
+            continue
+        if in_cls:
+            if c == "]":
+                in_cls = False
+            elif c in "[&":
+                out.append("\\")
+            out.append(c)
+            i += 1
+            continue
+        if c == "[":
+            in_cls = True
+            out.append(c)
+            i += 1
+            if i < n and src[i] == "^":
+                out.append("^")
+                i += 1
+            if i < n and src[i] == "]":  # leading ']' is a literal in Python
+                out.append("\\]")
+                i += 1
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def convert_pattern(name: str, pat: re.Pattern) -> str:
     src = pat.pattern
     if _NAMED_GROUP.search(src):
@@ -48,6 +101,7 @@ def convert_pattern(name: str, pat: re.Pattern) -> str:
     for rx, what in _FORBIDDEN:
         if rx.search(src):
             raise SystemExit(f"{name}: unsupported construct for ICU: {what}")
+    src = python_word_semantics(src)
     flags = pat.flags
     prefix = ""
     if flags & re.IGNORECASE:
@@ -132,7 +186,54 @@ def emit_bundle():
         "system_words": sorted(layer1._SYSTEM_WORDS),
         "patterns": patterns,
         "pattern_replacements": tables,
+        "tables": emit_tables(),
     }
+
+
+# Module-level non-regex tables the Swift port reads (controller ruling R6).
+# Walked automatically so a new table in layer1/context_signals flows through.
+# Left out: loop leftovers, runtime counters, data exported under its own key,
+# and indexes Swift rebuilds deterministically from exported tables
+# (_SQUEEZED_VOCAB, _DELETE_INDEX, _DESPACED_DEL: list order never matters,
+# every reader sorts or takes a min).  _DESPACED_SQ is exported because it is
+# built with setdefault over dict insertion order.
+_TABLE_SKIP = {
+    "_w", "_b", "_d", "_ph", "_ws", "_k", "STATS", "_DB_FILES", "_DB_DIR", "_LEVELS",
+    "_DB_PHRASES", "_SYSTEM_WORDS", "_TYPO_GUARD", "_COMMON_WORDS",
+    "_SQUEEZED_VOCAB", "_DELETE_INDEX", "_DESPACED_DEL",
+}
+
+
+def _jsonable(name, v):
+    if isinstance(v, bool) or isinstance(v, (int, float, str)):
+        return v
+    if isinstance(v, (set, frozenset)):
+        return [_jsonable(name, x) for x in sorted(v)]
+    if isinstance(v, (list, tuple)):
+        return [_jsonable(name, x) for x in v]
+    if isinstance(v, dict):
+        if name == "_LEET":  # str.maketrans table: ord -> str
+            return {chr(k): x for k, x in sorted(v.items())}
+        return {str(k): _jsonable(name, x) for k, x in v.items()}
+    raise TypeError(type(v).__name__)
+
+
+def emit_tables():
+    out = {}
+    for mod in (layer1, context_signals):
+        for k, v in vars(mod).items():
+            if k.startswith("__") or k in _TABLE_SKIP or callable(v):
+                continue
+            if not isinstance(v, (bool, int, float, str, set, frozenset, list, tuple, dict)):
+                continue
+            try:
+                j = _jsonable(k, v)
+            except TypeError:
+                continue  # holds regexes / paths: not a plain table
+            if k in out:
+                raise SystemExit(f"duplicate table name {k}")
+            out[k] = j
+    return out
 
 
 def _history_strings(h):
@@ -165,6 +266,31 @@ def emit_parity():
     return fixtures
 
 
+# Hand-picked inputs that stress normalization beyond the parity texts.
+PREP_EXTRA = [
+    "\u2764\ufe0fkms", "kms\u2764\ufe0f", "i want to k\u200bms", "ΣΟΦΟΣ ΟΔΟΣ", "dïe sùicide ŞEN",
+    "ﬁnals ｋｍｓ", "i ran 5 kms", "ran 5.5km today", "it’s ok ´cause", "\t tab\x1c sep\u3000 x ",
+    "İstanbul", "k-i-l-l m-y-s-e-l-f", "s*icide", "k**l myself", "@jordan says hi", "@nym0re",
+    "h a v i n g a bad day", "#killmyself", "killmself", "selfarm tonite", "5th 10pm 3nd",
+    "i wanna unalive", "relapsed sh again", "ill b fine", "kyyyys", "depresssed and alon",
+    "i'll be gone 2nite", "he'll know", "imma head out", "won't", "😭😭 kms fr fr",
+]
+
+
+def emit_prep(fixtures):
+    """Python's text prep on every parity text (and history line) + PREP_EXTRA."""
+    seen, rows = set(), []
+    texts = [t for f in fixtures for t in [f["text"], *f["history"]]] + PREP_EXTRA
+    for t in texts:
+        if t in seen:
+            continue
+        seen.add(t)
+        n = layer1._normalize(t)
+        d = layer1._deobfuscate(n)
+        rows.append({"input": t, "normalized": n, "deobfuscated": d, "defilled": layer1._defill(d)})
+    return rows
+
+
 def _write(path, obj, **kw):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True, **kw) + "\n", encoding="utf-8")
@@ -175,11 +301,13 @@ def main():
     _write(RES_DIR / "layer1_bundle.json", bundle, separators=(",", ":"))
     fx = emit_parity()
     _write(FIX_DIR / "parity.json", fx, indent=1)
+    prep = emit_prep(fx)
+    _write(FIX_DIR / "prep.json", prep, indent=1)
     print(f"db roots: {len(bundle['db_phrases'])} phrases across {len(bundle['db'])} levels")
     print(f"patterns: {len(bundle['patterns'])}")
     print(f"system_words: {len(bundle['system_words'])} common_words: {len(bundle['common_words'])} "
           f"typo_guard: {len(bundle['typo_guard_words'])}")
-    print(f"fixtures: {len(fx)}")
+    print(f"fixtures: {len(fx)} prep rows: {len(prep)} tables: {len(bundle['tables'])}")
     print("translations:", TRANSLATED or "none")
 
 
