@@ -40,3 +40,17 @@ The export is byte-reproducible (it re-runs itself with `PYTHONHASHSEED=0`). It 
 `SilentHelpCore/Sources/SilentHelpCore/Resources/{layer1_bundle.json,system_words.txt}` and
 `SilentHelpCore/Tests/SilentHelpCoreTests/Fixtures/{parity,prep,raw}.json`; commit them together
 with the Python change.
+
+## Build flags (ios/project.yml, SilentHelp target)
+
+Both default to `YES`. Set one to `NO` when signing (e.g. a free personal team) rejects that
+capability, then re-run XcodeGen. Each flag picks the entitlements file
+`Entitlements/SilentHelp-HealthKit<HK>-TimeSensitive<TS>.entitlements` and a Swift condition.
+
+| Setting | Entitlement | Swift condition | When `NO` |
+|---|---|---|---|
+| `SILENTHELP_HEALTHKIT` | `com.apple.developer.healthkit` | `HEALTHKIT_YES` / `HEALTHKIT_NO` | No "Connect Apple Health"; CSV import stays |
+| `SILENTHELP_TIMESENSITIVE` | `com.apple.developer.usernotifications.time-sensitive` | `TIMESENSITIVE_YES` / `TIMESENSITIVE_NO` | Urgent alerts post as `.active` (may be held by Focus) |
+
+One-off override without editing the file:
+`xcodebuild ... SILENTHELP_HEALTHKIT=NO SILENTHELP_TIMESENSITIVE=NO`.

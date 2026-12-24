@@ -96,6 +96,20 @@ struct SetupView: View {
                     }
                 }
             }.fadeUp(index: 4)
+
+            GlassCard {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Focus and Sleep").kickerStyle()
+                    Text("Let urgent alerts through Focus and Sleep: open Settings → Focus, pick each Focus (Sleep too), tap Apps, and add SilentHelp.")
+                        .font(Theme.font(14)).foregroundStyle(Theme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Wording can differ slightly by iOS version.")
+                        .font(Theme.font(12)).foregroundStyle(Theme.secondary)
+                    GlassButton(title: "Open Settings", systemImage: "moon.fill") {
+                        if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                    }
+                }
+            }.fadeUp(index: 5)
         }
         .onAppear { opened = Date() }
     }

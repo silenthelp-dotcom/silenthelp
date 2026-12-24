@@ -50,11 +50,22 @@ final class Notifier: Notifying {
         content.sound = .default
         content.userInfo = [NotificationKeys.itemID: itemID.uuidString]
         content.threadIdentifier = "friend-check"
-        // Time-sensitive breaks through Focus when the app has the entitlement; without it
-        // (e.g. unsigned simulator builds) the system delivers it as `.active`.
-        content.interruptionLevel = alert == .urgent ? .timeSensitive : .active
+        content.interruptionLevel = Self.interruptionLevel(for: alert)
         let req = UNNotificationRequest(identifier: itemID.uuidString, content: content, trigger: nil)
         try? await UNUserNotificationCenter.current().add(req)
+    }
+
+    /// Built with the time-sensitive entitlement (SILENTHELP_TIMESENSITIVE=YES in project.yml).
+    #if TIMESENSITIVE_YES
+    nonisolated static let timeSensitiveEnabled = true
+    #else
+    nonisolated static let timeSensitiveEnabled = false
+    #endif
+
+    /// Urgent alerts are time-sensitive (they break through Focus / Sleep once the user allows
+    /// SilentHelp there) when built with the entitlement; everything else is `.active`.
+    nonisolated static func interruptionLevel(for alert: Alert) -> UNNotificationInterruptionLevel {
+        alert == .urgent && timeSensitiveEnabled ? .timeSensitive : .active
     }
 
     /// Full alerts, not provisional: provisional delivers quietly, which is wrong for urgent.

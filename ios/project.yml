@@ -54,8 +54,12 @@ targets:
         # capability: the entitlement file and the HEALTHKIT_* Swift flag follow it, the
         # Connect Apple Health button disappears and CSV import stays. Then re-run xcodegen.
         SILENTHELP_HEALTHKIT: YES
-        CODE_SIGN_ENTITLEMENTS: Entitlements/HealthKit-$(SILENTHELP_HEALTHKIT).entitlements
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) HEALTHKIT_$(SILENTHELP_HEALTHKIT)"
+        # Time-sensitive notifications (urgent alerts break through Focus / Sleep). Set to NO if
+        # signing rejects com.apple.developer.usernotifications.time-sensitive: urgent alerts are
+        # then posted as .active. Same mechanics as SILENTHELP_HEALTHKIT; see ios/README.md.
+        SILENTHELP_TIMESENSITIVE: YES
+        CODE_SIGN_ENTITLEMENTS: Entitlements/SilentHelp-HealthKit$(SILENTHELP_HEALTHKIT)-TimeSensitive$(SILENTHELP_TIMESENSITIVE).entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) HEALTHKIT_$(SILENTHELP_HEALTHKIT) TIMESENSITIVE_$(SILENTHELP_TIMESENSITIVE)"
   SilentHelpTests:
     type: bundle.unit-test
     platform: iOS

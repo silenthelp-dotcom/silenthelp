@@ -99,6 +99,12 @@ final class AnalyzerTests: XCTestCase {
                        "Sam might be going through something. Want help with what to say?")
     }
 
+    // T9
+    func testInterruptionLevel() {
+        XCTAssertEqual(Notifier.interruptionLevel(for: .urgent), Notifier.timeSensitiveEnabled ? .timeSensitive : .active)
+        for a in [Alert.gentle, .checkIn, .none] { XCTAssertEqual(Notifier.interruptionLevel(for: a), .active) }
+    }
+
     func testUrgentCopyIgnoresStyle() {
         for style in [NotifyStyle.gentle, .direct] {
             let c = NotificationCopy.make(.urgent, sender: "Sam", style: style)
