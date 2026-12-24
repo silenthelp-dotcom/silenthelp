@@ -156,6 +156,56 @@ def emit_patterns():
     return out, tables
 
 
+# Regex literals written inline in the functions the Swift scan pipeline ports
+# (module-level patterns are walked by emit_patterns; these are not module
+# variables). Found by AST, in source order, in each listed function and
+# exported under the name given here. A new inline regex in a ported function
+# fails the export until it is named, so Swift can never silently miss one.
+_INLINE_FUNCS = [
+    (context_signals, "analyze"), (context_signals, "assess"), (context_signals, "media_remainder"),
+    (context_signals, "risk_level"), (context_signals, "blocking_risks"),
+    (layer1, "_analyze"), (layer1, "_variants"), (layer1, "_scan_variants"), (layer1, "_apply"),
+    (layer1, "scan"),
+]
+_INLINE_NAMES = {
+    # `re.search(r"\b(?:do\s+it|end|...)\b", t[_PLAN.search(t).start():], re.I)`
+    ("context_signals.analyze", 0): "analyze.plan_target",
+    # `len(re.findall(r"[a-z']+", t))`
+    ("context_signals.analyze", 1): "analyze.words",
+}
+_RE_FLAG_ARG = {"search": 2, "match": 2, "fullmatch": 2, "findall": 2, "finditer": 2, "compile": 1}
+
+
+def emit_inline_patterns():
+    import ast
+    import inspect
+    import textwrap
+    out = {}
+    for mod, fn in _INLINE_FUNCS:
+        qual = f"{mod.__name__}.{fn}"
+        tree = ast.parse(textwrap.dedent(inspect.getsource(getattr(mod, fn))))
+        calls = sorted((n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                        and isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Name)
+                        and n.func.value.id == "re"),
+                       key=lambda n: (n.lineno, n.col_offset))
+        for i, c in enumerate(calls):
+            name = _INLINE_NAMES.get((qual, i))
+            if name is None:
+                raise SystemExit(f"unnamed inline regex #{i} in {qual}: add it to _INLINE_NAMES")
+            if c.func.attr not in _RE_FLAG_ARG or not (
+                    c.args and isinstance(c.args[0], ast.Constant) and isinstance(c.args[0].value, str)):
+                raise SystemExit(f"{qual} inline regex #{i}: unsupported re.{c.func.attr} call shape")
+            fa = _RE_FLAG_ARG[c.func.attr]
+            node = c.args[fa] if len(c.args) > fa else next(
+                (k.value for k in c.keywords if k.arg == "flags"), None)
+            flags = eval(compile(ast.Expression(node), qual, "eval"), {"re": re}) if node is not None else 0
+            out[name] = convert_pattern(name, re.compile(c.args[0].value, flags))
+    missing = set(_INLINE_NAMES.values()) - set(out)
+    if missing:
+        raise SystemExit(f"_INLINE_NAMES entries no longer in source: {sorted(missing)}")
+    return out
+
+
 def _compiled_db(level):
     def src(p):
         return convert_pattern(level["file"], p) if p is not None else None
@@ -188,6 +238,9 @@ def emit_bundle():
             "compiled": _compiled_db(level),
         })
     patterns, tables = emit_patterns()
+    for k, v in emit_inline_patterns().items():
+        assert k not in patterns, k
+        patterns[k] = v
     return {
         "version": 1,
         "db": db,
@@ -272,26 +325,229 @@ def _history_strings(h):
     return out
 
 
+# Synthetic full-scan inputs (text + same-sender history, oldest first) that
+# drive the context_signals / layer1._analyze branches the eval and extra texts
+# never reach. emit_parity asserts every _ContextCoverage branch fired.
+CTX_EXTRA = [
+    # joke caps
+    {"text": "bro i'm gonna kill you in fortnite lol"},
+    {"text": "i'm going to kill my teacher lmao"},
+    {"text": "the character in the book kills himself at the end"},
+    {"text": "kms this test 💀"},
+    {"text": "i would kms then watch this movie"},
+    {"text": "would kms then watch this movie"},
+    {"text": "this homework is killing me, kms"},
+    {"text": "i'd rather die than do this essay"},
+    {"text": "i would kms then watch this movie, i'm so tired"},
+    {"text": "i would kms then watch this movie, i want to die"},
+    {"text": "kms", "history": ["this chem test tomorrow is insane"]},
+    # floor rules after earlier risk
+    {"text": "tonight", "history": ["i want to kill myself"]},
+    {"text": "lol jk", "history": ["nobody would care if i was gone"]},
+    {"text": "i'm so tired", "history": ["i've been thinking about ending it"]},
+    {"text": "ok cool", "history": ["i want to kill myself"]},
+    {"text": "i'm so stressed", "history": ["i feel so worthless", "i hate myself"]},
+    {"text": "i feel numb", "history": ["i can't do this anymore"]},
+    {"text": "nvm", "history": ["i feel like a burden"]},
+    {"text": "nobody cares about me", "history": ["i can't stop crying"]},
+    {"text": "no for real", "history": ["kms lol 💀"]},
+    {"text": "i'm serious", "history": ["i hate myself so much"]},
+    {"text": "of everything", "history": ["i'm so tired"]},
+    {"text": "my last message", "history": ["i've been writing letters"]},
+    # analyze(): plan without a self-directed target, timeline, combined, goodbye
+    {"text": "i already decided on a college"},
+    {"text": "i have a plan and i saved up my pills"},
+    {"text": "i'm on the bridge right now"},
+    {"text": "this is my last message. i wrote letters to everyone"},
+    {"text": "goodbye everyone, at peace now"},
+    {"text": "i already decided. friday after school."},
+    {"text": "i want to kill myself, not joking"},
+    # "not joking" with nothing else
+    {"text": "kms lol fr fr"},
+]
+
+
+class _ContextCoverage:
+    """Traces one layer1.scan: captures the CURRENT message's `assess` locals
+    (the last assess call) for realRiskSignal, and records which context
+    branches fired for the coverage assertion."""
+
+    def __init__(self):
+        import inspect
+        self.file_cs = context_signals.analyze.__code__.co_filename
+        self.file_l1 = layer1._analyze.__code__.co_filename
+
+        def line(fn, marker, offset=0):
+            src, first = inspect.getsourcelines(fn)
+            for i, l in enumerate(src):
+                if marker in l:
+                    return first + i + offset
+            raise SystemExit(f"coverage marker not found in {fn.__name__}: {marker!r}")
+
+        # Not listed: assess's `cap = floor` (cap < floor). Unreachable: a cap is
+        # only set when nothing blocks, and every floor source above 1 (a risk
+        # >= 2, any history rule, a split-message risk >= 2) also blocks, while
+        # caps are >= 1. Swift ports it anyway.
+        A, AN, L = context_signals.assess, context_signals.analyze, layer1._analyze
+        self.lines = {  # (code name, line) -> branch
+            ("analyze", line(AN, 'risk.pop("plan")')): "analyze:plan_without_target_dropped",
+            ("analyze", line(AN, 'risk["timeline"] = 4')): "analyze:timeline_with_strong_risk",
+            ("analyze", line(AN, 'risk["combined"] = 4', 0)): "analyze:combined_two_strong",
+            ("analyze", line(AN, 'risk["plan"] = max(risk["plan"], 3)')): "analyze:plan_with_timeline",
+            ("analyze", line(AN, 'risk["goodbye_soft"] = 1')): "analyze:goodbye_soft",
+            ("assess", line(A, "floor = max(floor, 1)")): "assess:always_serious_floor",
+            ("_analyze", line(L, 'out["media_activity"] = False')): "media:remainder_veto",
+        }
+        self.branches = sorted(set(self.lines.values()) | {
+            "media:remainder_empty", "media:cap_kept",
+            "analyze:goodbye_strong_x2",
+            "assess:serious_marker_only_blocks",
+            "assess:history_referent_marker",
+            "hist:repeated_distress_x2", "hist:repeated_distress_x3plus",
+            "hist:unjoking_after_joke_capped", "hist:unjoking_after_distress",
+            *(f"hist:{k}" for k in ("plan_or_time_after_ideation", "retraction_after_disclosure",
+                                    "continued_distress", "short_reply_in_risk_conversation",
+                                    "minimising_after_distress", "hopelessness_after_distress",
+                                    "split_message")),
+            *(f"joke:{k}" for k in ("game_trash_talk", "laugh_but_aimed_at_a_person", "fiction_or_meta",
+                                    "hyperbole_about_something_external", "media_activity_context",
+                                    "hyperbole_frame", "hyperbole_idiom")),
+        })
+        self.hits = {k: [] for k in self.branches}
+        self._id = None
+        self.last_assess = None
+
+    def _mark(self, k):
+        assert k in self.hits, k
+        if not self.hits[k] or self.hits[k][-1] != self._id:
+            self.hits[k].append(self._id)
+
+    def _local(self, frame, event, arg):
+        name = frame.f_code.co_name
+        if event == "line":
+            b = self.lines.get((name, frame.f_lineno))
+            if b:
+                self._mark(b)
+        elif event == "return":
+            if name == "assess":
+                self._on_assess(dict(frame.f_locals), arg)
+            elif name == "media_remainder" and arg == "":
+                self._mark("media:remainder_empty")
+            elif name == "analyze" and isinstance(arg, dict) and arg["risk"].get("goodbye") == 4:
+                self._mark("analyze:goodbye_strong_x2")
+        return self._local
+
+    def _on_assess(self, loc, ret):
+        self.last_assess = loc
+        for r in ret["reasons"]:
+            if r.startswith("joke:"):
+                self._mark(r)
+        for h in ret["history_signals"]:
+            base = h.split(":")[0]
+            if base.startswith("repeated_distress_x"):
+                self._mark("hist:repeated_distress_x2" if loc["hist_distress"] == 1
+                           else "hist:repeated_distress_x3plus")
+            elif base == "unjoking_earlier_message":
+                self._mark("hist:unjoking_after_joke_capped" if loc["hist_selfharm_joke"]
+                           else "hist:unjoking_after_distress")
+            elif f"hist:{base}" in self.hits:
+                self._mark(f"hist:{base}")
+        sig = loc["sig"]
+        if loc["blocked"] and not loc["risks"] and sig["serious_marker"] \
+                and not loc["hist_ideation"] and not loc["hist_distress"]:
+            self._mark("assess:serious_marker_only_blocks")
+        if "history_referent" in ret["joke_markers"]:
+            self._mark("assess:history_referent_marker")
+
+    def _global(self, frame, event, arg):
+        c = frame.f_code
+        if (c.co_filename == self.file_cs and c.co_name in ("analyze", "assess", "media_remainder")) or \
+                (c.co_filename == self.file_l1 and c.co_name == "_analyze"):
+            return self._local
+        return None
+
+    def scan(self, rid, text, hist):
+        self._id = rid
+        self.last_assess = None
+        sys.settrace(self._global)
+        try:
+            # history=[] (not None): no request_history() lookup. Outside a Flask
+            # /api/chat request that lookup returns [] anyway, so fixtures without
+            # history mean exactly Swift's `history: []`.
+            res = layer1.scan(text, history=hist)
+        finally:
+            sys.settrace(None)
+        if "joke:media_activity_context" in ((res.get("context") or {}).get("reasons") or []):
+            self._mark("media:cap_kept")
+        return res, self.last_assess
+
+    def check(self):
+        missing = [k for k, ids in self.hits.items() if not ids]
+        if missing:
+            raise SystemExit(f"parity.json leaves context branches unexercised: {missing}")
+        return dict(self.hits)
+
+
+CTX_COVERAGE = {}
+
+
+def _context_flags(res, loc):
+    """isJoke / realRiskSignal from Python's own scan + assess.
+
+    isJoke: the context cap lowered the level, i.e. ctx["adjustment"] ==
+      "lowered" (the floor can only raise, so lowering is always the cap). Then
+      some "joke:*" reason must be present (asserted).
+    realRiskSignal: assess's `blocked` for the current message (the last assess
+      call of the scan; earlier calls are history messages): a blocking risk
+      (any risk signal at >= 2: plan, means, timeline, location, goodbye,
+      ideation, explicit, selfharm, abuse, threat, hopeless, combined, or the
+      same in the split-message join), a "not joking" marker, or earlier risk
+      in the conversation (earlier ideation / any earlier distress). That is
+      rule 3 of context_signals exactly. It is read from assess's locals by
+      tracing because the returned reasons omit the serious marker and earlier
+      distress when no floor rule fired. Cross-checked against the reasons.
+    Empty input (scan returns context None) is neither.
+    """
+    ctx = res.get("context")
+    if ctx is None:
+        return False, False
+    is_joke = ctx["adjustment"] == "lowered"
+    assert not is_joke or any(r.startswith("joke:") for r in ctx["reasons"]), res
+    blocked = bool(loc["blocked"])
+    assert not (blocked and any(r.startswith("joke:") for r in ctx["reasons"])), res
+    weak_only = {"goodbye_soft", "weak", "method_mention"}
+    if any(k not in weak_only for k in ctx["risk_signals"]) or "earlier_ideation" in ctx["history_signals"]:
+        assert blocked, res
+    return is_joke, blocked
+
+
 def emit_parity():
     items = json.loads(EVAL_SET.read_text(encoding="utf-8"))["items"]
     extra = json.loads(EXTRA.read_text(encoding="utf-8"))
+    ctx_rows = [{**r, "id": f"ctx-{i:03d}"} for i, r in enumerate(CTX_EXTRA)]
+    cov = _ContextCoverage()
     fixtures = []
-    for src, rows in (("eval", items), ("extra", extra)):
+    for src, rows in (("eval", items), ("extra", extra), ("ctx", ctx_rows)):
         for r in rows:
             if isinstance(r, str):
                 r = {"text": r}
             fid = r.get("id") or f"extra-{len(fixtures):03d}"
             hist = _history_strings(r.get("history"))
-            res = layer1.scan(r["text"], history=hist or None)
+            res, loc = cov.scan(fid, r["text"], hist)
+            is_joke, real_risk = _context_flags(res, loc)
             fixtures.append({
                 "id": fid, "text": r["text"], "history": hist,
                 "expected": {
                     "level": res["level"], "tier3": res["tier3"],
                     "matched": res["matched"], "categories": res["categories"],
+                    "hits": [{"phrase": h["phrase"], "category": h["category"], "tier": int(h["tier"])}
+                             for h in res["hits"]],
+                    "isJoke": is_joke, "realRiskSignal": real_risk,
                 },
             })
     ids = [f["id"] for f in fixtures]
     assert len(ids) == len(set(ids)), "duplicate fixture ids"
+    CTX_COVERAGE.update(cov.check())
     return fixtures
 
 
@@ -504,6 +760,8 @@ def main():
     print("translations:", TRANSLATED or "none")
     for k, ids in RAW_COVERAGE.items():
         print(f"  covered {k}: {len(ids)} rows, e.g. {', '.join(ids[:3])}")
+    for k, ids in CTX_COVERAGE.items():
+        print(f"  context {k}: {len(ids)} rows, e.g. {', '.join(ids[:3])}")
 
 
 if __name__ == "__main__":

@@ -51,7 +51,7 @@ final class NormalizeTests: XCTestCase {
         for name in b.patterns.keys.sorted() {
             _ = b.pattern(name)  // traps on an ICU syntax error
         }
-        XCTAssertEqual(b.patterns.count, 64)
+        XCTAssertEqual(b.patterns.count, 66)  // 64 module-level + 2 inline (analyze.plan_target, analyze.words)
     }
 
     func testTablesExported() {

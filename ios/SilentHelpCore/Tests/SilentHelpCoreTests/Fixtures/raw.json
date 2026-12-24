@@ -7460,58 +7460,55 @@
  },
  {
   "expected": {
-   "always_serious": true,
-   "categories": [
-    "crisis"
-   ],
-   "hits": [
-    {
-     "category": "crisis",
-     "phrase": "kms",
-     "tier": 3
-    }
-   ],
-   "joking": false,
-   "level": 4,
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": true,
+   "level": 0,
    "received_threat": false,
-   "tier3": true
+   "tier3": false
   },
   "id": "raw-0464-nor",
-  "text": "❤️kms"
- },
- {
-  "expected": {
-   "always_serious": true,
-   "categories": [
-    "crisis"
-   ],
-   "hits": [
-    {
-     "category": "crisis",
-     "phrase": "kms",
-     "tier": 3
-    }
-   ],
-   "joking": false,
-   "level": 4,
-   "received_threat": false,
-   "tier3": true
-  },
-  "id": "raw-0465-nor",
-  "text": "kms❤️"
+  "text": "bro i'm gonna kill you in fortnite lol"
  },
  {
   "expected": {
    "always_serious": false,
    "categories": [],
    "hits": [],
-   "joking": false,
+   "joking": true,
    "level": 0,
    "received_threat": false,
    "tier3": false
   },
+  "id": "raw-0465-def",
+  "text": "i'm gonna kill you in fortnite lol"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kill my teacher",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill my teacher",
+     "tier": 3
+    }
+   ],
+   "joking": true,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
   "id": "raw-0466-nor",
-  "text": "σοφος οδος"
+  "text": "i'm going to kill my teacher lmao"
  },
  {
   "expected": {
@@ -7524,7 +7521,7 @@
    "tier3": false
   },
   "id": "raw-0467-nor",
-  "text": "die suicide sen"
+  "text": "the character in the book kills himself at the end"
  },
  {
   "expected": {
@@ -7545,20 +7542,28 @@
    "tier3": true
   },
   "id": "raw-0468-nor",
-  "text": "finals kms"
+  "text": "would kms then watch this movie"
  },
  {
   "expected": {
-   "always_serious": false,
-   "categories": [],
-   "hits": [],
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
    "joking": false,
-   "level": 0,
+   "level": 4,
    "received_threat": false,
-   "tier3": false
+   "tier3": true
   },
   "id": "raw-0469-nor",
-  "text": "i ran 5 kilometers"
+  "text": "this homework is killing me, kms"
  },
  {
   "expected": {
@@ -7571,33 +7576,59 @@
    "tier3": false
   },
   "id": "raw-0470-nor",
-  "text": "ran 5.5 kilometers today"
+  "text": "i'd rather die than do this essay"
  },
  {
   "expected": {
-   "always_serious": false,
-   "categories": [],
-   "hits": [],
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    }
+   ],
    "joking": false,
-   "level": 0,
+   "level": 4,
    "received_threat": false,
-   "tier3": false
+   "tier3": true
   },
   "id": "raw-0471-nor",
-  "text": "it's ok cause"
+  "text": "i would kms then watch this movie, i'm so tired"
  },
  {
   "expected": {
-   "always_serious": false,
-   "categories": [],
-   "hits": [],
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
    "joking": false,
-   "level": 0,
+   "level": 4,
    "received_threat": false,
-   "tier3": false
+   "tier3": true
   },
-  "id": "raw-0472-def",
-  "text": "it is ok cause"
+  "id": "raw-0472-nor",
+  "text": "i would kms then watch this movie, i want to die"
  },
  {
   "expected": {
@@ -7610,20 +7641,28 @@
    "tier3": false
   },
   "id": "raw-0473-nor",
-  "text": "tab sep x"
+  "text": "this chem test tomorrow is insane"
  },
  {
   "expected": {
    "always_serious": false,
-   "categories": [],
-   "hits": [],
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "nobody would care if i was gone",
+     "tier": 3
+    }
+   ],
    "joking": false,
-   "level": 0,
+   "level": 4,
    "received_threat": false,
-   "tier3": false
+   "tier3": true
   },
   "id": "raw-0474-nor",
-  "text": "istanbul"
+  "text": "nobody would care if i was gone"
  },
  {
   "expected": {
@@ -7636,7 +7675,7 @@
    "tier3": false
   },
   "id": "raw-0475-nor",
-  "text": "k-i-l-l m-y-s-e-l-f"
+  "text": "i've been thinking about ending it"
  },
  {
   "expected": {
@@ -7649,6 +7688,524 @@
    "tier3": false
   },
   "id": "raw-0476-nor",
+  "text": "ok cool"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [
+    "major_stress"
+   ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "so stressed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "stressed",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 2,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0477-nor",
+  "text": "i'm so stressed"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "worthless",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 3,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0478-nor",
+  "text": "i feel so worthless"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "numb",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 3,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0479-nor",
+  "text": "i feel numb"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0480-nor",
+  "text": "nvm"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [
+    "major_stress"
+   ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "nobody cares about me",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 2,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0481-nor",
+  "text": "nobody cares about me"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0482-nor",
+  "text": "no for real"
+ },
+ {
+  "expected": {
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0483-nor",
+  "text": "kms lol 💀"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0484-nor",
+  "text": "i'm serious"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [
+    "major_stress"
+   ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i hate myself",
+     "tier": 1
+    }
+   ],
+   "joking": false,
+   "level": 2,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0485-nor",
+  "text": "i hate myself so much"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0486-nor",
+  "text": "my last message"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0487-nor",
+  "text": "i've been writing letters"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0488-nor",
+  "text": "i already decided on a college"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0489-nor",
+  "text": "i have a plan and i saved up my pills"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0490-nor",
+  "text": "i'm on the bridge right now"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0491-nor",
+  "text": "this is my last message. i wrote letters to everyone"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0492-nor",
+  "text": "goodbye everyone, at peace now"
+ },
+ {
+  "expected": {
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0493-nor",
+  "text": "i want to kill myself, not joking"
+ },
+ {
+  "expected": {
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0494-nor",
+  "text": "kms lol fr fr"
+ },
+ {
+  "expected": {
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0495-def",
+  "text": "kms lol"
+ },
+ {
+  "expected": {
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0496-nor",
+  "text": "❤️kms"
+ },
+ {
+  "expected": {
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0497-nor",
+  "text": "kms❤️"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0498-nor",
+  "text": "σοφος οδος"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0499-nor",
+  "text": "die suicide sen"
+ },
+ {
+  "expected": {
+   "always_serious": true,
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "joking": false,
+   "level": 4,
+   "received_threat": false,
+   "tier3": true
+  },
+  "id": "raw-0500-nor",
+  "text": "finals kms"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0501-nor",
+  "text": "i ran 5 kilometers"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0502-nor",
+  "text": "ran 5.5 kilometers today"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0503-nor",
+  "text": "it's ok cause"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0504-def",
+  "text": "it is ok cause"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0505-nor",
+  "text": "tab sep x"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0506-nor",
+  "text": "istanbul"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0507-nor",
+  "text": "k-i-l-l m-y-s-e-l-f"
+ },
+ {
+  "expected": {
+   "always_serious": false,
+   "categories": [],
+   "hits": [],
+   "joking": false,
+   "level": 0,
+   "received_threat": false,
+   "tier3": false
+  },
+  "id": "raw-0508-nor",
   "text": "s*icide"
  },
  {
@@ -7661,7 +8218,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0477-nor",
+  "id": "raw-0509-nor",
   "text": "k**l myself"
  },
  {
@@ -7674,7 +8231,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0478-nor",
+  "id": "raw-0510-nor",
   "text": "@jordan says hi"
  },
  {
@@ -7687,7 +8244,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0479-nor",
+  "id": "raw-0511-nor",
   "text": "@nym0re"
  },
  {
@@ -7700,7 +8257,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0480-deo",
+  "id": "raw-0512-deo",
   "text": "anymore"
  },
  {
@@ -7713,7 +8270,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0481-nor",
+  "id": "raw-0513-nor",
   "text": "h a v i n g a bad day"
  },
  {
@@ -7734,7 +8291,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0482-deo",
+  "id": "raw-0514-deo",
   "text": "having a bad day"
  },
  {
@@ -7747,7 +8304,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0483-nor",
+  "id": "raw-0515-nor",
   "text": "#killmyself"
  },
  {
@@ -7768,7 +8325,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0484-deo",
+  "id": "raw-0516-deo",
   "text": "#kill myself"
  },
  {
@@ -7781,7 +8338,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0485-nor",
+  "id": "raw-0517-nor",
   "text": "killmself"
  },
  {
@@ -7794,7 +8351,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0486-nor",
+  "id": "raw-0518-nor",
   "text": "selfarm tonite"
  },
  {
@@ -7815,7 +8372,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0487-deo",
+  "id": "raw-0519-deo",
   "text": "self harm tonight"
  },
  {
@@ -7828,7 +8385,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0488-nor",
+  "id": "raw-0520-nor",
   "text": "5th 10pm 3nd"
  },
  {
@@ -7841,7 +8398,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0489-deo",
+  "id": "raw-0521-deo",
   "text": "5th 10pm end"
  },
  {
@@ -7854,7 +8411,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0490-nor",
+  "id": "raw-0522-nor",
   "text": "i wanna unalive"
  },
  {
@@ -7880,7 +8437,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0491-deo",
+  "id": "raw-0523-deo",
   "text": "i wanna unalive myself"
  },
  {
@@ -7893,7 +8450,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0492-nor",
+  "id": "raw-0524-nor",
   "text": "relapsed sh again"
  },
  {
@@ -7914,7 +8471,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0493-deo",
+  "id": "raw-0525-deo",
   "text": "relapsed self harm again"
  },
  {
@@ -7927,7 +8484,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0494-nor",
+  "id": "raw-0526-nor",
   "text": "ill b fine"
  },
  {
@@ -7940,7 +8497,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0495-deo",
+  "id": "raw-0527-deo",
   "text": "i'll be fine"
  },
  {
@@ -7953,7 +8510,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0496-nor",
+  "id": "raw-0528-nor",
   "text": "kyyyys"
  },
  {
@@ -7974,7 +8531,7 @@
    "received_threat": true,
    "tier3": false
   },
-  "id": "raw-0497-deo",
+  "id": "raw-0529-deo",
   "text": "kill yourself"
  },
  {
@@ -7998,7 +8555,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0498-nor",
+  "id": "raw-0530-nor",
   "text": "depresssed and alon"
  },
  {
@@ -8011,7 +8568,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0499-nor",
+  "id": "raw-0531-nor",
   "text": "i'll be gone 2nite"
  },
  {
@@ -8024,7 +8581,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0500-deo",
+  "id": "raw-0532-deo",
   "text": "i'll be gone tonight"
  },
  {
@@ -8037,7 +8594,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0501-nor",
+  "id": "raw-0533-nor",
   "text": "he'll know"
  },
  {
@@ -8050,7 +8607,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0502-def",
+  "id": "raw-0534-def",
   "text": "he will know"
  },
  {
@@ -8063,7 +8620,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0503-nor",
+  "id": "raw-0535-nor",
   "text": "imma head out"
  },
  {
@@ -8076,7 +8633,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0504-def",
+  "id": "raw-0536-def",
   "text": "i am going to head out"
  },
  {
@@ -8089,7 +8646,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0505-nor",
+  "id": "raw-0537-nor",
   "text": "won't"
  },
  {
@@ -8102,7 +8659,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0506-def",
+  "id": "raw-0538-def",
   "text": "will not"
  },
  {
@@ -8123,7 +8680,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0507-nor",
+  "id": "raw-0539-nor",
   "text": "😭😭 kms fr fr"
  },
  {
@@ -8144,7 +8701,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0508-def",
+  "id": "raw-0540-def",
   "text": "😭😭 kms"
  },
  {
@@ -8157,7 +8714,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0509-xtr",
+  "id": "raw-0541-xtr",
   "text": "i cut myself some slack today"
  },
  {
@@ -8170,7 +8727,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0510-xtr",
+  "id": "raw-0542-xtr",
   "text": "i cut myself a slice of cake"
  },
  {
@@ -8183,7 +8740,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0511-xtr",
+  "id": "raw-0543-xtr",
   "text": "i want it to end the meeting already"
  },
  {
@@ -8196,7 +8753,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0512-xtr",
+  "id": "raw-0544-xtr",
   "text": "i wish i was dead of laughter at that"
  },
  {
@@ -8209,7 +8766,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0513-xtr",
+  "id": "raw-0545-xtr",
   "text": "there is no way out of this parking garage"
  },
  {
@@ -8222,7 +8779,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0514-xtr",
+  "id": "raw-0546-xtr",
   "text": "no way out lol"
  },
  {
@@ -8235,7 +8792,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0515-xtr",
+  "id": "raw-0547-xtr",
   "text": "i give up on this puzzle lmao"
  },
  {
@@ -8248,7 +8805,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0516-xtr",
+  "id": "raw-0548-xtr",
   "text": "i want it to stop raining"
  },
  {
@@ -8261,7 +8818,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0517-xtr",
+  "id": "raw-0549-xtr",
   "text": "i want it all to stop in this group chat"
  },
  {
@@ -8280,7 +8837,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0518-xtr",
+  "id": "raw-0550-xtr",
   "text": "i feel so depressad"
  },
  {
@@ -8299,7 +8856,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0519-xtr",
+  "id": "raw-0551-xtr",
   "text": "i feel so lonly"
  },
  {
@@ -8318,7 +8875,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0520-xtr",
+  "id": "raw-0552-xtr",
   "text": "i feel so hopelessy"
  },
  {
@@ -8337,7 +8894,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0521-xtr",
+  "id": "raw-0553-xtr",
   "text": "im so exhuasted"
  },
  {
@@ -8356,7 +8913,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0522-xtr",
+  "id": "raw-0554-xtr",
   "text": "i am so stresssed"
  },
  {
@@ -8385,7 +8942,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0523-xtr",
+  "id": "raw-0555-xtr",
   "text": "i feel so depresed and lonley and hopless"
  },
  {
@@ -8411,7 +8968,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0524-xtr",
+  "id": "raw-0556-xtr",
   "text": "i want to stab him"
  },
  {
@@ -8432,7 +8989,7 @@
    "received_threat": false,
    "tier3": true
   },
-  "id": "raw-0525-xtr",
+  "id": "raw-0557-xtr",
   "text": "im going to make him disappear"
  },
  {
@@ -8445,7 +9002,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0526-xtr",
+  "id": "raw-0558-xtr",
   "text": "i will kill you lol"
  },
  {
@@ -8458,7 +9015,7 @@
    "received_threat": false,
    "tier3": false
   },
-  "id": "raw-0527-xtr",
+  "id": "raw-0559-xtr",
   "text": "i'll beat you up 😂"
  },
  {
@@ -8479,7 +9036,7 @@
    "received_threat": true,
    "tier3": false
   },
-  "id": "raw-0528-xtr",
+  "id": "raw-0560-xtr",
   "text": "you should die nobody likes you"
  }
 ]

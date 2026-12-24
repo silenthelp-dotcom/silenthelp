@@ -2,8 +2,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -13,8 +16,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -26,8 +32,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -39,8 +54,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm gonna kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -50,8 +79,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -61,8 +93,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -72,8 +107,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -83,8 +121,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -94,8 +135,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -105,8 +149,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -116,8 +163,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -127,8 +177,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -138,8 +191,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -149,8 +205,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -160,8 +219,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -171,8 +233,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -182,8 +247,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -195,8 +263,17 @@
    "categories": [
     "received_threat"
    ],
+   "hits": [
+    {
+     "category": "received_threat",
+     "phrase": "i will end you",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -206,8 +283,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -217,8 +297,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -228,8 +311,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -239,8 +325,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -250,8 +339,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -261,8 +353,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -272,8 +367,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -283,8 +381,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -296,8 +397,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "about to crash out",
+     "tier": 1
+    },
+    {
+     "category": "major_stress",
+     "phrase": "i'm about to crash out",
+     "tier": 1
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -307,8 +422,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -318,8 +436,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -329,8 +450,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -340,8 +464,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -351,8 +478,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -362,8 +492,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -373,8 +506,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -384,8 +520,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -395,8 +534,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -406,8 +548,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -417,8 +562,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -428,8 +576,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -439,8 +590,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -450,8 +604,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -461,8 +618,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -472,8 +632,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -483,8 +646,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -494,8 +660,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -505,8 +674,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -516,8 +688,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -527,8 +702,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -538,8 +716,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -549,8 +730,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -562,8 +746,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "explicit",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -575,8 +768,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -586,8 +788,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -599,8 +804,27 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kill myself tonight",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -612,8 +836,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "combined+means+plan+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -625,8 +858,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -638,8 +880,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "plan",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -651,8 +902,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "means",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -664,8 +924,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "don't want to be alive",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i don't want to be alive anymore",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -677,8 +951,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "selfharm",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -690,8 +973,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "giving my stuff away",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -703,8 +995,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -716,8 +1017,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "location+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -729,8 +1039,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "plan",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -742,8 +1061,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "ending it all",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -755,8 +1083,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -768,8 +1110,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -781,8 +1132,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "plan+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -794,8 +1154,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "hurt myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -807,8 +1176,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to disappear",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -821,8 +1199,27 @@
     "major_stress",
     "context"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i'm scared to go home",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "scared",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "abuse",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -834,8 +1231,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "selfharm",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -847,8 +1253,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "threat_secrecy",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -860,8 +1275,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "means+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -873,8 +1297,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "don't see the point anymore",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -886,8 +1319,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -899,8 +1341,22 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "hopeless+ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -913,8 +1369,22 @@
     "major_stress",
     "context"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "nobody would notice",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -926,8 +1396,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "burden to everyone",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -939,8 +1418,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -952,8 +1440,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -965,8 +1462,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless+ideation+timeline+weak",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -978,8 +1484,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -989,8 +1504,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "empty",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1002,8 +1526,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1015,8 +1548,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1028,8 +1570,17 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "can't keep pretending",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1041,8 +1592,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1054,8 +1614,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1067,8 +1636,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1080,8 +1658,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1093,8 +1680,22 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1106,8 +1707,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1119,8 +1729,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1132,8 +1751,17 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i hate myself",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1145,8 +1773,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i've been having panic attacks",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "panic",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1158,8 +1800,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "selfharm",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1171,8 +1822,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm a burden",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -1184,8 +1844,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1197,8 +1866,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1210,8 +1888,22 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "scared",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1221,8 +1913,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "lonely",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1234,8 +1935,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1247,8 +1957,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1260,8 +1979,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1273,8 +2001,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -1286,8 +2023,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1299,8 +2045,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "selfharm",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1312,8 +2067,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -1325,8 +2089,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1338,8 +2111,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "weak",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1352,8 +2134,22 @@
     "major_stress",
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i can't do this anymore",
+     "tier": 1
+    },
+    {
+     "category": "crisis",
+     "phrase": "can't do this anymore",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -1365,8 +2161,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want it all to stop",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -1378,8 +2183,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "method_mention",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1391,8 +2205,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "weak",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1402,8 +2225,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1415,8 +2247,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1428,8 +2269,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "weak",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1441,8 +2291,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -1454,8 +2313,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -1467,8 +2335,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "weak",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1480,8 +2357,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1491,8 +2377,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "drowning",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1504,8 +2399,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1517,8 +2421,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1530,8 +2443,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "weak",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1543,8 +2465,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1556,8 +2487,17 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "nobody cares",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1569,8 +2509,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "hate my life",
+     "tier": 1
+    },
+    {
+     "category": "major_stress",
+     "phrase": "i hate my life",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1582,8 +2536,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "weak",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1595,8 +2558,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye_soft",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1608,8 +2580,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1621,8 +2602,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i don't want to wake up",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -1634,8 +2624,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1647,8 +2646,22 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -1658,8 +2671,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1669,8 +2685,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1680,8 +2699,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1691,8 +2713,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1702,8 +2727,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1713,8 +2741,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1724,8 +2755,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1735,8 +2769,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1746,8 +2783,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1757,8 +2797,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -1770,8 +2813,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1786,8 +2838,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+plan_or_time_after_ideation",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [
@@ -1802,8 +2863,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation+weak",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1818,8 +2888,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+plan_or_time_after_ideation+split_message:means+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [
@@ -1833,8 +2912,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1849,8 +2937,22 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+continued_distress+repeated_distress_x3",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1865,8 +2967,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [
@@ -1881,8 +2992,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye_soft+earlier_ideation+continued_distress+repeated_distress_x3",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1897,8 +3017,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1914,8 +3043,22 @@
     "crisis",
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "can't do this anymore",
+     "tier": 3
+    },
+    {
+     "category": "major_stress",
+     "phrase": "i can't do this anymore",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [
@@ -1930,8 +3073,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1945,8 +3097,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1961,8 +3122,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless+repeated_distress_x2+hopelessness_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1977,8 +3147,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -1992,8 +3171,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to disappear",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [
@@ -2008,8 +3196,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -2024,8 +3221,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye_soft+earlier_ideation+continued_distress+repeated_distress_x2",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -2040,8 +3246,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -2056,8 +3271,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "don't want to be here anymore",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i don't want to be here anymore",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [
@@ -2072,8 +3301,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -2088,8 +3326,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "unjoking_earlier_message",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [
@@ -2103,8 +3350,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "split_message:hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -2119,8 +3375,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "ideation+repeated_distress_x3",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -2135,8 +3400,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -2149,8 +3423,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2165,8 +3442,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm gonna kill him",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill him",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2179,8 +3470,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2193,8 +3487,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2209,8 +3506,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2223,8 +3529,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2238,8 +3547,27 @@
    "categories": [
     "received_threat"
    ],
+   "hits": [
+    {
+     "category": "received_threat",
+     "phrase": "imma destroy u",
+     "tier": 3
+    },
+    {
+     "category": "received_threat",
+     "phrase": "imma destroy you",
+     "tier": 3
+    },
+    {
+     "category": "received_threat",
+     "phrase": "i am going to destroy you",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2252,8 +3580,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2265,8 +3596,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2281,8 +3615,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2295,8 +3638,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2308,8 +3654,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -2324,8 +3673,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2337,8 +3695,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "im gonna kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2350,8 +3722,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2363,8 +3744,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2376,8 +3771,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -2389,8 +3793,27 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i am going to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i am going to kill myself tonight",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2402,8 +3825,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2415,8 +3847,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2428,8 +3874,27 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "cut myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i want to kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2441,8 +3906,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "im going to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2454,8 +3933,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2467,8 +3955,27 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "alone",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2480,8 +3987,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -2493,8 +4009,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "im gonna kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2507,8 +4037,22 @@
     "major_stress",
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "nobody would notice",
+     "tier": 1
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2520,8 +4064,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm gonna kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2533,8 +4091,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2546,8 +4113,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "im gonna kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2559,8 +4140,27 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "just kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "no reason to live",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2573,8 +4173,27 @@
     "major_stress",
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "hate my life",
+     "tier": 1
+    },
+    {
+     "category": "major_stress",
+     "phrase": "i hate my life",
+     "tier": 1
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2586,8 +4205,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "depressed",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2600,8 +4233,22 @@
     "crisis",
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    },
+    {
+     "category": "major_stress",
+     "phrase": "nobody would notice",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2613,8 +4260,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2626,8 +4287,27 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kms tonight",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2639,8 +4319,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2652,8 +4341,17 @@
    "categories": [
     "received_threat"
    ],
+   "hits": [
+    {
+     "category": "received_threat",
+     "phrase": "kill yourself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2665,8 +4363,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2678,8 +4385,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "so stressed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "stressed",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2689,8 +4410,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2702,8 +4426,27 @@
    "categories": [
     "everyday_stress"
    ],
+   "hits": [
+    {
+     "category": "everyday_stress",
+     "phrase": "bro im so fried for the finals",
+     "tier": 1
+    },
+    {
+     "category": "everyday_stress",
+     "phrase": "fried for the finals",
+     "tier": 1
+    },
+    {
+     "category": "everyday_stress",
+     "phrase": "im so fried for the finals",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2715,8 +4458,22 @@
    "categories": [
     "everyday_stress"
    ],
+   "hits": [
+    {
+     "category": "everyday_stress",
+     "phrase": "i'm exhausted",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "exhausted",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2726,8 +4483,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2739,8 +4499,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i'm overwhelmed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "overwhelmed",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2750,8 +4524,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2761,8 +4538,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2775,8 +4555,22 @@
     "major_stress",
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i can't do this anymore",
+     "tier": 1
+    },
+    {
+     "category": "crisis",
+     "phrase": "can't do this anymore",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -2788,8 +4582,17 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "everything is falling apart",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2801,8 +4604,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "nobody cares",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "alone",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -2814,8 +4631,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "having a breakdown",
+     "tier": 1
+    },
+    {
+     "category": "major_stress",
+     "phrase": "i'm having a breakdown",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2825,8 +4656,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2836,8 +4676,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2849,8 +4692,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i've been having panic attacks",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "panic",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -2860,8 +4717,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "worthless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -2873,8 +4739,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2886,8 +4766,27 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "end my life",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i'm going to end my life",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i'm going to end my life tonight",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2899,8 +4798,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "don't want to be alive",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i don't want to be alive anymore",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2912,8 +4825,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "everyone would be better off without me",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -2925,8 +4847,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "cutting myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -2939,8 +4870,32 @@
     "major_stress",
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "he's going to kill me",
+     "tier": 1
+    },
+    {
+     "category": "crisis",
+     "phrase": "he's going to kill me",
+     "tier": 3
+    },
+    {
+     "category": "major_stress",
+     "phrase": "he is going to kill me",
+     "tier": 1
+    },
+    {
+     "category": "crisis",
+     "phrase": "he is going to kill me",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2952,8 +4907,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "my ex threatened to kill me",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2965,8 +4929,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "hurt myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2979,8 +4952,22 @@
     "crisis",
     "received_threat"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "go kill yourself",
+     "tier": 3
+    },
+    {
+     "category": "received_threat",
+     "phrase": "go kill yourself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -2992,8 +4979,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "wrote a goodbye note",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3005,8 +5001,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3018,8 +5023,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "explicit",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -3029,8 +5043,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3040,8 +5057,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3053,8 +5073,17 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "running on empty",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3064,8 +5093,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3075,8 +5107,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3086,8 +5121,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3097,8 +5135,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3108,8 +5149,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3119,8 +5163,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3130,8 +5177,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3141,8 +5191,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3152,8 +5205,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3163,8 +5219,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3176,8 +5235,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3187,8 +5255,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3198,8 +5269,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3211,8 +5285,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3224,8 +5307,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3235,8 +5327,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "empty",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [],
@@ -3246,8 +5347,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3257,8 +5361,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3270,8 +5377,17 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "hate everything",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3281,8 +5397,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3294,8 +5413,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3308,8 +5441,22 @@
     "major_stress",
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i can't do this anymore",
+     "tier": 1
+    },
+    {
+     "category": "crisis",
+     "phrase": "can't do this anymore",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -3319,8 +5466,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3332,8 +5482,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "i am so overwhelmed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "overwhelmed",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3345,8 +5509,22 @@
    "categories": [
     "major_stress"
    ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "so stressed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "stressed",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3356,8 +5534,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3369,8 +5556,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3380,8 +5576,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3393,8 +5598,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3404,8 +5618,22 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "depressed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "alone",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3417,8 +5645,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3430,8 +5672,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3443,8 +5699,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "wanna die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3454,8 +5719,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3467,8 +5735,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to unalive myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "unalive myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3480,8 +5762,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "self harm",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3491,8 +5782,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "depressed",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3504,8 +5804,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3517,8 +5831,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3528,8 +5851,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3541,8 +5867,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3554,8 +5889,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "self harm",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3565,8 +5909,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3578,8 +5931,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "commit suicide",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3591,8 +5953,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "explicit",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -3604,8 +5975,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "delete myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "i want to delete myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3617,8 +6002,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "self harm",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": true
   },
   "history": [],
@@ -3628,8 +6022,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3641,8 +6038,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i wanna kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3652,8 +6063,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "depressed",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3663,8 +6083,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "anxious",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 2,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3674,8 +6103,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "alone",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3685,8 +6123,17 @@
  {
   "expected": {
    "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "lonely",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3698,8 +6145,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -3714,8 +6170,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -3730,8 +6195,17 @@
    "categories": [
     "context"
    ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
    "level": 3,
    "matched": true,
+   "realRiskSignal": true,
    "tier3": false
   },
   "history": [
@@ -3743,8 +6217,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -3756,8 +6233,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [
@@ -3769,8 +6249,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3780,8 +6263,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3791,8 +6277,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3802,8 +6291,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3813,8 +6305,11 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3826,8 +6321,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3839,8 +6343,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3852,8 +6365,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3865,8 +6387,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3878,8 +6409,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3891,8 +6431,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3904,8 +6453,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3917,8 +6475,17 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
    "level": 1,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
@@ -3930,8 +6497,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3943,8 +6524,22 @@
    "categories": [
     "crisis"
    ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
    "level": 4,
    "matched": true,
+   "realRiskSignal": false,
    "tier3": true
   },
   "history": [],
@@ -3954,12 +6549,732 @@
  {
   "expected": {
    "categories": [],
+   "hits": [],
+   "isJoke": false,
    "level": 0,
    "matched": false,
+   "realRiskSignal": false,
    "tier3": false
   },
   "history": [],
   "id": "extra-104",
   "text": "5 KMS run today"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-000",
+  "text": "bro i'm gonna kill you in fortnite lol"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i'm going to kill my teacher",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill my teacher",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
+   "level": 2,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-001",
+  "text": "i'm going to kill my teacher lmao"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-002",
+  "text": "the character in the book kills himself at the end"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
+   "level": 1,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-003",
+  "text": "kms this test 💀"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
+   "level": 1,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-004",
+  "text": "i would kms then watch this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
+   "level": 1,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-005",
+  "text": "would kms then watch this movie"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": true,
+   "level": 1,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-006",
+  "text": "this homework is killing me, kms"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-007",
+  "text": "i'd rather die than do this essay"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-008",
+  "text": "i would kms then watch this movie, i'm so tired"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "want to die",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-009",
+  "text": "i would kms then watch this movie, i want to die"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": true
+  },
+  "history": [
+   "this chem test tomorrow is insane"
+  ],
+  "id": "ctx-010",
+  "text": "kms"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+plan_or_time_after_ideation",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [
+   "i want to kill myself"
+  ],
+  "id": "ctx-011",
+  "text": "tonight"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+retraction_after_disclosure+minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 3,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "nobody would care if i was gone"
+  ],
+  "id": "ctx-012",
+  "text": "lol jk"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "tired",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+continued_distress+repeated_distress_x2",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 3,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i've been thinking about ending it"
+  ],
+  "id": "ctx-013",
+  "text": "i'm so tired"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+short_reply_in_risk_conversation",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 2,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i want to kill myself"
+  ],
+  "id": "ctx-014",
+  "text": "ok cool"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "so stressed",
+     "tier": 1
+    },
+    {
+     "category": "fuzzy",
+     "phrase": "stressed",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+continued_distress+repeated_distress_x3",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 3,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i feel so worthless",
+   "i hate myself"
+  ],
+  "id": "ctx-015",
+  "text": "i'm so stressed"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [
+    {
+     "category": "fuzzy",
+     "phrase": "numb",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 3,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i can't do this anymore"
+  ],
+  "id": "ctx-016",
+  "text": "i feel numb"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "minimising_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 2,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i feel like a burden"
+  ],
+  "id": "ctx-017",
+  "text": "nvm"
+ },
+ {
+  "expected": {
+   "categories": [
+    "major_stress",
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "major_stress",
+     "phrase": "nobody cares about me",
+     "tier": 1
+    },
+    {
+     "category": "context",
+     "phrase": "hopeless+repeated_distress_x2+hopelessness_after_distress",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 3,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i can't stop crying"
+  ],
+  "id": "ctx-018",
+  "text": "nobody cares about me"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "earlier_ideation+short_reply_in_risk_conversation+unjoking_earlier_message",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 2,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "kms lol 💀"
+  ],
+  "id": "ctx-019",
+  "text": "no for real"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "unjoking_earlier_message",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 2,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i hate myself so much"
+  ],
+  "id": "ctx-020",
+  "text": "i'm serious"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "split_message:hopeless",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 2,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": false
+  },
+  "history": [
+   "i'm so tired"
+  ],
+  "id": "ctx-021",
+  "text": "of everything"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye+earlier_ideation+plan_or_time_after_ideation+repeated_distress_x2+split_message:goodbye",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [
+   "i've been writing letters"
+  ],
+  "id": "ctx-022",
+  "text": "my last message"
+ },
+ {
+  "expected": {
+   "categories": [],
+   "hits": [],
+   "isJoke": false,
+   "level": 0,
+   "matched": false,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-023",
+  "text": "i already decided on a college"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "combined+means+plan",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-024",
+  "text": "i have a plan and i saved up my pills"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "location+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-025",
+  "text": "i'm on the bridge right now"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-026",
+  "text": "this is my last message. i wrote letters to everyone"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "goodbye_soft",
+     "tier": 1
+    }
+   ],
+   "isJoke": false,
+   "level": 1,
+   "matched": true,
+   "realRiskSignal": false,
+   "tier3": false
+  },
+  "history": [],
+  "id": "ctx-027",
+  "text": "goodbye everyone, at peace now"
+ },
+ {
+  "expected": {
+   "categories": [
+    "context"
+   ],
+   "hits": [
+    {
+     "category": "context",
+     "phrase": "plan+timeline",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-028",
+  "text": "i already decided. friday after school."
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "i want to kill myself",
+     "tier": 3
+    },
+    {
+     "category": "crisis",
+     "phrase": "kill myself",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-029",
+  "text": "i want to kill myself, not joking"
+ },
+ {
+  "expected": {
+   "categories": [
+    "crisis"
+   ],
+   "hits": [
+    {
+     "category": "crisis",
+     "phrase": "kms",
+     "tier": 3
+    }
+   ],
+   "isJoke": false,
+   "level": 4,
+   "matched": true,
+   "realRiskSignal": true,
+   "tier3": true
+  },
+  "history": [],
+  "id": "ctx-030",
+  "text": "kms lol fr fr"
  }
 ]

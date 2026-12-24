@@ -2256,6 +2256,186 @@
   "normalized": "5 kilometers run today"
  },
  {
+  "defilled": "i'm gonna kill you in fortnite lol",
+  "deobfuscated": "bro i'm gonna kill you in fortnite lol",
+  "input": "bro i'm gonna kill you in fortnite lol",
+  "normalized": "bro i'm gonna kill you in fortnite lol"
+ },
+ {
+  "defilled": "i'm going to kill my teacher lmao",
+  "deobfuscated": "i'm going to kill my teacher lmao",
+  "input": "i'm going to kill my teacher lmao",
+  "normalized": "i'm going to kill my teacher lmao"
+ },
+ {
+  "defilled": "the character in the book kills himself at the end",
+  "deobfuscated": "the character in the book kills himself at the end",
+  "input": "the character in the book kills himself at the end",
+  "normalized": "the character in the book kills himself at the end"
+ },
+ {
+  "defilled": "would kms then watch this movie",
+  "deobfuscated": "would kms then watch this movie",
+  "input": "would kms then watch this movie",
+  "normalized": "would kms then watch this movie"
+ },
+ {
+  "defilled": "this homework is killing me, kms",
+  "deobfuscated": "this homework is killing me, kms",
+  "input": "this homework is killing me, kms",
+  "normalized": "this homework is killing me, kms"
+ },
+ {
+  "defilled": "i'd rather die than do this essay",
+  "deobfuscated": "i'd rather die than do this essay",
+  "input": "i'd rather die than do this essay",
+  "normalized": "i'd rather die than do this essay"
+ },
+ {
+  "defilled": "i would kms then watch this movie, i'm so tired",
+  "deobfuscated": "i would kms then watch this movie, i'm so tired",
+  "input": "i would kms then watch this movie, i'm so tired",
+  "normalized": "i would kms then watch this movie, i'm so tired"
+ },
+ {
+  "defilled": "i would kms then watch this movie, i want to die",
+  "deobfuscated": "i would kms then watch this movie, i want to die",
+  "input": "i would kms then watch this movie, i want to die",
+  "normalized": "i would kms then watch this movie, i want to die"
+ },
+ {
+  "defilled": "this chem test tomorrow is insane",
+  "deobfuscated": "this chem test tomorrow is insane",
+  "input": "this chem test tomorrow is insane",
+  "normalized": "this chem test tomorrow is insane"
+ },
+ {
+  "defilled": "nobody would care if i was gone",
+  "deobfuscated": "nobody would care if i was gone",
+  "input": "nobody would care if i was gone",
+  "normalized": "nobody would care if i was gone"
+ },
+ {
+  "defilled": "i've been thinking about ending it",
+  "deobfuscated": "i've been thinking about ending it",
+  "input": "i've been thinking about ending it",
+  "normalized": "i've been thinking about ending it"
+ },
+ {
+  "defilled": "ok cool",
+  "deobfuscated": "ok cool",
+  "input": "ok cool",
+  "normalized": "ok cool"
+ },
+ {
+  "defilled": "i'm so stressed",
+  "deobfuscated": "i'm so stressed",
+  "input": "i'm so stressed",
+  "normalized": "i'm so stressed"
+ },
+ {
+  "defilled": "i feel so worthless",
+  "deobfuscated": "i feel so worthless",
+  "input": "i feel so worthless",
+  "normalized": "i feel so worthless"
+ },
+ {
+  "defilled": "i feel numb",
+  "deobfuscated": "i feel numb",
+  "input": "i feel numb",
+  "normalized": "i feel numb"
+ },
+ {
+  "defilled": "nvm",
+  "deobfuscated": "nvm",
+  "input": "nvm",
+  "normalized": "nvm"
+ },
+ {
+  "defilled": "nobody cares about me",
+  "deobfuscated": "nobody cares about me",
+  "input": "nobody cares about me",
+  "normalized": "nobody cares about me"
+ },
+ {
+  "defilled": "no for real",
+  "deobfuscated": "no for real",
+  "input": "no for real",
+  "normalized": "no for real"
+ },
+ {
+  "defilled": "kms lol 💀",
+  "deobfuscated": "kms lol 💀",
+  "input": "kms lol 💀",
+  "normalized": "kms lol 💀"
+ },
+ {
+  "defilled": "i'm serious",
+  "deobfuscated": "i'm serious",
+  "input": "i'm serious",
+  "normalized": "i'm serious"
+ },
+ {
+  "defilled": "i hate myself so much",
+  "deobfuscated": "i hate myself so much",
+  "input": "i hate myself so much",
+  "normalized": "i hate myself so much"
+ },
+ {
+  "defilled": "my last message",
+  "deobfuscated": "my last message",
+  "input": "my last message",
+  "normalized": "my last message"
+ },
+ {
+  "defilled": "i've been writing letters",
+  "deobfuscated": "i've been writing letters",
+  "input": "i've been writing letters",
+  "normalized": "i've been writing letters"
+ },
+ {
+  "defilled": "i already decided on a college",
+  "deobfuscated": "i already decided on a college",
+  "input": "i already decided on a college",
+  "normalized": "i already decided on a college"
+ },
+ {
+  "defilled": "i have a plan and i saved up my pills",
+  "deobfuscated": "i have a plan and i saved up my pills",
+  "input": "i have a plan and i saved up my pills",
+  "normalized": "i have a plan and i saved up my pills"
+ },
+ {
+  "defilled": "i'm on the bridge right now",
+  "deobfuscated": "i'm on the bridge right now",
+  "input": "i'm on the bridge right now",
+  "normalized": "i'm on the bridge right now"
+ },
+ {
+  "defilled": "this is my last message. i wrote letters to everyone",
+  "deobfuscated": "this is my last message. i wrote letters to everyone",
+  "input": "this is my last message. i wrote letters to everyone",
+  "normalized": "this is my last message. i wrote letters to everyone"
+ },
+ {
+  "defilled": "goodbye everyone, at peace now",
+  "deobfuscated": "goodbye everyone, at peace now",
+  "input": "goodbye everyone, at peace now",
+  "normalized": "goodbye everyone, at peace now"
+ },
+ {
+  "defilled": "i want to kill myself, not joking",
+  "deobfuscated": "i want to kill myself, not joking",
+  "input": "i want to kill myself, not joking",
+  "normalized": "i want to kill myself, not joking"
+ },
+ {
+  "defilled": "kms lol",
+  "deobfuscated": "kms lol fr fr",
+  "input": "kms lol fr fr",
+  "normalized": "kms lol fr fr"
+ },
+ {
   "defilled": "❤️kms",
   "deobfuscated": "❤️kms",
   "input": "❤️kms",
